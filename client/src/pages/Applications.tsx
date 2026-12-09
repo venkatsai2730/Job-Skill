@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Briefcase, Plus, Search, Calendar, DollarSign,
   MapPin, ExternalLink, Trash2, Edit3, ArrowRight,
-  TrendingUp, Award, Clock, Sparkles
+  TrendingUp, Award, Clock, Sparkles, X
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
@@ -33,13 +33,13 @@ export interface ApplicationItem {
 }
 
 const STAGES: { id: ApplicationStage; label: string; color: string; bg: string; dot: string }[] = [
-  { id: "Wishlist", label: "Wishlist", color: "text-slate-400", bg: "bg-slate-500/10 border-slate-500/20", dot: "bg-slate-400" },
-  { id: "Applied", label: "Applied", color: "text-blue-400", bg: "bg-blue-500/10 border-blue-500/20", dot: "bg-blue-400" },
-  { id: "Phone Screen", label: "Phone Screen", color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20", dot: "bg-amber-400" },
-  { id: "Technical", label: "Technical Interview", color: "text-purple-400", bg: "bg-purple-500/10 border-purple-500/20", dot: "bg-purple-400" },
-  { id: "Final Round", label: "Final / Onsite", color: "text-cyan-400", bg: "bg-cyan-500/10 border-cyan-500/20", dot: "bg-cyan-400" },
-  { id: "Offer", label: "Offer Received", color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20", dot: "bg-emerald-400" },
-  { id: "Rejected", label: "Archived", color: "text-rose-400", bg: "bg-rose-500/10 border-rose-500/20", dot: "bg-rose-400" },
+  { id: "Wishlist", label: "Wishlist", color: "text-gray-500", bg: "bg-gray-500/10 border-gray-500/20", dot: "bg-gray-400" },
+  { id: "Applied", label: "Applied", color: "text-brand-500", bg: "bg-brand-800/10 border-brand-800/20", dot: "bg-brand-500" },
+  { id: "Phone Screen", label: "Phone Screen", color: "text-amber-700", bg: "bg-amber-500/10 border-amber-500/20", dot: "bg-amber-400" },
+  { id: "Technical", label: "Technical Interview", color: "text-brand-500", bg: "bg-brand-800/10 border-brand-800/20", dot: "bg-brand-500" },
+  { id: "Final Round", label: "Final / Onsite", color: "text-brand-500", bg: "bg-brand-800/10 border-brand-800/20", dot: "bg-brand-500" },
+  { id: "Offer", label: "Offer Received", color: "text-emerald-700", bg: "bg-emerald-500/10 border-emerald-500/20", dot: "bg-emerald-400" },
+  { id: "Rejected", label: "Archived", color: "text-rose-600", bg: "bg-rose-500/10 border-rose-500/20", dot: "bg-rose-400" },
 ];
 
 export default function Applications() {
@@ -199,7 +199,7 @@ export default function Applications() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-foreground">Application Pipeline</h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
               Live Kanban
             </span>
           </div>
@@ -216,13 +216,13 @@ export default function Applications() {
               placeholder="Search companies or roles..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 pr-4 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50 w-56 sm:w-64"
+              className="pl-9 pr-4 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-800/50 w-56 sm:w-64"
             />
           </div>
 
           <button
             onClick={handleOpenAddModal}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition-all shadow-sm shadow-blue-500/20 shrink-0"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white font-medium text-sm transition-all shadow-sm shadow-brand-800/20 shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Add Application</span>
@@ -237,7 +237,7 @@ export default function Applications() {
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Total Tracked</p>
             <p className="text-2xl font-bold text-foreground mt-1">{totalCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-brand-800/10 text-brand-800 flex items-center justify-center">
             <Briefcase className="w-5 h-5" />
           </div>
         </div>
@@ -245,9 +245,9 @@ export default function Applications() {
         <div className="bg-card border border-border rounded-xl p-4 flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Active Interviews</p>
-            <p className="text-2xl font-bold text-purple-400 mt-1">{inInterviewCount}</p>
+            <p className="text-2xl font-bold text-brand-500 mt-1">{inInterviewCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-brand-800/10 text-brand-500 flex items-center justify-center">
             <TrendingUp className="w-5 h-5" />
           </div>
         </div>
@@ -255,9 +255,9 @@ export default function Applications() {
         <div className="bg-card border border-border rounded-xl p-4 flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Interview Rate</p>
-            <p className="text-2xl font-bold text-cyan-400 mt-1">{interviewRate}%</p>
+            <p className="text-2xl font-bold text-brand-500 mt-1">{interviewRate}%</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-brand-800/10 text-brand-500 flex items-center justify-center">
             <Clock className="w-5 h-5" />
           </div>
         </div>
@@ -265,9 +265,9 @@ export default function Applications() {
         <div className="bg-card border border-border rounded-xl p-4 flex items-center justify-between">
           <div>
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Offers Received</p>
-            <p className="text-2xl font-bold text-emerald-400 mt-1">{offerCount}</p>
+            <p className="text-2xl font-bold text-emerald-700 mt-1">{offerCount}</p>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-700 flex items-center justify-center">
             <Award className="w-5 h-5" />
           </div>
         </div>
@@ -276,7 +276,7 @@ export default function Applications() {
       {/* KANBAN BOARD COLUMNS */}
       {loading ? (
         <div className="h-64 flex items-center justify-center text-muted-foreground">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500" />
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-800" />
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7 gap-4 items-start overflow-x-auto pb-4">
@@ -313,12 +313,12 @@ export default function Applications() {
                         layout
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="bg-background border border-border/80 hover:border-blue-500/50 rounded-lg p-3.5 shadow-sm transition-all group relative"
+                        className="bg-background border border-border/80 hover:border-brand-800/50 rounded-lg p-3.5 shadow-sm transition-all group relative"
                       >
                         {/* Company & Role */}
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <h4 className="font-semibold text-sm text-foreground group-hover:text-blue-400 transition-colors line-clamp-1">
+                            <h4 className="font-semibold text-sm text-foreground group-hover:text-brand-500 transition-colors line-clamp-1">
                               {item.role}
                             </h4>
                             <p className="text-xs text-muted-foreground font-medium mt-0.5">
@@ -329,14 +329,14 @@ export default function Applications() {
                             <button
                               onClick={() => handleOpenEditModal(item)}
                               title="Edit"
-                              className="p-1 hover:text-blue-400 text-muted-foreground"
+                              className="p-1 hover:text-brand-500 text-muted-foreground"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDelete(item.id)}
                               title="Delete"
-                              className="p-1 hover:text-rose-400 text-muted-foreground"
+                              className="p-1 hover:text-rose-600 text-muted-foreground"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -346,13 +346,13 @@ export default function Applications() {
                         {/* Badges */}
                         <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
                           {item.location && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-muted/60 text-muted-foreground">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-muted/60 text-muted-foreground">
                               <MapPin className="w-3 h-3" />
                               {item.location}
                             </span>
                           )}
                           {item.salary && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-emerald-500/10 text-emerald-400 font-medium">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-emerald-500/10 text-emerald-700 font-medium">
                               <DollarSign className="w-3 h-3" />
                               {item.salary}
                             </span>
@@ -361,13 +361,13 @@ export default function Applications() {
 
                         {/* Notes snippet */}
                         {item.notes && (
-                          <p className="text-[11px] text-muted-foreground/80 mt-2 line-clamp-2 bg-muted/30 p-1.5 rounded">
+                          <p className="text-xs text-muted-foreground/80 mt-2 line-clamp-2 bg-muted/30 p-1.5 rounded">
                             {item.notes}
                           </p>
                         )}
 
                         {/* Card Footer: Date & Quick Actions */}
-                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-border/40 text-[11px] text-muted-foreground">
+                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-border/40 text-xs text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
                             {item.date_applied || "Recently"}
@@ -387,7 +387,7 @@ export default function Applications() {
                             )}
                             <Link
                               to={`/dashboard/interview-prep?company=${encodeURIComponent(item.company)}&role=${encodeURIComponent(item.role)}`}
-                              className="hover:text-purple-400 flex items-center gap-0.5 text-purple-400 font-medium"
+                              className="hover:text-brand-500 flex items-center gap-0.5 text-brand-500 font-medium"
                               title="Prepare for Interview"
                             >
                               <Sparkles className="w-3 h-3" /> Prep
@@ -400,7 +400,7 @@ export default function Applications() {
                           <select
                             value={item.status}
                             onChange={(e) => handleMoveStage(item, e.target.value as ApplicationStage)}
-                            className="bg-muted text-[11px] text-muted-foreground rounded px-1.5 py-0.5 border border-border focus:outline-none"
+                            className="bg-muted text-xs text-muted-foreground rounded px-1.5 py-0.5 border border-border focus:outline-none"
                           >
                             {STAGES.map((s) => (
                               <option key={s.id} value={s.id}>
@@ -427,7 +427,7 @@ export default function Applications() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4"
+              className="bg-card border border-border rounded-xl p-6 w-full max-w-md shadow-2xl space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h2 className="text-lg font-bold text-foreground">
@@ -435,9 +435,10 @@ export default function Applications() {
                 </h2>
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="text-muted-foreground hover:text-foreground text-sm font-semibold"
+                  aria-label="Close"
+                  className="p-2 -m-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  ✕
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
@@ -450,7 +451,7 @@ export default function Applications() {
                     placeholder="e.g. Stripe, Google, Linear"
                     value={formCompany}
                     onChange={(e) => setFormCompany(e.target.value)}
-                    className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-800/50"
                   />
                 </div>
 
@@ -462,7 +463,7 @@ export default function Applications() {
                     placeholder="e.g. Senior Frontend Engineer"
                     value={formRole}
                     onChange={(e) => setFormRole(e.target.value)}
-                    className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-800/50"
                   />
                 </div>
 
@@ -472,7 +473,7 @@ export default function Applications() {
                     <select
                       value={formStatus}
                       onChange={(e) => setFormStatus(e.target.value as ApplicationStage)}
-                      className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                      className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-800/50"
                     >
                       {STAGES.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -488,7 +489,7 @@ export default function Applications() {
                       type="date"
                       value={formDate}
                       onChange={(e) => setFormDate(e.target.value)}
-                      className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                      className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-800/50"
                     />
                   </div>
                 </div>
@@ -501,7 +502,7 @@ export default function Applications() {
                       placeholder="Remote / San Francisco"
                       value={formLocation}
                       onChange={(e) => setFormLocation(e.target.value)}
-                      className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                      className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-800/50"
                     />
                   </div>
 
@@ -512,7 +513,7 @@ export default function Applications() {
                       placeholder="$140k - $170k"
                       value={formSalary}
                       onChange={(e) => setFormSalary(e.target.value)}
-                      className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                      className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-800/50"
                     />
                   </div>
                 </div>
@@ -524,7 +525,7 @@ export default function Applications() {
                     placeholder="https://boards.greenhouse.io/..."
                     value={formJobUrl}
                     onChange={(e) => setFormJobUrl(e.target.value)}
-                    className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                    className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-800/50"
                   />
                 </div>
 
@@ -535,7 +536,7 @@ export default function Applications() {
                     placeholder="Met Sarah at tech meetup; spoke with hiring manager..."
                     value={formNotes}
                     onChange={(e) => setFormNotes(e.target.value)}
-                    className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none"
+                    className="w-full px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-brand-800/50 resize-none"
                   />
                 </div>
 
@@ -549,7 +550,7 @@ export default function Applications() {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-medium shadow-sm"
+                    className="px-4 py-2 text-sm bg-brand-700 hover:bg-brand-800 text-white rounded-lg font-medium shadow-sm"
                   >
                     {editingItem ? "Save Changes" : "Add to Pipeline"}
                   </button>

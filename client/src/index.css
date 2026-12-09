@@ -2,220 +2,223 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Minfy brand tokens (see tailwind.config.ts for the full palette notes).
+ * Values are HSL triplets so shadcn components can apply alpha.
+ *   navy   #0A2540  210 73% 15%      navy-600 #1A3A5C  211 56% 23%
+ *   steel  #3A6390  211 43% 40%      gold     #F9C642  43 94% 62%
+ *   ink    #333333  0 0% 20%         page     #F5F5F5  0 0% 96%
+ *   line   #E2E5E9  214 14% 90%      muted    #5C6B7A  210 14% 42% (5.4:1 on white)
+ */
 @layer base {
   :root {
-    /* ── Modern Light Theme ── */
     --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --foreground: 210 73% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 0 0% 20%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
-    --radius: 0.75rem;
+    --popover-foreground: 0 0% 20%;
+    --primary: 210 73% 15%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 31% 95%;
+    --secondary-foreground: 210 73% 15%;
+    --muted: 210 17% 95%;
+    --muted-foreground: 210 14% 42%;
+    --accent: 210 31% 95%;
+    --accent-foreground: 210 73% 15%;
+    --destructive: 4 77% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 14% 90%;
+    --input: 214 14% 86%;
+    --ring: 211 56% 23%;
+    --radius: 0.5rem;
 
-    /* ── Semantic Tokens ── */
-    --bg-page: 210 40% 98%;
+    --gold: 43 94% 62%;
+    --steel: 211 43% 40%;
+
+    /* Semantic tokens */
+    --bg-page: 0 0% 96%;
     --bg-card: 0 0% 100%;
-    --text-primary: 222 47% 11%;
-    --text-secondary: 215 16% 47%;
-    --border-soft: 214 32% 91%;
-    --accent-primary: 221 83% 53%;
+    --text-primary: 210 73% 15%;
+    --text-secondary: 210 14% 42%;
+    --border-soft: 214 14% 90%;
+    --accent-primary: 210 73% 15%;
 
-    /* ── Sidebar ── */
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 221 83% 53%;
-    --sidebar-primary-foreground: 210 40% 98%;
-    --sidebar-accent: 210 40% 96%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 221 83% 53%;
+    /* Sidebar */
+    --sidebar-background: 210 73% 15%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 43 94% 62%;
+    --sidebar-primary-foreground: 210 73% 15%;
+    --sidebar-accent: 211 56% 23%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 211 56% 23%;
+    --sidebar-ring: 43 94% 62%;
 
-    /* ── Legacy Mapped → Light ── */
-    --page: 210 40% 98%;
+    /* Legacy tokens, remapped onto the brand palette (no violet) */
+    --page: 0 0% 96%;
     --surface-1: 0 0% 100%;
-    --surface-2: 210 40% 96%;
-    --surface-3: 214 32% 91%;
+    --surface-2: 210 17% 95%;
+    --surface-3: 214 14% 90%;
     --glass: 0 0% 100%;
-    --blue-electric: 217 91% 60%;
-    --blue-bright: 213 94% 55%;
-    --blue-deep: 224 76% 48%;
-    --blue-border: 214 32% 91%;
-    --blue-muted: 210 40% 96%;
-    --white-90: 222 47% 11%;
-    --white-60: 215 16% 47%;
-    --white-40: 215 20% 65%;
-    --white-30: 215 25% 80%;
-    --cyan-spark: 199 89% 48%;
-    --indigo-soft: 239 84% 67%;
-    --violet-pulse: 258 90% 66%;
-    --success: 142 76% 36%;
-    --warning: 38 92% 50%;
-    --error: 0 84% 60%;
+    --blue-electric: 211 43% 40%;
+    --blue-bright: 211 43% 40%;
+    --blue-deep: 210 73% 15%;
+    --blue-border: 214 14% 90%;
+    --blue-muted: 210 31% 95%;
+    --white-90: 210 73% 15%;
+    --white-60: 210 14% 42%;
+    --white-40: 210 12% 58%;
+    --white-30: 214 14% 80%;
+    --cyan-spark: 211 43% 40%;
+    --indigo-soft: 211 43% 40%;
+    --violet-pulse: 211 56% 23%;
+    --success: 150 62% 31%;
+    --warning: 39 100% 27%;
+    --error: 4 77% 40%;
   }
 
-  /* ── Dark Mode (preserved behind feature flag) ── */
+  /* Dark mode (behind a feature flag): navy surfaces, gold accent. */
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
-    --card: 240 8% 8%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 8% 8%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 6% 12%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 6% 14%;
-    --muted-foreground: 240 5% 50%;
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 55%;
+    --background: 210 60% 8%;
+    --foreground: 0 0% 96%;
+    --card: 210 55% 11%;
+    --card-foreground: 0 0% 96%;
+    --popover: 210 55% 11%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 43 94% 62%;
+    --primary-foreground: 210 73% 15%;
+    --secondary: 211 40% 18%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 211 40% 16%;
+    --muted-foreground: 210 15% 68%;
+    --accent: 211 40% 18%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 4 70% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 6% 14%;
-    --input: 240 6% 12%;
-    --ring: 262 83% 58%;
-    --bg-page: 240 10% 4%;
-    --bg-card: 240 8% 8%;
-    --text-primary: 0 0% 98%;
-    --text-secondary: 240 5% 70%;
-    --border-soft: 240 6% 14%;
-    --accent-primary: 262 83% 58%;
-    --sidebar-background: 240 10% 5%;
-    --sidebar-foreground: 240 5% 55%;
-    --sidebar-primary: 262 83% 58%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 6% 12%;
-    --sidebar-accent-foreground: 0 0% 90%;
-    --sidebar-border: 240 6% 14%;
-    --sidebar-ring: 262 83% 58%;
-    --page: 240 10% 4%;
-    --surface-1: 240 8% 8%;
-    --surface-2: 240 6% 11%;
-    --surface-3: 240 6% 15%;
-    --glass: 240 8% 8%;
-    --blue-electric: 262 83% 58%;
-    --blue-bright: 262 90% 66%;
-    --blue-deep: 262 80% 50%;
-    --blue-border: 240 6% 18%;
-    --blue-muted: 240 6% 14%;
+    --border: 211 35% 20%;
+    --input: 211 35% 22%;
+    --ring: 43 94% 62%;
+    --bg-page: 210 60% 8%;
+    --bg-card: 210 55% 11%;
+    --text-primary: 0 0% 96%;
+    --text-secondary: 210 15% 68%;
+    --border-soft: 211 35% 20%;
+    --accent-primary: 43 94% 62%;
+    --sidebar-background: 210 60% 7%;
+    --sidebar-foreground: 210 15% 75%;
+    --sidebar-primary: 43 94% 62%;
+    --sidebar-primary-foreground: 210 73% 15%;
+    --sidebar-accent: 211 40% 16%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 211 35% 20%;
+    --sidebar-ring: 43 94% 62%;
+    --page: 210 60% 8%;
+    --surface-1: 210 55% 11%;
+    --surface-2: 211 40% 15%;
+    --surface-3: 211 35% 20%;
+    --glass: 210 55% 11%;
+    --blue-electric: 211 50% 65%;
+    --blue-bright: 211 50% 70%;
+    --blue-deep: 211 45% 55%;
+    --blue-border: 211 35% 22%;
+    --blue-muted: 211 40% 16%;
     --white-90: 0 0% 95%;
-    --white-60: 240 5% 55%;
-    --white-40: 240 4% 42%;
-    --white-30: 240 4% 30%;
-    --cyan-spark: 170 80% 55%;
-    --indigo-soft: 262 55% 70%;
-    --violet-pulse: 280 70% 65%;
-    --success: 160 70% 50%;
-    --warning: 38 92% 55%;
-    --error: 0 75% 55%;
+    --white-60: 210 15% 68%;
+    --white-40: 210 12% 52%;
+    --white-30: 210 12% 38%;
+    --cyan-spark: 211 50% 65%;
+    --indigo-soft: 211 50% 65%;
+    --violet-pulse: 43 94% 62%;
+    --success: 150 50% 50%;
+    --warning: 43 94% 62%;
+    --error: 4 70% 60%;
   }
 }
 
 @layer base {
   * { @apply border-border; }
-  body { @apply bg-background text-foreground font-body antialiased; }
   html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bg-page text-ink font-body antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    letter-spacing: -0.015em;
+  }
+  ::selection { background: hsl(var(--gold) / 0.45); color: hsl(var(--primary)); }
+
+  /* One visible focus style for every interactive element that doesn't draw
+     its own focus ring (shadcn controls do, via focus-visible:ring-*). */
+  :where(a, button, summary, [role="button"], [role="tab"], [role="switch"], [tabindex]:not([tabindex="-1"])):focus-visible:not([class*="focus-visible:ring"]):not([class*="focus:ring"]) {
+    outline: 2px solid hsl(var(--ring)) !important;
+    outline-offset: 2px !important;
+  }
+  :where(input, textarea, select):focus-visible:not([class*="focus-visible:ring"]):not([class*="focus:ring"]) {
+    border-color: hsl(var(--steel));
+    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.15);
+  }
 }
 
-/* ─── Utility Classes ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Utility classes ─────────────────────────────────── */
 @layer utilities {
-  /* Soft pastel page background */
-  .app-bg {
-    background: linear-gradient(145deg,
-      rgba(252, 231, 243, 0.4) 0%,   /* pink-100 */
-      rgba(254, 252, 232, 0.35) 40%,  /* yellow-50 */
-      rgba(219, 234, 254, 0.4) 100%   /* blue-100 */
-    );
-    background-color: hsl(var(--bg-page));
-  }
+  /* Flat page background */
+  .app-bg { background-color: hsl(var(--bg-page)); }
 
-  /* Glassmorphism — ONLY for main containers */
+  /* Kept for older markup: now a flat white surface (no blur, no translucency). */
   .glass {
-    background: rgba(255, 255, 255, 0.65);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(226, 232, 240, 0.8);
-    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+    background: #ffffff;
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 1px 2px rgba(10, 37, 64, 0.06);
   }
 
-  /* Card with visible border */
+  /* The one card style */
   .glass-card {
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid #e2e8f0;
-    border-radius: 1.25rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    background: #ffffff;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(10, 37, 64, 0.06);
   }
 
-  /* Card with hover effect */
   .glass-card-hover {
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid #e2e8f0;
-    border-radius: 1.25rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #ffffff;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(10, 37, 64, 0.06);
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
   }
   .glass-card-hover:hover {
-    border-color: rgba(59, 130, 246, 0.3);
-    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
-    transform: translateY(-2px);
+    border-color: #C3D1E0;
+    box-shadow: 0 6px 20px -6px rgba(10, 37, 64, 0.18);
+    transform: translateY(-1px);
   }
 
-  .glow-purple { box-shadow: 0 0 40px rgba(124, 58, 237, 0.12); }
+  /* Former decorative effects, neutralised to fit the flat brand system */
+  .glow-purple { box-shadow: none; }
 
+  /* Accent words: navy text on a gold highlighter stroke */
   .text-gradient-blue {
-    @apply bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-500 bg-clip-text text-transparent;
+    color: hsl(var(--primary));
+    background-image: linear-gradient(transparent 62%, hsl(var(--gold) / 0.7) 62%, hsl(var(--gold) / 0.7) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
-  .text-gradient-hero {
-    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  .text-gradient-hero { color: hsl(var(--primary)); }
 
-  /* Fixed starfield gradient (was broken with invalid hex) */
-  .starfield {
-    background: linear-gradient(145deg,
-      rgba(252, 231, 243, 0.3) 0%,
-      rgba(254, 252, 232, 0.35) 50%,
-      rgba(219, 234, 254, 0.3) 100%
-    );
-    background-color: hsl(var(--bg-page));
-  }
+  .starfield { background-color: hsl(var(--bg-page)); }
 
-  /* Subtle hero orbs — pastel version */
-  .hero-orb {
-    position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.25;
-    pointer-events: none;
-  }
-  .hero-orb-1 {
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(251, 207, 232, 0.7), transparent 70%);
-    top: -15%; left: 5%;
-  }
-  .hero-orb-2 {
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(254, 249, 195, 0.7), transparent 70%);
-    top: 15%; right: 0%;
-  }
-  .hero-orb-3 {
-    width: 350px; height: 350px;
-    background: radial-gradient(circle, rgba(191, 219, 254, 0.8), transparent 70%);
-    bottom: 5%; left: 25%;
-  }
+  .hero-orb { display: none; }
+  .hero-orb-1, .hero-orb-2, .hero-orb-3 { display: none; }
 
   .chip-bob-1 { animation: chipBob 3.5s ease-in-out infinite; }
   .chip-bob-2 { animation: chipBob 4s ease-in-out infinite 0.5s; }
@@ -223,28 +226,15 @@
   .chip-bob-4 { animation: chipBob 3.8s ease-in-out infinite 1.5s; }
 
   .particle-grid {
-    background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.08) 1px, transparent 0);
-    background-size: 48px 48px;
+    background-image: radial-gradient(circle at 1px 1px, rgba(10, 37, 64, 0.07) 1px, transparent 0);
+    background-size: 32px 32px;
   }
 
-  .bento-glow {
-    position: relative;
-    overflow: hidden;
-  }
-  .bento-glow::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), transparent 50%, rgba(16, 185, 129, 0.04));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
+  .bento-glow { position: relative; overflow: hidden; }
 
-  /* Scrollbar hiding utility */
+  /* Tabular figures for scores, counts and money */
+  .num { font-variant-numeric: tabular-nums; }
+
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
   .scrollbar-hide::-webkit-scrollbar { display: none; }
 }

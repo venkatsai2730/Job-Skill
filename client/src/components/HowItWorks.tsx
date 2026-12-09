@@ -22,14 +22,14 @@ const steps = [
 const HowItWorks = () => {
   return (
     <section id="how-it-works" className="py-28 px-4 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-purple-500/20 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-brand-800/20 to-transparent" />
 
       <div className="max-w-5xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-cyan-500 border border-cyan-500/20 bg-cyan-500/5 mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse" />
+          <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-brand-800 border border-brand-800/20 bg-brand-800/5 mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-800 animate-pulse" />
             Deploy in 2 Minutes
           </span>
           <h2 className="font-display text-4xl sm:text-5xl tracking-tight font-bold text-gradient-hero">
@@ -40,24 +40,24 @@ const HowItWorks = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
           {/* Connector line */}
-          <div className="hidden md:block absolute top-20 left-[20%] right-[20%] h-px border-t border-dashed border-purple-500/20" />
+          <div className="hidden md:block absolute top-20 left-[20%] right-[20%] h-px border-t border-dashed border-brand-800/20" />
 
           {steps.map((step, i) => (
             <motion.div key={step.num}
               initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ delay: i * 0.15, duration: 0.5 }}
-              className="group relative p-8 rounded-2xl border border-border bg-white/70 text-center hover:bg-white/70 hover:border-purple-500/20 transition-all duration-500 bento-glow"
+              className="group relative p-8 rounded-xl border border-border bg-white text-center hover:bg-white hover:border-brand-800/20 transition-all duration-500 bento-glow"
             >
               {/* Step number */}
               <div className="relative mx-auto mb-6 w-14 h-14">
-                <div className="absolute inset-0 rounded-full bg-purple-600/20 animate-pulse-ring" />
-                <div className="relative w-14 h-14 rounded-full bg-gradient-to-br from-purple-600 to-violet-500 flex items-center justify-center text-white font-display font-bold text-lg shadow-lg shadow-purple-600/20">
+                <div className="absolute inset-0 rounded-full bg-brand-700/20 animate-pulse-ring" />
+                <div className="relative w-14 h-14 rounded-full bg-brand-700 flex items-center justify-center text-white font-display font-bold text-lg shadow-lg shadow-brand-700/20">
                   {step.num}
                 </div>
               </div>
 
-              <div className="w-14 h-14 rounded-2xl bg-white/70 border border-border flex items-center justify-center mx-auto mb-5 group-hover:border-purple-500/20 transition-colors">
-                <step.icon className="w-7 h-7 text-purple-400 group-hover:text-purple-300 transition-colors" />
+              <div className="w-14 h-14 rounded-xl bg-white border border-border flex items-center justify-center mx-auto mb-5 group-hover:border-brand-800/20 transition-colors">
+                <step.icon className="w-7 h-7 text-brand-500 group-hover:text-brand-300 transition-colors" />
               </div>
 
               <h3 className="font-display font-bold text-lg text-foreground mb-2">{step.title}</h3>

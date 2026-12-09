@@ -40,7 +40,7 @@ export function JobDescriptionPanel() {
             JD Match
           </h4>
           {jdResult && (
-            <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${jdResult.score >= 70 ? "bg-emerald-500/15 text-emerald-400" : jdResult.score >= 50 ? "bg-amber-500/15 text-amber-400" : "bg-red-500/15 text-red-400"}`}>
+            <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${jdResult.score >= 70 ? "bg-emerald-500/15 text-emerald-700" : jdResult.score >= 50 ? "bg-amber-500/15 text-amber-700" : "bg-red-500/15 text-red-600"}`}>
               {jdResult.score}%
             </span>
           )}
@@ -57,7 +57,7 @@ export function JobDescriptionPanel() {
             className="w-full h-28 text-xs bg-surface-2 border border-border/60 rounded-xl p-3 text-foreground placeholder:text-white-30 resize-none focus:outline-none focus:border-blue-electric transition-colors"
           />
 
-          {error && <p className="text-xs text-red-400">{error}</p>}
+          {error && <p className="text-xs text-red-600">{error}</p>}
 
           <button
             onClick={handleAnalyze}
@@ -99,11 +99,11 @@ export function JobDescriptionPanel() {
               {jdResult.matchedKeywords.length > 0 && (
                 <div>
                   <p className="text-xs text-white-60 mb-1.5 flex items-center gap-1">
-                    <Check className="w-3 h-3 text-emerald-500" /> Matched keywords
+                    <Check className="w-3 h-3 text-emerald-700" /> Matched keywords
                   </p>
                   <div className="flex flex-wrap gap-1">
                     {jdResult.matchedKeywords.slice(0, 12).map((kw) => (
-                      <span key={kw} className="text-xs bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">{kw}</span>
+                      <span key={kw} className="text-xs bg-emerald-500/10 text-emerald-700 px-2 py-0.5 rounded-full">{kw}</span>
                     ))}
                   </div>
                 </div>
@@ -113,11 +113,11 @@ export function JobDescriptionPanel() {
               {jdResult.missingKeywords.length > 0 && (
                 <div>
                   <p className="text-xs text-white-60 mb-1.5 flex items-center gap-1">
-                    <AlertTriangle className="w-3 h-3 text-amber-500" /> Missing keywords
+                    <AlertTriangle className="w-3 h-3 text-amber-700" /> Missing keywords
                   </p>
                   <div className="flex flex-wrap gap-1">
                     {jdResult.missingKeywords.slice(0, 12).map((kw) => (
-                      <span key={kw} className="text-xs bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">{kw}</span>
+                      <span key={kw} className="text-xs bg-amber-500/10 text-amber-700 px-2 py-0.5 rounded-full">{kw}</span>
                     ))}
                   </div>
                 </div>

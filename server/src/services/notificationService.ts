@@ -71,3 +71,42 @@ export async function getUnreadCount(userId: string): Promise<number> {
     if (error) return 0;
     return count || 0;
 }
+
+// ── New-match alerts ─────────────────────────────────────────
+// At most one "new top matches" alert per user per ALERT_WINDOW, so a
+// user who refreshes the feed all day isn't spammed. Fire-and-forget:
+// callers must not await this on the request path.
+const ALERT_WINDOW_MS = 20 * 60 * 60 * 1000;
+
+export interface MatchAlertJob {
+    id: string;
+    title: string;
+    company: string;
+}
+
+export async function maybeNotifyNewMatches(userId: string, jobs: MatchAlertJob[]): Promise<void> {
+    if (jobs.length === 0) return;
+    try {
+        const since = new Date(Date.now() - ALERT_WINDOW_MS).toISOString();
+        const { data, error } = await supabaseAdmin
+            .from("notifications")
+            .select("id")
+            .eq("user_id", userId)
+            .eq("type", "job_match")
+            .gte("created_at", since)
+            .limit(1);
+        if (error || (data && data.length > 0)) return;
+
+        const n = jobs.length;
+        const top = jobs[0];
+        await createNotification({
+            user_id: userId,
+            type: "job_match",
+            title: `${n} new top match${n === 1 ? "" : "es"} for you`,
+            message: `${top.title} at ${top.company}${n > 1 ? ` and ${n - 1} more` : ""}, posted in the last 24 hours.`,
+            data: { job_ids: jobs.slice(0, 10).map(j => j.id), link: "/dashboard/jobs" },
+        });
+    } catch (err: any) {
+        console.error("[Notifications] match alert failed:", err?.message);
+    }
+}

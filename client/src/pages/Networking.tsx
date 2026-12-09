@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Users, Send, Copy, Check, Plus, Trash2,
   ExternalLink, Sparkles, MessageSquare, Linkedin,
-  Mail, Building, Clock, CheckCircle2
+  Mail, Building, Clock, CheckCircle2, X, Lightbulb
 } from "lucide-react";
 import { api } from "@/lib/api";
 
@@ -26,14 +27,16 @@ interface GeneratedMessage {
 }
 
 export default function Networking() {
+  // Prefill from a job's detail sheet (Jobs page -> "Find a referral").
+  const [searchParams] = useSearchParams();
   const [contacts, setContacts] = useState<ContactItem[]>([]);
   const [loadingContacts, setLoadingContacts] = useState(true);
 
   // Outreach Generator State
   const [messageType, setMessageType] = useState<string>("referral_request");
   const [channel, setChannel] = useState<string>("linkedin_connection_note");
-  const [targetCompany, setTargetCompany] = useState("");
-  const [targetRole, setTargetRole] = useState("");
+  const [targetCompany, setTargetCompany] = useState((searchParams.get("company") || "").slice(0, 200));
+  const [targetRole, setTargetRole] = useState((searchParams.get("role") || "").slice(0, 200));
   const [recipientName, setRecipientName] = useState("");
   const [recipientTitle, setRecipientTitle] = useState("");
   const [sharedContext, setSharedContext] = useState("");
@@ -153,7 +156,7 @@ export default function Networking() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-foreground">Insider Networking & Referrals</h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-800/10 text-brand-500 border border-brand-800/20">
               TNT Surface
             </span>
           </div>
@@ -164,7 +167,7 @@ export default function Networking() {
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition-all shadow-sm shadow-blue-500/20 shrink-0"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white font-medium text-sm transition-all shadow-sm shadow-brand-800/20 shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Add Target Insider</span>
@@ -174,9 +177,9 @@ export default function Networking() {
       {/* TOP: OUTREACH GENERATOR */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Input Form */}
-        <div className="lg:col-span-6 bg-card border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+        <div className="lg:col-span-6 bg-card border border-border rounded-xl p-6 space-y-4 shadow-sm">
           <div className="flex items-center gap-2 pb-3 border-b border-border">
-            <Sparkles className="w-4 h-4 text-blue-500" />
+            <Sparkles className="w-4 h-4 text-brand-800" />
             <h2 className="text-base font-bold text-foreground">AI Outreach Message Architect</h2>
           </div>
 
@@ -276,7 +279,7 @@ export default function Networking() {
             <button
               type="submit"
               disabled={isGenerating || !targetCompany.trim() || !targetRole.trim()}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-sm transition-all shadow-md shadow-blue-500/20"
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:opacity-50 text-white font-semibold text-sm transition-all shadow-md shadow-brand-800/20"
             >
               {isGenerating ? (
                 <>Generating Tailored Message...</>
@@ -290,14 +293,14 @@ export default function Networking() {
         </div>
 
         {/* Right: Generated Output Card */}
-        <div className="lg:col-span-6 bg-card border border-border rounded-2xl p-6 min-h-[360px] flex flex-col justify-between shadow-sm">
+        <div className="lg:col-span-6 bg-card border border-border rounded-xl p-6 min-h-[360px] flex flex-col justify-between shadow-sm">
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-border">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Generated Message
               </span>
               {generatedResult && (
-                <span className="text-xs text-emerald-400 font-medium flex items-center gap-1">
+                <span className="text-xs text-emerald-700 font-medium flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Ready to Send
                 </span>
               )}
@@ -311,9 +314,9 @@ export default function Networking() {
                       <span className="font-semibold text-foreground">Subject Line:</span>
                       <button
                         onClick={() => copyToClipboard(generatedResult.subject, true)}
-                        className="hover:text-blue-400 flex items-center gap-1"
+                        className="hover:text-brand-500 flex items-center gap-1"
                       >
-                        {copiedSubject ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                        {copiedSubject ? <Check className="w-3 h-3 text-emerald-700" /> : <Copy className="w-3 h-3" />}
                         {copiedSubject ? "Copied" : "Copy"}
                       </button>
                     </div>
@@ -326,9 +329,9 @@ export default function Networking() {
                     <span className="font-semibold text-foreground">Message Body:</span>
                     <button
                       onClick={() => copyToClipboard(generatedResult.message, false)}
-                      className="hover:text-blue-400 flex items-center gap-1 text-xs font-medium"
+                      className="hover:text-brand-500 flex items-center gap-1 text-xs font-medium"
                     >
-                      {copiedBody ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedBody ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
                       {copiedBody ? "Copied Message" : "Copy Message"}
                     </button>
                   </div>
@@ -338,8 +341,8 @@ export default function Networking() {
                 </div>
 
                 {generatedResult.tips && generatedResult.tips.length > 0 && (
-                  <div className="bg-blue-500/5 border border-blue-500/20 rounded-xl p-3 text-xs text-muted-foreground space-y-1">
-                    <span className="font-semibold text-blue-400 block mb-1">💡 Pro Tips:</span>
+                  <div className="bg-brand-800/5 border border-brand-800/20 rounded-xl p-3 text-xs text-muted-foreground space-y-1">
+                    <span className="font-semibold text-brand-800 mb-1 flex items-center gap-1.5"><Lightbulb className="w-3.5 h-3.5" aria-hidden="true" /> Pro tips</span>
                     {generatedResult.tips.map((t, idx) => (
                       <p key={idx}>• {t}</p>
                     ))}
@@ -360,10 +363,10 @@ export default function Networking() {
       </div>
 
       {/* BOTTOM: SAVED INSIDERS & CONTACTS TABLE */}
-      <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
+      <div className="bg-card border border-border rounded-xl p-6 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-border">
           <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-blue-500" />
+            <Users className="w-5 h-5 text-brand-800" />
             <h2 className="text-lg font-bold text-foreground">Target Company Insiders</h2>
             <span className="px-2 py-0.5 rounded-full text-xs bg-muted text-muted-foreground font-mono">
               {contacts.length}
@@ -373,7 +376,7 @@ export default function Networking() {
 
         {loadingContacts ? (
           <div className="h-32 flex items-center justify-center text-muted-foreground">
-            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500" />
+            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-brand-800" />
           </div>
         ) : contacts.length === 0 ? (
           <div className="h-36 border border-dashed border-border rounded-xl flex flex-col items-center justify-center text-muted-foreground text-center p-6">
@@ -399,7 +402,7 @@ export default function Networking() {
                   <tr key={contact.id} className="hover:bg-muted/20 transition-colors">
                     <td className="py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-blue-500/10 text-blue-400 font-bold text-xs flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-brand-800/10 text-brand-500 font-bold text-xs flex items-center justify-center">
                           {contact.name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                         </div>
                         <div>
@@ -409,7 +412,7 @@ export default function Networking() {
                               href={contact.linkedinUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-xs text-blue-400 hover:underline flex items-center gap-1 mt-0.5"
+                              className="text-xs text-brand-500 hover:underline flex items-center gap-1 mt-0.5"
                             >
                               <Linkedin className="w-3 h-3" /> Profile
                             </a>
@@ -427,11 +430,11 @@ export default function Networking() {
                       <span
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${
                           contact.status === "Referral Submitted"
-                            ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                            ? "bg-emerald-500/10 text-emerald-700 border border-emerald-500/20"
                             : contact.status === "In Conversation"
-                            ? "bg-purple-500/10 text-purple-400 border border-purple-500/20"
+                            ? "bg-brand-800/10 text-brand-500 border border-brand-800/20"
                             : contact.status === "Reached Out"
-                            ? "bg-amber-500/10 text-amber-400 border border-amber-500/20"
+                            ? "bg-amber-500/10 text-amber-700 border border-amber-500/20"
                             : "bg-muted text-muted-foreground border border-border"
                         }`}
                       >
@@ -447,13 +450,13 @@ export default function Networking() {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => handlePrefillForContact(contact)}
-                          className="px-2.5 py-1 text-xs rounded bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 font-medium transition-colors"
+                          className="px-2.5 py-1 text-xs rounded bg-brand-800/10 hover:bg-brand-800/20 text-brand-500 font-medium transition-colors"
                         >
                           Draft Note
                         </button>
                         <button
                           onClick={() => handleDeleteContact(contact.id)}
-                          className="p-1 hover:text-rose-400 text-muted-foreground"
+                          className="p-1 hover:text-rose-600 text-muted-foreground"
                           title="Delete contact"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -476,15 +479,16 @@ export default function Networking() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-card border border-border rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4"
+              className="bg-card border border-border rounded-xl p-6 w-full max-w-md shadow-2xl space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-border">
                 <h2 className="text-lg font-bold text-foreground">Add Target Company Insider</h2>
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="text-muted-foreground hover:text-foreground text-sm font-semibold"
+                  aria-label="Close"
+                  className="p-2 -m-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  ✕
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
@@ -547,7 +551,7 @@ export default function Networking() {
                     <option value="Identified">Identified (Not yet contacted)</option>
                     <option value="Reached Out">Reached Out (Waiting for response)</option>
                     <option value="In Conversation">In Conversation</option>
-                    <option value="Referral Submitted">Referral Submitted 🎉</option>
+                    <option value="Referral Submitted">Referral Submitted</option>
                   </select>
                 </div>
 
@@ -572,7 +576,7 @@ export default function Networking() {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 text-sm bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-medium shadow-sm"
+                    className="px-4 py-2 text-sm bg-brand-700 hover:bg-brand-800 text-white rounded-lg font-medium shadow-sm"
                   >
                     Save Insider
                   </button>

@@ -44,7 +44,7 @@ const AuthCallback = () => {
                 });
 
                 setAuth(data.token, data.user);
-                toast.success("Welcome! ✦");
+                toast.success("Welcome");
                 navigate("/dashboard");
             } catch (err: any) {
                 setError(err.message || "Authentication failed");
@@ -60,12 +60,12 @@ const AuthCallback = () => {
         <div className="min-h-screen bg-page flex items-center justify-center">
             {error ? (
                 <div className="text-center">
-                    <p className="text-red-500 text-base mb-2">{error}</p>
+                    <p className="text-red-600 text-base mb-2">{error}</p>
                     <p className="text-gray-600 text-sm">Redirecting to login...</p>
                 </div>
             ) : (
                 <div className="flex flex-col items-center gap-4">
-                    <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-brand-800 border-t-transparent rounded-full animate-spin" />
                     <p className="text-gray-600 text-sm">Completing sign in...</p>
                 </div>
             )}

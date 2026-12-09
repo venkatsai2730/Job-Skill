@@ -152,9 +152,9 @@ export function ExperienceEditor({ experience, dispatch }: Readonly<Props>) {
             {/* Current badge + delete */}
             <div className="flex items-center gap-2 ml-3">
               {exp.dates?.toLowerCase().includes("present") && (
-                <span className="bg-emerald-50 text-emerald-600 text-xs px-2.5 py-1 rounded-full font-medium">Current</span>
+                <span className="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-medium">Current</span>
               )}
-              <button type="button" onClick={() => removeEntry(entryIdx)} title="Remove entry" className="opacity-0 group-hover:opacity-100 p-1.5 text-red-400 hover:bg-red-500/10 rounded-lg transition-all">
+              <button type="button" onClick={() => removeEntry(entryIdx)} title="Remove entry" className="opacity-0 group-hover:opacity-100 p-1.5 text-red-600 hover:bg-red-500/10 rounded-lg transition-all">
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -184,7 +184,7 @@ export function ExperienceEditor({ experience, dispatch }: Readonly<Props>) {
                     {bullet}
                   </button>
                 )}
-                <button type="button" onClick={() => removeBullet(entryIdx, bulletIdx)} title="Remove bullet" className="opacity-0 group-hover/bullet:opacity-100 p-1 text-red-400 hover:bg-red-500/10 rounded transition-all shrink-0">
+                <button type="button" onClick={() => removeBullet(entryIdx, bulletIdx)} title="Remove bullet" className="opacity-0 group-hover/bullet:opacity-100 p-1 text-red-600 hover:bg-red-500/10 rounded transition-all shrink-0">
                   <Trash2 className="w-3 h-3" />
                 </button>
               </li>

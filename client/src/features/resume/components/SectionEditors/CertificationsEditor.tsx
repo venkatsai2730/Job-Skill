@@ -42,7 +42,7 @@ export function CertificationsEditor({ certifications, dispatch }: Readonly<Prop
             type="button"
             onClick={() => removeItem(idx)}
             title="Remove"
-            className="opacity-0 group-hover/cert:opacity-100 p-1 text-red-400 hover:bg-red-500/10 rounded transition-all mt-1"
+            className="opacity-0 group-hover/cert:opacity-100 p-1 text-red-600 hover:bg-red-500/10 rounded transition-all mt-1"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>

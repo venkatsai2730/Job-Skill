@@ -25,7 +25,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-violet-500 flex items-center justify-center shadow-lg shadow-purple-600/20 group-hover:shadow-purple-600/40 transition-shadow">
+            <div className="w-9 h-9 rounded-xl bg-brand-700 flex items-center justify-center shadow-lg shadow-brand-700/20 group-hover:shadow-brand-700/40 transition-shadow">
               <Zap className="w-5 h-5 text-white" />
             </div>
             <span className="font-display font-bold text-lg text-foreground tracking-tight">JobSkill AI</span>
@@ -34,7 +34,7 @@ const Navbar = () => {
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <a key={link.label} href={link.href}
-                className="text-gray-600 hover:text-foreground transition-colors text-sm font-medium px-4 py-2 rounded-lg hover:bg-white/70">
+                className="text-gray-600 hover:text-foreground transition-colors text-sm font-medium px-4 py-2 rounded-lg hover:bg-white">
                 {link.label}
               </a>
             ))}
@@ -45,7 +45,7 @@ const Navbar = () => {
               Log In
             </Link>
             <Link to="/auth"
-              className="bg-gradient-to-r from-purple-600 to-violet-500 hover:from-purple-500 hover:to-violet-400 text-white font-semibold text-sm px-6 py-2.5 rounded-full transition-all hover:shadow-[0_0_30px_rgba(124,58,237,0.4)]">
+              className="bg-brand-700 hover:from-brand-800 hover:to-brand-500 text-white font-semibold text-sm px-6 py-2.5 rounded-full transition-all hover:shadow-[0_0_30px_rgba(124,58,237,0.4)]">
               Try for free
             </Link>
           </div>
@@ -63,13 +63,13 @@ const Navbar = () => {
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link) => (
                 <a key={link.label} href={link.href}
-                  className="block text-gray-600 hover:text-foreground text-sm py-2.5 px-3 rounded-lg hover:bg-white/70"
+                  className="block text-gray-600 hover:text-foreground text-sm py-2.5 px-3 rounded-lg hover:bg-white"
                   onClick={() => setMobileOpen(false)}>
                   {link.label}
                 </a>
               ))}
               <Link to="/auth"
-                className="block bg-gradient-to-r from-purple-600 to-violet-500 text-white font-semibold text-sm px-5 py-2.5 rounded-full text-center mt-4"
+                className="block bg-brand-700 text-white font-semibold text-sm px-5 py-2.5 rounded-full text-center mt-4"
                 onClick={() => setMobileOpen(false)}>
                 Try for free
               </Link>

@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Link2, Copy, Check, ArrowRight, ChevronDown, ChevronUp, Loader2, AlertCircle, RotateCcw } from "lucide-react";
+import { Link2, Copy, Check, ArrowRight, ChevronDown, ChevronUp, Loader2, AlertCircle, RotateCcw, Search, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { api } from "../lib/api";
 
@@ -184,7 +184,7 @@ const LinkedInOptimizer = () => {
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex items-center gap-2 text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3"
+              className="flex items-center gap-2 text-sm text-red-600 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3"
             >
               <AlertCircle className="w-4 h-4 shrink-0" />
               {errorMsg}
@@ -231,7 +231,7 @@ const LinkedInOptimizer = () => {
             exit={{ opacity: 0 }}
             className="glass-card p-10 text-center space-y-3"
           >
-            <div className="text-4xl">🔍</div>
+            <Search className="w-10 h-10 text-brand-300 mx-auto" aria-hidden="true" />
             <p className="text-foreground font-medium">Paste your LinkedIn URL above and click Analyze</p>
             <p className="text-white-60 text-sm max-w-sm mx-auto">
               AI will score your Headline, About, Experience, and Skills sections then generate optimised rewrites.
@@ -319,9 +319,9 @@ const LinkedInOptimizer = () => {
                       </h4>
                       <p className="text-white-60 text-sm leading-relaxed">{s.current}</p>
                     </div>
-                    <div className="glass-card p-5 border-l-4 border-l-blue-electric shadow-[0_4px_20px_rgba(59,91,255,0.1)]">
+                    <div className="glass-card p-5 border-l-4 border-l-blue-electric shadow-card">
                       <h4 className="text-blue-electric text-xs uppercase tracking-wider font-semibold mb-2">
-                        ✦ AI Optimized — {s.name}
+                        <Sparkles className="w-3.5 h-3.5 inline -mt-0.5 mr-1" aria-hidden="true" />AI optimized: {s.name}
                       </h4>
                       <p className="text-white-90 text-sm leading-relaxed">{s.optimized}</p>
                     </div>
