@@ -9,7 +9,7 @@ const Footer = () => (
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
         <ScrollReveal direction="up" className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-9 h-9 rounded-xl bg-brand-700 flex items-center justify-center shadow-lg shadow-brand-700/15">
+            <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/15">
               <Zap className="w-5 h-5 text-white" />
             </div>
             <span className="font-display font-bold text-foreground">JobSkill AI</span>

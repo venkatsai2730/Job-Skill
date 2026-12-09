@@ -20,8 +20,8 @@ interface Props {
 const MAX_TAGS = 5;
 const LABEL_CLS = "block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2";
 const INPUT_CLS =
-  "w-full h-10 bg-white border border-input rounded-lg px-3 text-sm text-ink placeholder:text-gray-500 " +
-  "focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20";
+  "w-full h-10 bg-white border border-input rounded-lg px-3 text-sm text-slate-800 placeholder:text-gray-500 " +
+  "focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20";
 
 function TagInput({ label, placeholder, values, onChange, suggestions }: {
   label: string; placeholder: string; values: string[]; onChange: (v: string[]) => void; suggestions: string[];
@@ -43,10 +43,10 @@ function TagInput({ label, placeholder, values, onChange, suggestions }: {
       {values.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mb-2">
           {values.map(v => (
-            <span key={v} className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1 rounded-md bg-brand-50 border border-brand-100 text-sm font-medium text-brand-800">
+            <span key={v} className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1 rounded-md bg-blue-50 border border-blue-200 text-sm font-medium text-blue-700">
               {v}
               <button type="button" onClick={() => onChange(values.filter(x => x !== v))} aria-label={`Remove ${v}`}
-                className="w-5 h-5 inline-flex items-center justify-center rounded hover:bg-brand-100">
+                className="w-5 h-5 inline-flex items-center justify-center rounded hover:bg-blue-100">
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </span>
@@ -68,7 +68,7 @@ function TagInput({ label, placeholder, values, onChange, suggestions }: {
           From your résumé:
           {unused.map(s => (
             <button type="button" key={s} onClick={() => add(s)}
-              className="inline-flex items-center gap-1 h-7 px-2 rounded-md border border-dashed border-gray-300 text-sm text-ink hover:border-brand-500 hover:text-brand-800">
+              className="inline-flex items-center gap-1 h-7 px-2 rounded-md border border-dashed border-gray-300 text-sm text-slate-700 hover:border-blue-500 hover:text-blue-600">
               <Plus className="w-3 h-3" aria-hidden="true" /> {s}
             </button>
           ))}
@@ -90,7 +90,7 @@ function ToggleGroup<T extends string>({ label, options, labels, values, onChang
           return (
             <button type="button" key={o} aria-pressed={on}
               onClick={() => onChange(on ? values.filter(v => v !== o) : [...values, o])}
-              className={`h-8 px-3 rounded-lg border text-sm font-medium transition-colors ${on ? "bg-brand-800 text-white border-brand-800" : "bg-white text-ink border-border hover:border-brand-300"}`}>
+              className={`h-8 px-3 rounded-lg border text-sm font-medium transition-colors ${on ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-700 border-border hover:border-blue-300"}`}>
               {labels[o]}
             </button>
           );
@@ -137,7 +137,7 @@ export function JobPreferencesDialog({ open, onOpenChange, initial, suggestions,
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="font-display text-xl text-brand-800">Job preferences</DialogTitle>
+          <DialogTitle className="font-display text-xl text-foreground">Job preferences</DialogTitle>
           <DialogDescription>
             Jobs that meet these rank first, and each job's fit score explains how it compares.
           </DialogDescription>
@@ -163,14 +163,14 @@ export function JobPreferencesDialog({ open, onOpenChange, initial, suggestions,
           <div className="divide-y divide-border border-y border-border">
             <div className="flex items-center justify-between gap-4 py-3">
               <div>
-                <p id="pref-sponsor" className="text-sm font-semibold text-ink">I need visa sponsorship</p>
+                <p id="pref-sponsor" className="text-sm font-semibold text-slate-800">I need visa sponsorship</p>
                 <p className="text-xs text-muted-foreground mt-0.5">Jobs whose description says they don't sponsor are ranked lower.</p>
               </div>
               <Switch checked={prefs.needs_sponsorship} onCheckedChange={v => set("needs_sponsorship", v)} aria-labelledby="pref-sponsor" />
             </div>
             <div className="flex items-center justify-between gap-4 py-3">
               <div>
-                <p id="pref-alerts" className="text-sm font-semibold text-ink">New-match alerts</p>
+                <p id="pref-alerts" className="text-sm font-semibold text-slate-800">New-match alerts</p>
                 <p className="text-xs text-muted-foreground mt-0.5">At most one notification a day when strong new matches are posted.</p>
               </div>
               <Switch checked={prefs.alerts_enabled} onCheckedChange={v => set("alerts_enabled", v)} aria-labelledby="pref-alerts" />

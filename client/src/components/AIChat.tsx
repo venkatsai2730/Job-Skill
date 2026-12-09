@@ -31,10 +31,10 @@ function ModelBadge({ provider, model }: { provider?: string; model?: string }) 
 
 function formatMarkdown(text: string) {
     return text
-        .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre class="bg-gray-50 border border-gray-200 rounded-lg p-3 my-2 overflow-x-auto text-sm font-mono text-brand-800 shadow-inner"><code>$2</code></pre>')
-        .replace(/`([^`]+)`/g, '<code class="bg-brand-50 px-1.5 py-0.5 rounded text-brand-800 border border-brand-100 text-sm font-mono">$1</code>')
+        .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre class="bg-gray-50 border border-gray-200 rounded-lg p-3 my-2 overflow-x-auto text-sm font-mono text-blue-600 shadow-inner"><code>$2</code></pre>')
+        .replace(/`([^`]+)`/g, '<code class="bg-blue-50 px-1.5 py-0.5 rounded text-blue-600 border border-blue-100 text-sm font-mono">$1</code>')
         // Links: [text](url) → clickable styled link
-        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-brand-700 font-semibold hover:text-brand-800 underline decoration-brand-300 underline-offset-2 transition-colors">$1 ↗</a>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-blue-600 font-semibold hover:text-blue-600 underline decoration-blue-300 underline-offset-2 transition-colors">$1 ↗</a>')
         // Bold
         .replace(/\*\*(.*?)\*\*/g, "<strong class='text-gray-900'>$1</strong>")
         // Headers
@@ -130,9 +130,9 @@ function ATSAnalysisCard({ data }: { data: any }) {
     ];
 
     return (
-        <div className="mt-4 bg-white backdrop-blur-md border border-gray-200/60 rounded-xl overflow-hidden shadow-xl shadow-brand-800/5">
+        <div className="mt-4 bg-white backdrop-blur-md border border-gray-200/60 rounded-xl overflow-hidden shadow-xl shadow-blue-600/5">
             {/* Header — Score Display */}
-            <div className="px-5 py-4 bg-gradient-to-r from-brand-50/50 to-transparent border-b border-gray-200/60">
+            <div className="px-5 py-4 bg-gradient-to-r from-blue-50/50 to-transparent border-b border-gray-200/60">
                 <div className="flex items-center gap-4">
                     {/* Score Circle */}
                     <div className={`relative w-20 h-20 rounded-full border-4 ${score >= 80 ? 'border-emerald-400' : score >= 60 ? 'border-amber-400' : 'border-rose-400'} flex items-center justify-center shadow-lg ${scoreGlow(score)} flex-shrink-0`}>
@@ -160,7 +160,7 @@ function ATSAnalysisCard({ data }: { data: any }) {
                         onClick={() => setActiveTab(tab.key)}
                         className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-medium transition-all border-b-2
                             ${activeTab === tab.key
-                                ? "text-brand-700 border-brand-700 bg-brand-50/50"
+                                ? "text-blue-600 border-blue-600 bg-blue-50/50"
                                 : "text-gray-500 border-transparent hover:text-gray-700 hover:bg-black/5"}`}
                     >
                         <tab.icon className="w-3.5 h-3.5" />
@@ -234,7 +234,7 @@ function ATSAnalysisCard({ data }: { data: any }) {
                                 <h4 className="text-xs text-gray-500 uppercase tracking-widest font-semibold">AI-Detected Skills</h4>
                                 <div className="flex flex-wrap gap-1">
                                     {inferredSkills.slice(0, 15).map((skill: string, i: number) => (
-                                        <span key={i} className="px-2 py-0.5 rounded-md bg-brand-800/10 border border-brand-800/20 text-brand-300 text-xs">
+                                        <span key={i} className="px-2 py-0.5 rounded-md bg-blue-600/10 border border-blue-600/20 text-blue-300 text-xs">
                                             {skill}
                                         </span>
                                     ))}
@@ -403,12 +403,12 @@ function MessageBubble({ message }: { message: any }) {
     return (
         <div className={`flex gap-3 ${isUser ? "justify-end" : "justify-start"} group`}>
             {!isUser && (
-                <div className="w-8 h-8 rounded-xl bg-brand-800 flex items-center justify-center text-white text-xs font-bold flex-shrink-0 mt-1 shadow-lg shadow-brand-800/20">
+                <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xs font-bold flex-shrink-0 mt-1 shadow-lg shadow-blue-600/20">
                     ✦
                 </div>
             )}
             <div className={`max-w-[80%] rounded-xl px-5 py-3.5 text-sm leading-relaxed ${isUser
-                ? "bg-brand-700 text-white rounded-br-md shadow-md shadow-brand-800/20"
+                ? "bg-blue-600 text-white rounded-br-md shadow-md shadow-blue-600/20"
                 : "bg-white text-gray-800 border border-gray-200/50 shadow-sm rounded-bl-md"}`}>
                 
                 {isUser ? (
@@ -432,7 +432,7 @@ function MessageBubble({ message }: { message: any }) {
 
                         {/* Legacy: score dataPayload */}
                         {payload && payload.type === "score" && payload.data && (
-                            <div className="bg-white border border-brand-200 rounded-xl p-4 mt-3 flex flex-col gap-3 shadow-md shadow-brand-800/5">
+                            <div className="bg-white border border-blue-200 rounded-xl p-4 mt-3 flex flex-col gap-3 shadow-md shadow-blue-600/5">
                                 <div className="flex items-center justify-between">
                                     <span className="text-gray-500 text-xs uppercase tracking-wider font-semibold">Live ATS Score</span>
                                     <span className={`text-xl font-display font-bold ${payload.data.ats_score > 75 ? 'text-emerald-700' : 'text-amber-700'}`}>
@@ -466,7 +466,7 @@ function MessageBubble({ message }: { message: any }) {
                                      </button>
                                 </div>
                                 <div className="max-h-48 overflow-y-auto rounded bg-white border border-gray-200 p-3">
-                                    <pre className="text-xs text-brand-800 font-mono">
+                                    <pre className="text-xs text-blue-600 font-mono">
                                         <code>{payload.data}</code>
                                     </pre>
                                 </div>
@@ -487,10 +487,10 @@ function MessageBubble({ message }: { message: any }) {
 function TypingIndicator({ isAnalyzing }: { isAnalyzing?: boolean }) {
     return (
         <div className="flex gap-3 justify-start">
-            <div className="w-8 h-8 rounded-xl bg-brand-800 flex items-center justify-center text-white text-xs font-bold flex-shrink-0 shadow-lg shadow-brand-800/20">✦</div>
+            <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xs font-bold flex-shrink-0 shadow-lg shadow-blue-600/20">✦</div>
             <div className="bg-white border border-gray-200/60 rounded-xl rounded-bl-md px-5 py-3.5 shadow-sm">
                 <div className="flex gap-1.5 items-center h-5">
-                    {[0, 1, 2].map(i => <div key={i} className="w-2 h-2 bg-brand-800 rounded-full animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />)}
+                    {[0, 1, 2].map(i => <div key={i} className="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />)}
                     <span className="text-gray-500 text-xs ml-2">
                         {isAnalyzing ? "📄 Analyzing your resume..." : "Aria is thinking..."}
                     </span>
@@ -510,13 +510,13 @@ function ConversationItem({ conv, isActive, onSelect, onDelete, onRename }: {
 
     return (
         <div className={`group flex items-center gap-2 px-3 py-2.5 rounded-xl cursor-pointer transition-all text-sm
-            ${isActive ? "bg-brand-50 text-brand-800 border border-brand-200 shadow-sm" : "text-gray-600 hover:bg-white hover:text-gray-900 border border-transparent hover:shadow-sm"}`}
+            ${isActive ? "bg-blue-50 text-blue-600 border border-blue-200 shadow-sm" : "text-gray-600 hover:bg-white hover:text-gray-900 border border-transparent hover:shadow-sm"}`}
             onClick={() => !editing && onSelect()}>
             <MessageSquare className="w-4 h-4 shrink-0 opacity-60" />
             {editing ? (
                 <input value={editTitle} onChange={e => setEditTitle(e.target.value)}
                     onBlur={handleRename} onKeyDown={e => e.key === "Enter" && handleRename()}
-                    className="flex-1 bg-transparent text-gray-900 text-sm outline-none border-b border-brand-500"
+                    className="flex-1 bg-transparent text-gray-900 text-sm outline-none border-b border-blue-500"
                     autoFocus onClick={e => e.stopPropagation()} />
             ) : <span className="flex-1 truncate text-sm font-medium">{conv.title}</span>}
             <div className="relative">
@@ -656,12 +656,12 @@ export default function AIChat() {
     };
 
     return (
-        <div className="flex h-[calc(100vh-4rem)] bg-gradient-to-br from-brand-50/50 via-amber-50/50 to-brand-50/50">
+        <div className="flex h-[calc(100vh-4rem)] bg-gradient-to-br from-blue-50/50 via-amber-50/50 to-indigo-50/50">
             {/* Sidebar */}
             <div className={`${sidebarOpen ? "w-72" : "w-0"} transition-all duration-300 overflow-hidden border-r border-gray-200/60 bg-white/40 backdrop-blur-md flex flex-col shrink-0`}>
                 <div className="p-3 border-b border-gray-200/60">
                     <button onClick={clearChat}
-                        className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 text-brand-800 hover:bg-brand-100 transition-all text-sm font-semibold border border-brand-200">
+                        className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 transition-all text-sm font-semibold border border-blue-200">
                         <Plus className="w-4 h-4" /> New Chat
                     </button>
                 </div>
@@ -686,7 +686,7 @@ export default function AIChat() {
                 <div className="flex-1 overflow-y-auto px-4 py-6 space-y-5 max-w-4xl mx-auto w-full">
                     {loadingHistory ? (
                         <div className="flex flex-col items-center justify-center py-20 gap-3">
-                            <Loader2 className="w-8 h-8 text-brand-800 animate-spin" />
+                            <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
                             <p className="text-gray-500 text-sm">Loading conversation...</p>
                         </div>
                     ) : (
@@ -709,7 +709,7 @@ export default function AIChat() {
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             {QUICK_PROMPTS.map(p => (
                                 <button key={p.label} onClick={() => handleQuickPrompt(p.text, p.feature)} disabled={isLoading}
-                                    className="flex items-center gap-2 text-xs px-3 py-2.5 rounded-xl border border-gray-200/60 text-gray-600 bg-white backdrop-blur-sm hover:bg-white hover:text-gray-900 hover:border-brand-300 transition-all disabled:opacity-50 text-left shadow-sm">
+                                    className="flex items-center gap-2 text-xs px-3 py-2.5 rounded-xl border border-gray-200/60 text-gray-600 bg-white backdrop-blur-sm hover:bg-white hover:text-gray-900 hover:border-blue-300 transition-all disabled:opacity-50 text-left shadow-sm">
                                     <span className="text-base">{p.icon}</span>
                                     <span className="font-medium">{p.label}</span>
                                 </button>
@@ -727,8 +727,8 @@ export default function AIChat() {
                                 return (
                                     <div key={i} className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium border ${
                                         isResume
-                                            ? "bg-brand-50 border-brand-200 text-brand-800"
-                                            : "bg-brand-50 border-brand-200 text-brand-800"
+                                            ? "bg-blue-50 border-blue-200 text-blue-600"
+                                            : "bg-blue-50 border-blue-200 text-blue-600"
                                     }`}>
                                         {att.type === "image" ? (
                                             <div className="w-8 h-8 rounded overflow-hidden"><img src={`data:${att.mimeType};base64,${att.base64}`} alt="" className="w-full h-full object-cover" /></div>
@@ -741,16 +741,16 @@ export default function AIChat() {
                             })}
                         </div>
                     )}
-                    <div className="max-w-4xl mx-auto flex items-end gap-2 bg-white border border-gray-200 rounded-xl px-2 py-2 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 shadow-inner transition-all">
+                    <div className="max-w-4xl mx-auto flex items-end gap-2 bg-white border border-gray-200 rounded-xl px-2 py-2 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 shadow-inner transition-all">
                         <div className="flex flex-col gap-0.5">
                             <button type="button" onClick={() => document.getElementById("chat-doc-upload")?.click()}
-                                className="p-2 text-gray-500 hover:text-brand-700 transition-colors" title="Upload Resume (PDF/DOCX)">
+                                className="p-2 text-gray-500 hover:text-blue-600 transition-colors" title="Upload Resume (PDF/DOCX)">
                                 <Paperclip className="w-5 h-5" />
                                 <input type="file" id="chat-doc-upload" className="hidden" accept=".txt,.md,.pdf,.docx"
                                     onChange={e => { const f = e.target.files?.[0]; if (f) handleFileUpload(f, "doc"); e.target.value = ""; }} />
                             </button>
                             <button type="button" onClick={() => document.getElementById("chat-img-upload")?.click()}
-                                className="p-2 text-gray-500 hover:text-brand-700 transition-colors" title="Upload Image">
+                                className="p-2 text-gray-500 hover:text-blue-600 transition-colors" title="Upload Image">
                                 <ImageIcon className="w-5 h-5" />
                                 <input type="file" id="chat-img-upload" className="hidden" accept="image/*"
                                     onChange={e => { const f = e.target.files?.[0]; if (f) handleFileUpload(f, "img"); e.target.value = ""; }} />
@@ -763,7 +763,7 @@ export default function AIChat() {
                             style={{ minHeight: "40px" }}
                             onInput={(e: any) => { e.target.style.height = "40px"; e.target.style.height = e.target.scrollHeight + "px"; }} />
                         <button onClick={handleSend} disabled={isLoading || (!input.trim() && attachments.length === 0)}
-                            className="bg-brand-700 text-white rounded-xl p-3 h-10 w-10 hover:bg-brand-800 disabled:opacity-40 transition-colors flex items-center justify-center flex-shrink-0 mb-1 shadow-md shadow-brand-800/20">
+                            className="bg-blue-600 text-white rounded-xl p-3 h-10 w-10 hover:bg-blue-600 disabled:opacity-40 transition-colors flex items-center justify-center flex-shrink-0 mb-1 shadow-md shadow-blue-600/20">
                             <Send className="w-4 h-4" />
                         </button>
                     </div>

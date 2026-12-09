@@ -157,12 +157,12 @@ export function formatExperience(min: number | null | undefined, max: number | n
   return null;
 }
 
-/** Tone for a 0-100 fit score. Success green for strong, brand navy for good,
- *  gold for fair, neutral for low. All text classes meet 4.5:1 on white. */
+/** Tone for a 0-100 fit score. Emerald for strong, blue for good,
+ *  amber for fair, slate for low. */
 export function fitTone(score: number): { text: string; bar: string; chip: string } {
   if (score >= 80) return { text: "text-emerald-700", bar: "bg-emerald-600", chip: "bg-emerald-50 text-emerald-800 border-emerald-200" };
-  if (score >= 65) return { text: "text-brand-800", bar: "bg-brand-800", chip: "bg-brand-50 text-brand-800 border-brand-200" };
-  if (score >= 45) return { text: "text-amber-800", bar: "bg-gold-deep", chip: "bg-gold-soft text-amber-900 border-amber-200" };
+  if (score >= 65) return { text: "text-blue-700", bar: "bg-blue-600", chip: "bg-blue-50 text-blue-800 border-blue-200" };
+  if (score >= 45) return { text: "text-amber-700", bar: "bg-amber-500", chip: "bg-amber-50 text-amber-800 border-amber-200" };
   return { text: "text-gray-600", bar: "bg-gray-400", chip: "bg-gray-50 text-gray-700 border-gray-200" };
 }
 

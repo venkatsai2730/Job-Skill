@@ -195,10 +195,10 @@ const SUGGESTIONS: Record<string, { label: string; cmd: string }[]> = {
 
 // ── Score Color Helper ───────────────────────────────────
 function scoreColor(score: number): string {
-    if (score >= 80) return "#1E7F4F";
-    if (score >= 60) return "#B54708";
-    if (score >= 40) return "#C4320A";
-    return "#B42318";
+    if (score >= 80) return "#22c55e";
+    if (score >= 60) return "#f59e0b";
+    if (score >= 40) return "#ef4444";
+    return "#dc2626";
 }
 
 function scoreGrade(score: number): string {
@@ -245,14 +245,14 @@ function TypingDots({ thinkingText }: { thinkingText?: string }) {
                 {[0, 1, 2].map(i => (
                     <motion.span
                         key={i}
-                        className="w-2 h-2 rounded-full bg-brand-800"
+                        className="w-2 h-2 rounded-full bg-blue-600"
                         animate={{ opacity: [0.3, 1, 0.3], scale: [0.85, 1, 0.85] }}
                         transition={{ duration: 1.0, repeat: Infinity, delay: i * 0.15 }}
                     />
                 ))}
             </div>
             {thinkingText && (
-                <span className="text-xs text-brand-800 font-medium animate-pulse">
+                <span className="text-xs text-blue-600 font-medium animate-pulse">
                     {thinkingText}
                 </span>
             )}
@@ -289,7 +289,7 @@ function ToolsBadge({ tools }: { tools: string[] }) {
         <div className="mt-1.5">
             <button
                 onClick={() => setExpanded(!expanded)}
-                className="flex items-center gap-1 text-xs text-gray-500 hover:text-brand-800 transition-colors"
+                className="flex items-center gap-1 text-xs text-gray-500 hover:text-blue-600 transition-colors"
             >
                 <Zap className="w-3 h-3" />
                 {tools.length} tool{tools.length > 1 ? 's' : ''} used
@@ -298,7 +298,7 @@ function ToolsBadge({ tools }: { tools: string[] }) {
             {expanded && (
                 <div className="flex flex-wrap gap-1 mt-1">
                     {tools.map((t, i) => (
-                        <span key={i} className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-brand-50 text-brand-700 border border-brand-100">
+                        <span key={i} className="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs bg-blue-50 text-blue-600 border border-blue-100">
                             {TOOL_LABELS[t] || t}
                         </span>
                     ))}
@@ -318,9 +318,9 @@ function MarkdownContent({ content }: { content: string }) {
             prose-li:text-xs prose-li:text-gray-700 prose-li:leading-relaxed prose-li:my-0.5
             prose-ul:my-1 prose-ol:my-1 prose-ul:pl-3.5 prose-ol:pl-3.5
             prose-strong:text-gray-900 prose-strong:font-semibold
-            prose-code:text-brand-800 prose-code:bg-brand-50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-xs prose-code:font-mono
+            prose-code:text-blue-600 prose-code:bg-blue-50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-xs prose-code:font-mono
             prose-pre:bg-white prose-pre:backdrop-blur-sm prose-pre:border prose-pre:border-gray-200/50 prose-pre:rounded-lg prose-pre:p-2.5 prose-pre:text-xs prose-pre:text-gray-800
-            prose-a:text-brand-700 prose-a:no-underline hover:prose-a:underline focus-visible:prose-a:outline-none focus-visible:prose-a:ring-2 focus-visible:prose-a:ring-brand-800 focus-visible:prose-a:rounded
+            prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline focus-visible:prose-a:outline-none focus-visible:prose-a:ring-2 focus-visible:prose-a:ring-blue-600 focus-visible:prose-a:rounded
             [&>*:first-child]:mt-0 [&>*:last-child]:mb-0
         ">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
@@ -364,13 +364,13 @@ function LatexResult({ latex, pdfBase64, compileError, onCopy }: {
                     <div className="flex items-center gap-2 mt-2">
                         <button
                             onClick={downloadPdf}
-                            className="flex-1 px-3 py-2 bg-brand-700 hover:bg-brand-800 text-white rounded-lg text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-brand-800"
+                            className="flex-1 px-3 py-2 bg-blue-600 hover:bg-blue-600 text-white rounded-lg text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600"
                         >
                             ⬇ Download PDF
                         </button>
                         <button
                             onClick={() => setShowSource((s) => !s)}
-                            className="px-3 py-2 bg-white border border-gray-300 text-gray-600 rounded-lg text-xs font-medium hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-800"
+                            className="px-3 py-2 bg-white border border-gray-300 text-gray-600 rounded-lg text-xs font-medium hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600"
                         >
                             {showSource ? "Hide" : "View"} LaTeX
                         </button>
@@ -386,12 +386,12 @@ function LatexResult({ latex, pdfBase64, compileError, onCopy }: {
                 <div className="relative group mt-2">
                     <textarea
                         readOnly
-                        className="w-full h-28 bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-xs font-mono text-gray-800 resize-none outline-none focus:ring-2 focus:ring-brand-800 shadow-inner"
+                        className="w-full h-28 bg-gray-50 border border-gray-300 rounded-lg p-2.5 text-xs font-mono text-gray-800 resize-none outline-none focus:ring-2 focus:ring-blue-600 shadow-inner"
                         value={latex}
                     />
                     <button
                         onClick={() => onCopy(latex)}
-                        className="absolute top-2 right-2 px-2 py-1 bg-white border border-gray-200 text-gray-600 rounded text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity hover:bg-gray-50 shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-800"
+                        className="absolute top-2 right-2 px-2 py-1 bg-white border border-gray-200 text-gray-600 rounded text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity hover:bg-gray-50 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
                     >
                         Copy
                     </button>
@@ -686,10 +686,10 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                     {/* Platform Bars */}
                     <div className="space-y-2">
                         {[
-                            { name: "Greenhouse", score: gh?.overallScore || 0, color: "#1E7F4F" },
-                            { name: "Lever", score: lv?.overallScore || 0, color: "#0A2540" },
-                            { name: "Ashby", score: ashby?.overallScore || 0, color: "#3A6390" },
-                            { name: "Naukri", score: naukri?.overallScore || 0, color: "#E8AE1C" },
+                            { name: "Greenhouse", score: gh?.overallScore || 0, color: "#22c55e" },
+                            { name: "Lever", score: lv?.overallScore || 0, color: "#2563eb" },
+                            { name: "Ashby", score: ashby?.overallScore || 0, color: "#7c3aed" },
+                            { name: "Naukri", score: naukri?.overallScore || 0, color: "#f59e0b" },
                         ].map(p => (
                             <div key={p.name} className="space-y-1">
                                 <div className="flex justify-between text-xs">
@@ -737,7 +737,7 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                 {b.addedKeywords && b.addedKeywords.length > 0 && (
                                     <div className="mt-2 flex flex-wrap gap-1 pl-4.5">
                                         {b.addedKeywords.map((kw: string) => (
-                                            <span key={kw} className="bg-brand-100 text-brand-800 px-1.5 py-0.5 rounded text-xs font-medium">{kw}</span>
+                                            <span key={kw} className="bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded text-xs font-medium">{kw}</span>
                                         ))}
                                     </div>
                                 )}
@@ -754,13 +754,13 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                 <div className="mt-3 space-y-2">
                     {msg.data.generatedBullets.map((b: { bullet: string; focus: string }, i: number) => (
                         <button key={i}
-                            className="w-full text-left p-2.5 rounded-lg border border-gray-200 bg-white/50 hover:bg-white hover:border-brand-300 transition-colors group cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-800"
+                            className="w-full text-left p-2.5 rounded-lg border border-gray-200 bg-white/50 hover:bg-white hover:border-blue-300 transition-colors group cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
                             onClick={() => copyToClipboard(b.bullet)}
                         >
                             <p className="text-xs text-gray-800 leading-relaxed">{b.bullet}</p>
                             <div className="mt-1.5 flex justify-between items-center">
                                 <span className="text-xs text-gray-500 uppercase tracking-wider font-medium">{b.focus}</span>
-                                <Copy className="w-3 h-3 text-gray-500 group-hover:text-brand-700 transition-colors" />
+                                <Copy className="w-3 h-3 text-gray-500 group-hover:text-blue-600 transition-colors" />
                             </div>
                         </button>
                     ))}
@@ -774,13 +774,13 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                 <div className="mt-3 space-y-3">
                     {msg.data.categories.map((cat: { title: string; questions: { question: string; skill?: string; suggestedAnswer?: string }[] }, ci: number) => (
                         <div key={ci} className="rounded-lg border border-gray-200 overflow-hidden bg-white/50 shadow-sm">
-                            <div className="px-3 py-1.5 bg-brand-50 border-b border-gray-200">
-                                <p className="text-xs font-semibold text-brand-900 uppercase tracking-wider">{cat.title}</p>
+                            <div className="px-3 py-1.5 bg-blue-50 border-b border-gray-200">
+                                <p className="text-xs font-semibold text-slate-900 uppercase tracking-wider">{cat.title}</p>
                             </div>
                             <div className="p-2 space-y-1.5">
                                 {cat.questions.map((q: { question: string; skill?: string; suggestedAnswer?: string }, qi: number) => (
                                     <div key={qi} className="flex items-start gap-2 text-xs text-gray-700 leading-relaxed">
-                                        <ChevronRight className="w-3 h-3 text-brand-800 shrink-0 mt-0.5" />
+                                        <ChevronRight className="w-3 h-3 text-blue-600 shrink-0 mt-0.5" />
                                         <div>
                                             <p>{q.question}</p>
                                             {q.skill && <span className="text-xs text-gray-500 font-medium">{q.skill}</span>}
@@ -804,7 +804,7 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
             return (
                 <div className="mt-3 space-y-2">
                     {msg.data.jobs.slice(0, 5).map((j: { title: string; company: string; location: string; match_score?: number; job_url?: string }, i: number) => (
-                        <div key={i} className="p-2.5 rounded-lg border border-gray-200 bg-white hover:bg-white hover:border-brand-300 transition-colors shadow-sm focus-within:ring-2 focus-within:ring-brand-800">
+                        <div key={i} className="p-2.5 rounded-lg border border-gray-200 bg-white hover:bg-white hover:border-blue-300 transition-colors shadow-sm focus-within:ring-2 focus-within:ring-blue-600">
                             <div className="flex items-start justify-between gap-2">
                                 <div className="flex-1 min-w-0">
                                     <p className="text-xs font-semibold text-gray-900 truncate">{j.title}</p>
@@ -822,7 +822,7 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                             </div>
                             {j.job_url && (
                                 <a href={j.job_url} target="_blank" rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 mt-1.5 text-xs text-brand-700 hover:text-brand-900 font-medium transition-colors focus:outline-none focus:underline">
+                                    className="inline-flex items-center gap-1 mt-1.5 text-xs text-blue-600 hover:text-slate-900 font-medium transition-colors focus:outline-none focus:underline">
                                     Apply <ExternalLink className="w-2.5 h-2.5" />
                                 </a>
                             )}
@@ -855,13 +855,13 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                 onClick={() => setIsOpen(true)}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className={`fixed bottom-6 right-6 z-40 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-brand-300 rounded-full ${isOpen ? 'opacity-0 pointer-events-none scale-90' : 'opacity-100'}`}
+                className={`fixed bottom-6 right-6 z-40 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-300 rounded-full ${isOpen ? 'opacity-0 pointer-events-none scale-90' : 'opacity-100'}`}
             >
                 <div className="relative">
                     {/* Gradient pulse ring */}
-                    <div className="absolute inset-0 rounded-full bg-brand-500 animate-pulse-ring opacity-40" />
+                    <div className="absolute inset-0 rounded-full bg-blue-500 animate-pulse-ring opacity-40" />
                     {/* Main button */}
-                    <div className="relative w-14 h-14 rounded-full bg-brand-800 shadow-lg shadow-brand-800/25 flex items-center justify-center ring-2 ring-brand-800/20">
+                    <div className="relative w-14 h-14 rounded-full bg-blue-600 shadow-lg shadow-blue-600/25 flex items-center justify-center ring-2 ring-blue-600/20">
                         <Bot className="w-6 h-6 text-white" />
                     </div>
                     {/* Badge */}
@@ -889,14 +889,14 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                         exit={{ opacity: 0, scale: 0.8 }}
                         transition={{ type: "spring", damping: 25, stiffness: 350 }}
                         style={{ transformOrigin: "bottom right" }}
-                        className="fixed bottom-6 right-6 w-[400px] h-[600px] max-h-[85vh] flex flex-col rounded-xl shadow-xl shadow-black/10 z-50 overflow-hidden bg-gradient-to-b from-brand-100/95 via-amber-50/95 to-brand-100/95 backdrop-blur-md border border-border"
+                        className="fixed bottom-6 right-6 w-[400px] h-[600px] max-h-[85vh] flex flex-col rounded-xl shadow-xl shadow-black/10 z-50 overflow-hidden bg-gradient-to-b from-blue-100/95 via-amber-50/95 to-blue-100/95 backdrop-blur-md border border-border"
                     >
                         {/* ═══ HEADER ═══ */}
                         <div className="shrink-0 px-4 py-3 flex items-center justify-between border-b border-border bg-white/40 shadow-sm">
                             <div className="flex items-center gap-3">
                                 {/* Animated avatar */}
                                 <div className="relative">
-                                    <div className="w-9 h-9 rounded-full bg-brand-800 flex items-center justify-center shadow-sm shadow-brand-800/20">
+                                    <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center shadow-sm shadow-blue-600/20">
                                         <Bot className="w-4.5 h-4.5 text-white" />
                                     </div>
                                     <span className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full ring-2 ring-white ${loading ? 'bg-amber-400 animate-pulse' : 'bg-emerald-500'}`} />
@@ -919,7 +919,7 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                 <button
                                     onClick={clearChat}
                                     title="New Chat"
-                                    className="p-1.5 rounded-lg hover:bg-white text-gray-500 hover:text-brand-700 transition-all focus:outline-none focus:ring-2 focus:ring-brand-800"
+                                    className="p-1.5 rounded-lg hover:bg-white text-gray-500 hover:text-blue-600 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600"
                                 >
                                     <MessageSquarePlus className="w-3.5 h-3.5" />
                                 </button>
@@ -927,7 +927,7 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                 <button
                                     onClick={() => { clearChat(); toast.success("Chat cleared"); }}
                                     title="Clear Chat"
-                                    className="p-1.5 rounded-lg hover:bg-white text-gray-500 hover:text-rose-600 transition-all focus:outline-none focus:ring-2 focus:ring-brand-800"
+                                    className="p-1.5 rounded-lg hover:bg-white text-gray-500 hover:text-rose-600 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600"
                                 >
                                     <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -935,7 +935,7 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                 <button
                                     onClick={() => setIsOpen(false)}
                                     title="Close"
-                                    className="p-1.5 rounded-lg hover:bg-white text-gray-500 hover:text-gray-900 transition-all focus:outline-none focus:ring-2 focus:ring-brand-800"
+                                    className="p-1.5 rounded-lg hover:bg-white text-gray-500 hover:text-gray-900 transition-all focus:outline-none focus:ring-2 focus:ring-blue-600"
                                 >
                                     <X className="w-4 h-4" />
                                 </button>
@@ -957,7 +957,7 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                         className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}
                                     >
                                         <div className={`max-w-[88%] ${msg.role === "user"
-                                            ? "rounded-xl rounded-br-md px-3.5 py-2.5 bg-brand-700 shadow-md shadow-brand-800/20"
+                                            ? "rounded-xl rounded-br-md px-3.5 py-2.5 bg-blue-600 shadow-md shadow-blue-600/20"
                                             : "rounded-xl rounded-bl-md px-3.5 py-2.5 bg-white backdrop-blur-sm border border-gray-200/50 shadow-sm"
                                         }`}>
                                             {msg.role === "user" ? (
@@ -1035,7 +1035,7 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                             key={s.cmd}
                                             onClick={() => handleSend(s.cmd, s.cmd)}
                                             disabled={!hasParsedResume && s.cmd !== "/help" && s.cmd !== "/jobs"}
-                                            className="text-xs px-2.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-800 hover:bg-brand-100 hover:border-brand-300 transition-all disabled:opacity-50 font-medium focus:outline-none focus:ring-2 focus:ring-brand-800"
+                                            className="text-xs px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-600 hover:bg-blue-100 hover:border-blue-300 transition-all disabled:opacity-50 font-medium focus:outline-none focus:ring-2 focus:ring-blue-600"
                                         >
                                             {s.label}
                                         </button>
@@ -1054,9 +1054,9 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                     <button
                                         key={tab.key}
                                         onClick={() => setActiveTab(tab.key)}
-                                        className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-brand-800 ${
+                                        className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-blue-600 ${
                                             activeTab === tab.key
-                                                ? 'bg-brand-100 text-brand-800 border border-brand-200'
+                                                ? 'bg-blue-100 text-blue-600 border border-blue-200'
                                                 : 'text-gray-500 hover:text-gray-700 hover:bg-black/5 border border-transparent'
                                         }`}
                                     >
@@ -1074,8 +1074,8 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                         disabled={loading || (action.needsResume && !hasParsedResume)}
                                         className="whitespace-nowrap shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all
                                             bg-white border border-gray-200/60 text-gray-600
-                                            hover:bg-brand-50 hover:border-brand-200 hover:text-brand-700
-                                            focus:outline-none focus:ring-2 focus:ring-brand-800 shadow-sm
+                                            hover:bg-blue-50 hover:border-blue-200 hover:text-blue-600
+                                            focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-sm
                                             disabled:opacity-40 disabled:pointer-events-none"
                                     >
                                         {action.icon}
@@ -1092,7 +1092,7 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                     onChange={(e) => setInput(e.target.value)}
                                     onKeyDown={handleKeyDown}
                                     placeholder={hasParsedResume ? "Ask anything or type /score..." : "Ask me about JobSkill features..."}
-                                    className="w-full rounded-xl pl-3.5 pr-10 py-2.5 text-sm resize-none outline-none max-h-24 min-h-[40px] text-gray-800 placeholder:text-gray-500 bg-white border border-gray-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 shadow-inner"
+                                    className="w-full rounded-xl pl-3.5 pr-10 py-2.5 text-sm resize-none outline-none max-h-24 min-h-[40px] text-gray-800 placeholder:text-gray-500 bg-white border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 shadow-inner"
                                     style={{
                                         scrollbarWidth: "none",
                                     }}
@@ -1102,10 +1102,10 @@ export function ResumeChatbot({ hasParsedResume, jobDescription: jobDescProp, re
                                 <button
                                     onClick={() => handleSend(input)}
                                     disabled={!input.trim() || loading}
-                                    className={`absolute right-1.5 bottom-1.5 p-1.5 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-brand-800 ${input.trim() ? 'bg-brand-800 text-white shadow-md' : 'text-gray-500 opacity-50'}`}
+                                    className={`absolute right-1.5 bottom-1.5 p-1.5 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-blue-600 ${input.trim() ? 'bg-blue-600 text-white shadow-md' : 'text-gray-500 opacity-50'}`}
                                 >
                                     {loading
-                                        ? <Loader2 className="w-4 h-4 text-brand-800 animate-spin" />
+                                        ? <Loader2 className="w-4 h-4 text-blue-600 animate-spin" />
                                         : <Send className="w-4 h-4" />
                                     }
                                 </button>

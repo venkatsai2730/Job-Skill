@@ -6,35 +6,35 @@ const features = [
     icon: MessageSquare,
     title: "AI Career Assistant",
     desc: "Chat with your personal AI advisor. Get tailored resume feedback, interview prep, and job search strategies.",
-    gradient: "from-brand-700 to-brand-800",
+    gradient: "from-blue-600 to-violet-500",
     span: "md:col-span-2",
   },
   {
     icon: FileSearch,
     title: "ATS Scanner",
     desc: "Instant ATS compatibility scoring. Know exactly where your resume stands before you apply.",
-    gradient: "from-brand-800 to-teal-400",
+    gradient: "from-cyan-500 to-teal-400",
     span: "",
   },
   {
     icon: Target,
     title: "Smart Job Matcher",
     desc: "AI matches your skills to open roles and highlights keyword gaps to boost your match score.",
-    gradient: "from-brand-800 to-brand-800",
+    gradient: "from-blue-500 to-indigo-500",
     span: "",
   },
   {
     icon: BarChart3,
     title: "Skill Gap Analysis",
     desc: "Identify missing skills and get AI-powered recommendations to upskill fast for 2026 market demands.",
-    gradient: "from-emerald-500 to-brand-800",
+    gradient: "from-emerald-500 to-cyan-500",
     span: "",
   },
   {
     icon: Linkedin,
     title: "LinkedIn Optimizer",
     desc: "Optimize your headline, about, and experience sections with AI-generated improvements.",
-    gradient: "from-brand-800 to-brand-500",
+    gradient: "from-blue-500 to-cyan-400",
     span: "",
   },
   {
@@ -49,14 +49,14 @@ const features = [
 const FeaturesSection = () => {
   return (
     <section id="features" className="py-28 px-4 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-brand-800/20 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-purple-500/20 to-transparent" />
 
       <div className="max-w-6xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-brand-500 border border-brand-800/20 bg-brand-800/5 mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse" />
+          <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-blue-500 border border-blue-600/20 bg-blue-600/5 mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
             Everything You Need
           </span>
           <h2 className="font-display text-4xl sm:text-5xl tracking-tight font-bold">
@@ -71,7 +71,7 @@ const FeaturesSection = () => {
             <motion.div key={feat.title}
               initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ delay: i * 0.08, duration: 0.5 }}
-              className={`group relative p-8 rounded-xl border border-border bg-white hover:bg-white transition-all duration-500 hover:border-brand-800/20 bento-glow ${feat.span}`}
+              className={`group relative p-8 rounded-xl border border-border bg-white hover:bg-white transition-all duration-500 hover:border-blue-600/20 bento-glow ${feat.span}`}
             >
               <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feat.gradient} flex items-center justify-center mb-5 opacity-80 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg`}>
                 <feat.icon className="w-6 h-6 text-white" />

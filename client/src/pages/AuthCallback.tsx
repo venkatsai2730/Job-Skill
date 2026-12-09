@@ -65,7 +65,7 @@ const AuthCallback = () => {
                 </div>
             ) : (
                 <div className="flex flex-col items-center gap-4">
-                    <div className="w-8 h-8 border-2 border-brand-800 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
                     <p className="text-gray-600 text-sm">Completing sign in...</p>
                 </div>
             )}

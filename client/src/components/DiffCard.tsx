@@ -50,7 +50,7 @@ function DiffItem({ patch }: { patch: ResumePatchItem }) {
                 className="w-full flex items-center justify-between px-3 py-2 bg-gray-50/80 hover:bg-gray-100/60 transition-colors text-left"
             >
                 <div className="flex items-center gap-2">
-                    <Pencil className="w-3 h-3 text-brand-800" />
+                    <Pencil className="w-3 h-3 text-blue-600" />
                     <span className="text-xs font-semibold text-gray-800">
                         {opLabel}: {sectionLabel}
                     </span>

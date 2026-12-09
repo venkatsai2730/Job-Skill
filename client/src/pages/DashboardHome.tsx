@@ -22,7 +22,7 @@ const ACTIVITY_ICONS: Record<string, React.ComponentType<{ className?: string }>
 function ActivityGlyph({ type }: { type: string }) {
   const Icon = ACTIVITY_ICONS[type] || Zap;
   return (
-    <span className="w-8 h-8 rounded-lg bg-brand-50 text-brand-800 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+    <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0" aria-hidden="true">
       <Icon className="w-4 h-4" />
     </span>
   );
@@ -45,7 +45,7 @@ const MetricRing = ({ score, label, color = "blue" }: { score: number; label: st
         <motion.circle
           cx="55" cy="55" r={r}
           fill="none"
-          stroke={color === "cyan" ? "#3A6390" : "#0A2540"}
+          stroke={color === "cyan" ? "#7c3aed" : "#2563eb"}
           strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -263,8 +263,8 @@ const DashboardHome = () => {
                   to={action.path}
                   className="glass-card-hover p-6 flex flex-col items-center gap-3 text-center"
                 >
-                  <div className="w-14 h-14 rounded-xl bg-brand-800/10 flex items-center justify-center">
-                    <action.icon className="w-7 h-7 text-brand-800" />
+                  <div className="w-14 h-14 rounded-xl bg-blue-600/10 flex items-center justify-center">
+                    <action.icon className="w-7 h-7 text-blue-600" />
                   </div>
                   <span className="text-foreground text-base font-semibold">{action.label}</span>
                   <span className="text-gray-600 text-sm">{action.desc}</span>
@@ -281,7 +281,7 @@ const DashboardHome = () => {
             className="glass-card p-7"
           >
             <div className="flex items-center gap-2.5 mb-4">
-              <Gift className="w-6 h-6 text-brand-800" />
+              <Gift className="w-6 h-6 text-blue-600" />
               <h3 className="font-display font-semibold text-foreground text-lg">Daily Free Allowance</h3>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
@@ -298,7 +298,7 @@ const DashboardHome = () => {
                   </div>
                   <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-brand-800 rounded-full transition-all"
+                      className="h-full bg-blue-600 rounded-full transition-all"
                       style={{ width: `${(credit.used / credit.total) * 100}%` }}
                     />
                   </div>
@@ -355,13 +355,13 @@ const DashboardHome = () => {
                       dataKey="score" 
                       stroke="url(#colorScore)" 
                       strokeWidth={3} 
-                      dot={{ fill: '#0A2540', r: 4, strokeWidth: 2, stroke: '#fff' }} 
-                      activeDot={{ r: 6, fill: '#0A2540', stroke: '#fff', strokeWidth: 2 }} 
+                      dot={{ fill: '#2563eb', r: 4, strokeWidth: 2, stroke: '#fff' }} 
+                      activeDot={{ r: 6, fill: '#2563eb', stroke: '#fff', strokeWidth: 2 }} 
                     />
                     <defs>
                       <linearGradient id="colorScore" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#3A6390" />
-                        <stop offset="100%" stopColor="#0A2540" />
+                        <stop offset="0%" stopColor="#7c3aed" />
+                        <stop offset="100%" stopColor="#2563eb" />
                       </linearGradient>
                     </defs>
                   </LineChart>
@@ -424,14 +424,14 @@ const DashboardHome = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="relative p-7 rounded-xl overflow-hidden glass-card bg-gradient-to-r from-white to-brand-50/50"
+              className="relative p-7 rounded-xl overflow-hidden glass-card bg-gradient-to-r from-white to-indigo-50/50"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-800/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
               
               <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <Users className="w-5 h-5 text-brand-800" />
+                    <Users className="w-5 h-5 text-blue-600" />
                     <h3 className="font-display font-semibold text-foreground text-lg">Invite Friends, Get Pro</h3>
                   </div>
                   <p className="text-gray-600 text-sm leading-relaxed mb-4">
@@ -448,7 +448,7 @@ const DashboardHome = () => {
                         setCopiedLink(true);
                         setTimeout(() => setCopiedLink(false), 2000);
                       }}
-                      className="px-4 py-2.5 bg-brand-800 hover:bg-brand-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center gap-2 shrink-0"
+                      className="px-4 py-2.5 bg-blue-600 hover:bg-blue-600 text-white text-sm font-medium rounded-lg transition-colors flex items-center gap-2 shrink-0"
                     >
                       {copiedLink ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
                       {copiedLink ? "Copied" : "Copy"}
@@ -463,7 +463,7 @@ const DashboardHome = () => {
                   <span className="text-gray-600 text-xs uppercase tracking-wider font-medium">Friends Joined</span>
                   <div className="w-full h-1.5 bg-gray-100 rounded-full mt-3 overflow-hidden">
                     <div 
-                      className="h-full bg-brand-800 transition-all" 
+                      className="h-full bg-blue-600 transition-all" 
                       style={{ width: `${Math.min(((referralData.inviteCount || 0) / 3) * 100, 100)}%` }} 
                     />
                   </div>
@@ -491,14 +491,14 @@ const DashboardHome = () => {
                   <MetricRing score={jobMatchScore || 0} label="Job Match" color="cyan" />
                 </div>
                 <p className="text-center text-gray-600 text-sm mt-4">
-                  Grade: <span className="font-mono font-bold text-brand-800 text-lg">{computeGrade(stats.current)}</span>
+                  Grade: <span className="font-mono font-bold text-blue-600 text-lg">{computeGrade(stats.current)}</span>
                 </p>
               </>
             ) : (
               <div className="flex flex-col items-center justify-center py-6 gap-2 opacity-60">
                 <FileText className="w-8 h-8 text-gray-500" />
                 <p className="text-sm text-gray-500 text-center">Upload a resume to see your ATS score and job match</p>
-                <Link to="/dashboard/resume" className="text-brand-800 text-sm font-semibold hover:underline mt-1">Upload Resume →</Link>
+                <Link to="/dashboard/resume" className="text-blue-600 text-sm font-semibold hover:underline mt-1">Upload Resume →</Link>
               </div>
             )}
           </motion.div>
@@ -521,7 +521,7 @@ const DashboardHome = () => {
                     </div>
                     <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
                       <motion.div
-                        className="h-full bg-brand-800 rounded-full"
+                        className="h-full bg-blue-600 rounded-full"
                         initial={{ width: 0 }}
                         animate={{ width: `${skill.pct}%` }}
                         transition={{ duration: 0.8, delay: 0.3 }}
@@ -532,7 +532,7 @@ const DashboardHome = () => {
               ) : (
                 <div className="flex flex-col items-center justify-center py-4 gap-2 opacity-60">
                   <p className="text-sm text-gray-500 text-center">No skills detected yet</p>
-                  <Link to="/dashboard/resume" className="text-brand-800 text-sm font-semibold hover:underline">Upload Resume →</Link>
+                  <Link to="/dashboard/resume" className="text-blue-600 text-sm font-semibold hover:underline">Upload Resume →</Link>
                 </div>
               )}
             </div>
@@ -557,7 +557,7 @@ const DashboardHome = () => {
                   key={ach.label}
                   className={`flex items-center gap-3 text-base ${ach.unlocked ? "text-foreground" : "text-gray-500"}`}
                 >
-                  <ach.icon className={`w-5 h-5 ${ach.unlocked ? "text-brand-800" : ""}`} />
+                  <ach.icon className={`w-5 h-5 ${ach.unlocked ? "text-blue-600" : ""}`} />
                   <span>{ach.label}</span>
                   {!ach.unlocked && (
                     <span className="text-xs ml-auto bg-gray-100 px-2.5 py-1 rounded-full">Locked</span>
@@ -575,7 +575,7 @@ const DashboardHome = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45 }}
-            className="rounded-xl p-6 bg-brand-700 text-white shadow-lg shadow-brand-800/20"
+            className="rounded-xl p-6 bg-blue-600 text-white shadow-lg shadow-blue-600/20"
           >
             <h3 className="font-display font-bold text-lg mb-2">Go Pro</h3>
             <p className="text-white/80 text-sm mb-4 leading-relaxed">
@@ -583,7 +583,7 @@ const DashboardHome = () => {
             </p>
             <Link
               to="/pricing"
-              className="block text-center bg-white text-brand-700 font-semibold text-sm py-2.5 rounded-lg hover:bg-brand-50 transition-colors shadow-sm"
+              className="block text-center bg-white text-blue-600 font-semibold text-sm py-2.5 rounded-lg hover:bg-blue-50 transition-colors shadow-sm"
             >
               Upgrade Now — $19/mo
             </Link>

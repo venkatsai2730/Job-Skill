@@ -121,7 +121,7 @@ export function EducationEditor({ education, dispatch }: Readonly<Props>) {
             </div>
             <div className="flex items-center gap-2 ml-3">
               {edu.gpa && !isEditingField(entryIdx, "gpa") && (
-                <span className="bg-brand-50 text-blue-electric text-xs px-2.5 py-1 rounded-full font-medium">GPA: {edu.gpa}</span>
+                <span className="bg-blue-50 text-blue-electric text-xs px-2.5 py-1 rounded-full font-medium">GPA: {edu.gpa}</span>
               )}
               <button type="button" onClick={() => startEdit(entryIdx, "gpa")} title="Edit GPA" className="opacity-0 group-hover:opacity-100 p-1.5 text-white-60 hover:text-blue-electric rounded-lg transition-all">
                 <Pencil className="w-3 h-3" />

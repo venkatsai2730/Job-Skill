@@ -29,7 +29,7 @@ interface Props {
   onMarkApplied: (job: FeedJob) => void;
 }
 
-const H3 = "text-base font-bold text-brand-800";
+const H3 = "text-base font-bold text-foreground";
 const H4 = "text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2";
 
 function SectionList({ title, items }: { title: string; items: string[] }) {
@@ -37,9 +37,9 @@ function SectionList({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="mb-5">
       <h4 className={H4}>{title}</h4>
-      <ul className="list-disc pl-5 space-y-1.5 marker:text-brand-300">
+      <ul className="list-disc pl-5 space-y-1.5 marker:text-blue-400">
         {items.map((item, i) => (
-          <li key={i} className="text-sm text-ink leading-relaxed">{item}</li>
+          <li key={i} className="text-sm text-slate-700 leading-relaxed">{item}</li>
         ))}
       </ul>
     </div>
@@ -97,12 +97,12 @@ export function JobDetailSheet({
               <CompanyMark name={job.company} />
               <div className="min-w-0 flex-1">
                 <SheetDescription className="text-sm text-muted-foreground flex items-center gap-1.5 flex-wrap">
-                  <span className="text-ink font-semibold">{job.company}</span>
+                  <span className="text-slate-800 font-semibold">{job.company}</span>
                   <span aria-hidden="true">·</span>
                   <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{job.posted_at_estimated ? "Date unknown" : formatPostedAgo(job.posted_at)}</span>
                 </SheetDescription>
-                <SheetTitle className="text-xl font-bold text-brand-800 leading-snug mt-0.5">{job.title}</SheetTitle>
+                <SheetTitle className="text-xl font-bold text-foreground leading-snug mt-0.5">{job.title}</SheetTitle>
               </div>
             </div>
           </SheetHeader>
@@ -172,7 +172,7 @@ export function JobDetailSheet({
                   return (
                     <div key={f.key}>
                       <div className="flex justify-between text-sm mb-1.5">
-                        <span className="font-semibold text-ink">{f.label}</span>
+                        <span className="font-semibold text-slate-800">{f.label}</span>
                         <span className={`font-semibold num ${t.text}`}>{f.score}%</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-gray-100 overflow-hidden" role="progressbar" aria-valuenow={f.score} aria-valuemin={0} aria-valuemax={100} aria-label={`${f.label} fit`}>
@@ -215,8 +215,8 @@ export function JobDetailSheet({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {nextSteps.map(a => (
                 <button key={a.label} type="button" onClick={a.onClick}
-                  className="flex items-center gap-3 text-left text-sm font-semibold text-brand-800 min-h-[44px] px-3 py-2.5 rounded-lg border border-border hover:border-brand-300 hover:bg-brand-50 transition-colors">
-                  <span className="w-8 h-8 rounded-md bg-brand-50 flex items-center justify-center shrink-0" aria-hidden="true">
+                  className="flex items-center gap-3 text-left text-sm font-semibold text-slate-800 min-h-[44px] px-3 py-2.5 rounded-lg border border-border hover:border-blue-300 hover:bg-blue-50/70 transition-colors">
+                  <span className="w-8 h-8 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center shrink-0" aria-hidden="true">
                     <a.icon className="w-4 h-4" />
                   </span>
                   {a.label}
@@ -228,7 +228,7 @@ export function JobDetailSheet({
           {/* ── About the role ── */}
           <section aria-labelledby="about-heading">
             <h3 id="about-heading" className={`${H3} mb-3`}>About the role</h3>
-            {sections.summary && <p className="text-sm text-ink leading-relaxed mb-5">{sections.summary}</p>}
+            {sections.summary && <p className="text-sm text-slate-700 leading-relaxed mb-5">{sections.summary}</p>}
             <SectionList title="Responsibilities" items={sections.responsibilities} />
             <SectionList title="Qualifications" items={sections.qualifications} />
             <SectionList title="Preferred" items={sections.preferred} />

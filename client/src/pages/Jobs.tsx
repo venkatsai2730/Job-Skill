@@ -149,8 +149,8 @@ const STATS = [
 
 const COLUMNS = [
   { name: "Saved", status: "Saved", dot: "bg-gray-400" },
-  { name: "Applied", status: "Applied", dot: "bg-brand-800" },
-  { name: "Interview", status: "Interview", dot: "bg-gold-deep" },
+  { name: "Applied", status: "Applied", dot: "bg-blue-500" },
+  { name: "Interview", status: "Interview", dot: "bg-amber-500" },
   { name: "Offer", status: "Offer", dot: "bg-emerald-600" },
 ];
 
@@ -167,11 +167,11 @@ const DOMAIN_SECTION_TITLES: Record<string, string> = {
 const QUICK_LOCATIONS = ["Remote", "India", "Hyderabad", "Bengaluru"];
 
 const INPUT_CLS =
-  "w-full h-10 bg-white border border-input rounded-lg pl-9 pr-3 text-sm text-ink placeholder:text-gray-500 " +
-  "focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-colors";
+  "w-full h-10 bg-white border border-input rounded-lg pl-9 pr-3 text-sm text-slate-800 placeholder:text-gray-500 " +
+  "focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors";
 const FIELD_LABEL_CLS = "block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5";
 const ICON_BTN_CLS =
-  "w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-lg text-gray-600 hover:bg-brand-50 hover:text-brand-800 transition-colors";
+  "w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-colors";
 
 // ═══════════════════════════════════════════════════════════════
 // UTILITY FUNCTIONS
@@ -220,11 +220,11 @@ function Pager({ page, totalPages, onChange }: { page: number; totalPages: numbe
 
 function EmptyState({ icon: Icon, title, children, actions }: { icon: IconType; title: string; children?: React.ReactNode; actions?: React.ReactNode }) {
   return (
-    <div className="bg-white border border-border rounded-xl shadow-card px-6 py-14 text-center">
-      <span className="mx-auto mb-4 w-12 h-12 rounded-full bg-brand-50 text-brand-800 flex items-center justify-center">
+    <div className="bg-white/85 border border-border rounded-2xl shadow-sm px-6 py-14 text-center">
+      <span className="mx-auto mb-4 w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
         <Icon className="w-6 h-6" aria-hidden="true" />
       </span>
-      <h3 className="text-lg font-bold text-brand-800">{title}</h3>
+      <h3 className="text-lg font-bold text-foreground">{title}</h3>
       {children && <p className="text-muted-foreground mt-1.5 max-w-md mx-auto text-sm">{children}</p>}
       {actions && <div className="flex flex-wrap items-center justify-center gap-2 mt-5">{actions}</div>}
     </div>
@@ -235,7 +235,7 @@ function SectionHeader({ id, title, subtitle, page, totalPages }: { id: string; 
   return (
     <div className="flex items-end justify-between flex-wrap gap-2 mb-3">
       <div>
-        <h2 id={id} className="text-lg font-bold text-brand-800">{title}</h2>
+        <h2 id={id} className="text-lg font-bold text-foreground">{title}</h2>
         <p className="text-sm text-muted-foreground mt-0.5">{subtitle}</p>
       </div>
       {totalPages > 1 && <span className="text-sm text-muted-foreground num">Page {page} of {totalPages}</span>}
@@ -270,21 +270,21 @@ export function JobCard({ job, onSave, onMatch, onDislike, onToggleLike, onOpen,
   const arrangement = [job.work_model && WORK_MODEL_LABELS[job.work_model], job.job_type && JOB_TYPE_LABELS[job.job_type]].filter(Boolean).join(" · ");
 
   return (
-    <article className="bg-white border border-border rounded-xl shadow-card hover:border-brand-200 hover:shadow-raised transition-[border-color,box-shadow] duration-150">
+    <article className="bg-white/90 border border-border rounded-2xl shadow-sm hover:border-blue-500/30 hover:shadow-md transition-[border-color,box-shadow] duration-150">
       <div className="p-4 sm:p-5 flex gap-4">
         <CompanyMark name={job.company} />
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start gap-4">
             <div className="min-w-0 flex-1">
-              <h3 className="text-base font-semibold leading-snug text-brand-800">
+              <h3 className="text-base font-semibold leading-snug text-foreground">
                 {onOpen ? (
-                  <button type="button" onClick={open} className="text-left hover:underline underline-offset-2 decoration-brand-300 line-clamp-2 break-words rounded" title={job.title}>
+                  <button type="button" onClick={open} className="text-left hover:underline underline-offset-2 decoration-blue-300 line-clamp-2 break-words rounded" title={job.title}>
                     {job.title}
                   </button>
                 ) : <span className="line-clamp-2">{job.title}</span>}
               </h3>
-              <p className="text-sm text-ink mt-0.5 truncate" title={`${job.company}${job.location ? `, ${job.location}` : ""}`}>
+              <p className="text-sm text-slate-700 mt-0.5 truncate" title={`${job.company}${job.location ? `, ${job.location}` : ""}`}>
                 <span className="font-medium">{job.company}</span>
                 <span className="text-muted-foreground"> · {job.location || "Remote"}</span>
               </p>
@@ -404,11 +404,11 @@ function SavedJobRow({ item, onRemove, removeLabel }: { item: FeedbackItem; onRe
   const meta = [s.location, s.work_model ? WORK_MODEL_LABELS[s.work_model] : null, s.salary_min || s.salary_max ? formatSalary(s.salary_min, s.salary_max) : null]
     .filter(Boolean).join(" · ");
   return (
-    <div className="bg-white border border-border rounded-xl shadow-card p-4 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3">
+    <div className="bg-white/90 border border-border rounded-2xl shadow-sm p-4 flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3">
       <CompanyMark name={s.company} size="sm" />
       <div className="min-w-0 flex-1">
-        <p className="font-semibold text-brand-800 truncate">{s.title}</p>
-        <p className="text-sm text-muted-foreground truncate"><span className="text-ink font-medium">{s.company}</span>{meta ? ` · ${meta}` : ""}</p>
+        <p className="font-semibold text-foreground truncate">{s.title}</p>
+        <p className="text-sm text-muted-foreground truncate"><span className="text-slate-700 font-medium">{s.company}</span>{meta ? ` · ${meta}` : ""}</p>
       </div>
       {s.match !== null && <span className={`inline-flex items-center h-6 px-2 rounded-md border text-xs font-semibold num ${fitTone(s.match).chip}`}>{s.match}% fit</span>}
       <span className="hidden md:inline text-xs text-muted-foreground whitespace-nowrap">{item.action === "applied" ? "Applied" : "Liked"} {formatPostedAgo(item.updated_at)}</span>
@@ -839,15 +839,15 @@ export default function Jobs() {
     .filter(([, v]) => Boolean(v));
   const tabTriggerCls =
     "relative rounded-none bg-transparent px-0 pb-3 pt-1 text-sm font-semibold text-muted-foreground shadow-none " +
-    "hover:text-brand-800 data-[state=active]:bg-transparent data-[state=active]:text-brand-800 data-[state=active]:shadow-none " +
-    "after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-t after:bg-transparent data-[state=active]:after:bg-gold";
+    "hover:text-blue-600 data-[state=active]:bg-transparent data-[state=active]:text-blue-600 data-[state=active]:shadow-none " +
+    "after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-t after:bg-transparent data-[state=active]:after:bg-blue-600";
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
       {/* Header */}
       <header className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-brand-800">Jobs</h1>
+          <h1 className="text-3xl font-bold text-foreground">Jobs</h1>
           <p className="text-muted-foreground mt-1">Live roles ranked by how well they fit your résumé and preferences.</p>
         </div>
         {user?.id && (
@@ -861,14 +861,14 @@ export default function Jobs() {
         <TabsList className="h-auto w-full justify-start gap-6 rounded-none border-b border-border bg-transparent p-0 mb-6">
           <TabsTrigger value="feed" className={tabTriggerCls}>Job feed</TabsTrigger>
           <TabsTrigger value="tracked" className={tabTriggerCls}>
-            Tracked{trackedJobs.length > 0 && <span className="ml-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand-50 text-brand-800 text-xs num">{trackedJobs.length}</span>}
+            Tracked{trackedJobs.length > 0 && <span className="ml-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-blue-50 text-blue-700 text-xs num">{trackedJobs.length}</span>}
           </TabsTrigger>
         </TabsList>
 
         {/* ═══════════════ FEED ═══════════════ */}
         <TabsContent value="feed" className="mt-0 outline-none">
           {feedView === "recommended" && (
-            <section aria-label="Search and filter jobs" className="bg-white border border-border rounded-xl shadow-card mb-5">
+            <section aria-label="Search and filter jobs" className="bg-white/90 border border-border rounded-2xl shadow-sm mb-5">
               <form
                 onSubmit={e => { e.preventDefault(); handleApplyFilters(); }}
                 className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,1.5fr)_auto] gap-3 lg:items-end"
@@ -886,7 +886,7 @@ export default function Jobs() {
                     <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" aria-hidden="true" />
                     <input id="job-loc" type="text" value={location} onChange={e => setLocation(e.target.value)} placeholder="e.g. Hyderabad, Remote" className={`${INPUT_CLS} pr-11`} />
                     <button type="button" onClick={handleDetectLocation} title="Use my location" aria-label="Use my location"
-                      className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:text-brand-800 hover:bg-brand-50">
+                      className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:text-blue-600 hover:bg-blue-50">
                       <Navigation className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
@@ -916,23 +916,23 @@ export default function Jobs() {
                   const on = location.toLowerCase() === loc.toLowerCase();
                   return (
                     <button key={loc} type="button" aria-pressed={on} onClick={() => quickLocation(loc)}
-                      className={`h-8 px-3 rounded-lg border text-sm font-medium transition-colors ${on ? "bg-brand-800 text-white border-brand-800" : "bg-white text-ink border-border hover:border-brand-300"}`}>
+                      className={`h-8 px-3 rounded-lg border text-sm font-medium transition-colors ${on ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-700 border-border hover:border-blue-300"}`}>
                       {loc}
                     </button>
                   );
                 })}
                 {activeSearch.length > 0 && <span className="w-px h-5 bg-border mx-1" aria-hidden="true" />}
                 {activeSearch.map(([key, val]) => (
-                  <span key={key} className="inline-flex items-center gap-1 h-8 pl-3 pr-1 rounded-lg bg-brand-50 border border-brand-100 text-sm font-medium text-brand-800">
+                  <span key={key} className="inline-flex items-center gap-1 h-8 pl-3 pr-1 rounded-lg bg-blue-50 border border-blue-200 text-sm font-medium text-blue-700">
                     {val}
                     <button type="button" onClick={() => clearOneFilter(key as "search" | "location" | "experience" | "skills")} aria-label={`Clear ${key}`}
-                      className="w-6 h-6 inline-flex items-center justify-center rounded-md hover:bg-brand-100">
+                      className="w-6 h-6 inline-flex items-center justify-center rounded-md hover:bg-blue-100">
                       <X className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </span>
                 ))}
                 {activeSearch.length > 0 && (
-                  <button type="button" onClick={clearAllFilters} className="text-sm font-medium text-brand-800 underline underline-offset-4 decoration-brand-300 hover:decoration-brand-800 ml-1">
+                  <button type="button" onClick={clearAllFilters} className="text-sm font-medium text-blue-600 underline underline-offset-4 decoration-blue-300 hover:decoration-blue-600 ml-1">
                     Clear all
                   </button>
                 )}
@@ -953,7 +953,7 @@ export default function Jobs() {
                 ["applied", "Applied", appliedItems.length],
               ] as const).map(([key, label, count]) => (
                 <button key={key} type="button" role="tab" aria-selected={feedView === key} onClick={() => setFeedView(key)}
-                  className={`h-8 px-3 rounded-md text-sm font-semibold transition-colors ${feedView === key ? "bg-brand-800 text-white" : "text-muted-foreground hover:text-brand-800"}`}>
+                  className={`h-8 px-3 rounded-md text-sm font-semibold transition-colors ${feedView === key ? "bg-blue-600 text-white" : "text-muted-foreground hover:text-blue-600"}`}>
                   {label}{count ? <span className="num"> ({count})</span> : null}
                 </button>
               ))}
@@ -961,16 +961,16 @@ export default function Jobs() {
             {hasDomainData && feedView === "recommended" && (
               <div className="flex items-center gap-2.5">
                 <Switch id="cross-domain" checked={showCrossDomain} onCheckedChange={setShowCrossDomain} />
-                <label htmlFor="cross-domain" className="text-sm text-ink cursor-pointer select-none">Include roles outside your domain</label>
+                <label htmlFor="cross-domain" className="text-sm text-slate-700 cursor-pointer select-none">Include roles outside your domain</label>
               </div>
             )}
           </div>
 
           {/* Preferences onboarding */}
           {user?.id && !prefsSet && feedView === "recommended" && (
-            <div className="flex flex-wrap items-center gap-3 mb-4 px-4 py-3 bg-gold-soft border border-gold/60 rounded-xl">
-              <Settings2 className="w-5 h-5 text-brand-800 shrink-0" aria-hidden="true" />
-              <p className="text-sm text-brand-800 flex-1 min-w-[220px]">
+            <div className="flex flex-wrap items-center gap-3 mb-4 px-4 py-3 bg-blue-50 border border-blue-200 rounded-xl">
+              <Settings2 className="w-5 h-5 text-blue-600 shrink-0" aria-hidden="true" />
+              <p className="text-sm text-slate-800 flex-1 min-w-[220px]">
                 <strong className="font-semibold">Get sharper matches.</strong> Tell us your target roles, locations, work model and salary floor.
               </p>
               <Button size="sm" onClick={() => setPrefsOpen(true)}>Set preferences</Button>
@@ -985,10 +985,10 @@ export default function Jobs() {
               )}
               {geoStatus === "detected" && geoLocation && (
                 <p className="flex flex-wrap items-center gap-2">
-                  <Navigation className="w-4 h-4 text-brand-800" aria-hidden="true" />
-                  <span>Showing jobs near <strong className="font-semibold text-ink">{geoLocation.city}, {geoLocation.country}</strong> first.</span>
+                  <Navigation className="w-4 h-4 text-blue-600" aria-hidden="true" />
+                  <span>Showing jobs near <strong className="font-semibold text-slate-800">{geoLocation.city}, {geoLocation.country}</strong> first.</span>
                   <button type="button" onClick={() => { setLocation(""); setGeoLocation(null); setGeoStatus("idle"); handleApplyFilters(); }}
-                    className="font-medium text-brand-800 underline underline-offset-4 decoration-brand-300 hover:decoration-brand-800">
+                    className="font-medium text-blue-600 underline underline-offset-4 decoration-blue-300 hover:decoration-blue-600">
                     Clear
                   </button>
                 </p>
@@ -1116,11 +1116,11 @@ export default function Jobs() {
             {displayStats.map(stat => {
               const Icon = STAT_ICONS[stat.label] ?? ListChecks;
               return (
-                <div key={stat.label} className="bg-white border border-border rounded-xl shadow-card px-4 py-3">
+                <div key={stat.label} className="bg-white/90 border border-border rounded-2xl shadow-sm px-4 py-3">
                   <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     <Icon className="w-3.5 h-3.5" aria-hidden="true" /> {stat.label}
                   </dt>
-                  <dd className="mt-1 text-2xl font-display font-bold text-brand-800 num">{stat.value}</dd>
+                  <dd className="mt-1 text-2xl font-display font-bold text-foreground num">{stat.value}</dd>
                 </div>
               );
             })}
@@ -1135,25 +1135,25 @@ export default function Jobs() {
               {COLUMNS.map(col => {
                 const colJobs = trackedJobs.filter(j => j.status === col.status);
                 return (
-                  <section key={col.name} aria-label={`${col.name} jobs`} className="bg-gray-100/70 border border-border rounded-xl p-3">
+                  <section key={col.name} aria-label={`${col.name} jobs`} className="bg-gray-100/70 border border-border rounded-2xl p-3">
                     <header className="flex items-center gap-2 px-1 mb-3">
                       <span className={`w-2 h-2 rounded-full ${col.dot}`} aria-hidden="true" />
-                      <h3 className="text-sm font-bold text-brand-800">{col.name}</h3>
+                      <h3 className="text-sm font-bold text-foreground">{col.name}</h3>
                       <span className="ml-auto text-xs font-semibold text-muted-foreground num">{colJobs.length}</span>
                     </header>
                     <div className="space-y-3">
                       {colJobs.map(job => (
-                        <article key={job.id} className="bg-white border border-border rounded-xl shadow-card p-4">
+                        <article key={job.id} className="bg-white border border-border rounded-xl shadow-sm p-4">
                           <div className="flex items-start gap-3">
                             <CompanyMark name={job.company} size="sm" />
                             <div className="min-w-0 flex-1">
-                              <h4 className="text-sm font-semibold text-brand-800 leading-snug line-clamp-2">{job.role}</h4>
+                              <h4 className="text-sm font-semibold text-foreground leading-snug line-clamp-2">{job.role}</h4>
                               <p className="text-sm text-muted-foreground truncate">{job.company}</p>
                             </div>
                             <button type="button" onClick={() => toggleStar(job.id, job.starred)} aria-pressed={job.starred}
                               aria-label={job.starred ? "Unstar" : "Star"}
                               className="w-8 h-8 -mr-1 -mt-1 inline-flex items-center justify-center rounded-md hover:bg-gray-100 shrink-0">
-                              <Star className={`w-[18px] h-[18px] ${job.starred ? "text-gold-deep fill-gold" : "text-gray-500"}`} aria-hidden="true" />
+                              <Star className={`w-[18px] h-[18px] ${job.starred ? "text-amber-500 fill-amber-400" : "text-gray-500"}`} aria-hidden="true" />
                             </button>
                           </div>
                           <ul className="mt-3 space-y-1 text-sm text-muted-foreground">

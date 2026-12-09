@@ -62,50 +62,50 @@ const DashboardLayout = () => {
   const limit = user?.dailyCreditsLimit ?? 5;
 
   return (
-    <div className="min-h-screen bg-bg-page flex flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-gold focus:text-brand-800 focus:px-3 focus:py-2 focus:rounded-lg focus:font-semibold">
+    <div className="min-h-screen app-bg flex flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-blue-600 focus:text-white focus:px-3 focus:py-2 focus:rounded-lg focus:font-semibold">
         Skip to content
       </a>
 
       {/* ── Top bar ── */}
-      <header className="sticky top-0 z-50 bg-brand-800 text-white h-16 shrink-0">
+      <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm h-16 shrink-0">
         <div className="max-w-[1440px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center gap-4">
           <Link to="/" className="flex items-center gap-2.5 shrink-0 rounded-lg" aria-label="JobSkill AI home">
-            <span className="w-9 h-9 rounded-lg bg-gold flex items-center justify-center">
-              <Shield className="w-5 h-5 text-brand-800" aria-hidden="true" />
+            <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-violet-500 flex items-center justify-center shadow-sm shadow-blue-500/20">
+              <Shield className="w-5 h-5 text-white" aria-hidden="true" />
             </span>
-            <span className="font-display font-bold text-base tracking-tight hidden sm:inline">JobSkill AI</span>
+            <span className="font-display font-bold text-base tracking-tight text-foreground hidden sm:inline">JobSkill AI</span>
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-stretch h-full flex-1 min-w-0 justify-center">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-0.5 lg:gap-1 flex-1 min-w-0 justify-center">
             {primaryNav.map(item => (
               <Link
                 key={item.path}
                 to={item.path}
                 title={item.label}
                 aria-current={isActive(item.path) ? "page" : undefined}
-                className={`relative flex items-center gap-2 px-3 text-sm font-medium whitespace-nowrap transition-colors ${
-                  isActive(item.path) ? "text-white" : "text-white/70 hover:text-white"
+                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                  isActive(item.path) ? "bg-blue-500/10 text-blue-600" : "text-gray-600 hover:bg-gray-50 hover:text-foreground"
                 }`}
               >
                 <item.icon className="w-4 h-4 shrink-0" />
                 <span className="hidden lg:inline">{item.label}</span>
-                {isActive(item.path) && <span className="absolute left-3 right-3 bottom-0 h-[3px] rounded-t bg-gold" aria-hidden="true" />}
               </Link>
             ))}
             <DropdownMenu>
               <DropdownMenuTrigger
-                className={`relative flex items-center gap-1.5 px-3 text-sm font-medium outline-none transition-colors ${moreActive ? "text-white" : "text-white/70 hover:text-white"}`}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium outline-none transition-colors ${
+                  moreActive ? "bg-blue-500/10 text-blue-600" : "text-gray-600 hover:bg-gray-50 hover:text-foreground"
+                }`}
               >
                 <MoreHorizontal className="w-4 h-4" aria-hidden="true" />
                 <span className="hidden lg:inline">More</span>
                 <ChevronDown className="w-3.5 h-3.5 hidden lg:block" aria-hidden="true" />
-                {moreActive && <span className="absolute left-3 right-3 bottom-0 h-[3px] rounded-t bg-gold" aria-hidden="true" />}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center" className="w-52">
                 {moreNav.map(item => (
                   <DropdownMenuItem key={item.path} asChild>
-                    <Link to={item.path} className={`flex items-center gap-2.5 ${isActive(item.path) ? "font-semibold text-brand-800" : ""}`}>
+                    <Link to={item.path} className={`flex items-center gap-2.5 ${isActive(item.path) ? "font-semibold text-blue-600" : ""}`}>
                       <item.icon className="w-4 h-4" /> {item.label}
                     </Link>
                   </DropdownMenuItem>
@@ -115,40 +115,40 @@ const DashboardLayout = () => {
           </nav>
 
           <div className="flex items-center gap-2 lg:gap-3 shrink-0 ml-auto md:ml-0">
-            <div className="hidden xl:flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/10" title="AI credits used today">
-              <span className="text-sm font-medium num whitespace-nowrap">{used}/{limit} credits</span>
-              <span className="w-14 h-1.5 bg-white/20 rounded-full overflow-hidden" aria-hidden="true">
-                <span className="block h-full bg-gold rounded-full" style={{ width: `${Math.min(100, (used / limit) * 100)}%` }} />
+            <div className="hidden xl:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gray-50 border border-border" title="AI credits used today">
+              <span className="text-sm font-medium text-foreground num whitespace-nowrap">{used}/{limit} credits</span>
+              <span className="w-14 h-1.5 bg-gray-100 rounded-full overflow-hidden" aria-hidden="true">
+                <span className="block h-full bg-blue-500 rounded-full" style={{ width: `${Math.min(100, (used / limit) * 100)}%` }} />
               </span>
             </div>
 
-            <Link to="/pricing" className="hidden xl:inline text-sm font-semibold text-gold hover:underline underline-offset-4 whitespace-nowrap">
-              Upgrade
+            <Link to="/pricing" className="hidden xl:inline text-sm font-medium text-blue-500 hover:underline underline-offset-4 whitespace-nowrap">
+              Upgrade →
             </Link>
 
             <button
               type="button"
               aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
-              className="relative w-10 h-10 rounded-lg flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+              className="relative w-10 h-10 rounded-lg flex items-center justify-center text-gray-500 hover:text-foreground hover:bg-gray-50 transition-colors"
             >
               <Bell className="w-5 h-5" aria-hidden="true" />
               {unreadCount > 0 && (
-                <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-brand-800 text-xs font-bold leading-[18px] text-center num" aria-hidden="true">
+                <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold leading-[18px] text-center num border-2 border-white" aria-hidden="true">
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}
             </button>
 
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1.5 p-1 rounded-full outline-none hover:bg-white/10 transition-colors" aria-label="Account menu">
-                <span className="w-8 h-8 rounded-full bg-brand-600 ring-1 ring-white/25 flex items-center justify-center font-display font-bold text-xs">
+              <DropdownMenuTrigger className="flex items-center gap-1.5 p-1 rounded-full outline-none hover:bg-gray-50 transition-colors" aria-label="Account menu">
+                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center font-display font-bold text-xs">
                   {initials}
                 </span>
-                <ChevronDown className="w-4 h-4 text-white/70 hidden sm:block" aria-hidden="true" />
+                <ChevronDown className="w-4 h-4 text-gray-600 hidden sm:block" aria-hidden="true" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-60">
                 <DropdownMenuLabel className="font-normal">
-                  <p className="text-sm font-semibold text-brand-800 truncate">{displayName}</p>
+                  <p className="text-sm font-semibold text-foreground truncate">{displayName}</p>
                   <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
@@ -169,31 +169,29 @@ const DashboardLayout = () => {
       </header>
 
       {/* ── Mobile bottom nav ── */}
-      <nav aria-label="Main" className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-border grid grid-cols-5">
+      <nav aria-label="Main" className="md:hidden fixed bottom-0 inset-x-0 z-50 glass border-t border-border grid grid-cols-5">
         {mobileNav.map(item => (
           <Link
             key={item.path}
             to={item.path}
             aria-current={isActive(item.path) ? "page" : undefined}
-            className={`relative flex flex-col items-center justify-center gap-1 min-h-[56px] text-xs font-medium ${isActive(item.path) ? "text-brand-800" : "text-gray-500"}`}
+            className={`relative flex flex-col items-center justify-center gap-1 min-h-[56px] text-xs font-medium ${isActive(item.path) ? "text-blue-500" : "text-gray-500"}`}
           >
-            {isActive(item.path) && <span className="absolute top-0 inset-x-4 h-[3px] rounded-b bg-gold" aria-hidden="true" />}
             <item.icon className="w-5 h-5" aria-hidden="true" />
             {item.label}
           </Link>
         ))}
         <DropdownMenu>
           <DropdownMenuTrigger
-            className={`relative flex flex-col items-center justify-center gap-1 min-h-[56px] text-xs font-medium outline-none ${mobileMoreActive ? "text-brand-800" : "text-gray-500"}`}
+            className={`relative flex flex-col items-center justify-center gap-1 min-h-[56px] text-xs font-medium outline-none ${mobileMoreActive ? "text-blue-500" : "text-gray-500"}`}
           >
-            {mobileMoreActive && <span className="absolute top-0 inset-x-4 h-[3px] rounded-b bg-gold" aria-hidden="true" />}
             <MoreHorizontal className="w-5 h-5" aria-hidden="true" />
             More
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" side="top" className="w-56 mb-2">
             {mobileMore.map(item => (
               <DropdownMenuItem key={item.path} asChild>
-                <Link to={item.path} className={`flex items-center gap-2.5 py-2.5 ${isActive(item.path) ? "font-semibold text-brand-800" : ""}`}>
+                <Link to={item.path} className={`flex items-center gap-2.5 py-2.5 ${isActive(item.path) ? "font-semibold text-blue-600" : ""}`}>
                   <item.icon className="w-4 h-4" /> {item.label}
                 </Link>
               </DropdownMenuItem>

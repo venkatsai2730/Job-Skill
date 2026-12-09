@@ -134,8 +134,8 @@ const CoverLetter = () => {
   };
 
   const breakdownItems: { key: keyof ScoreBreakdown; label: string; color: string }[] = [
-    { key: "tone", label: "Tone", color: "from-brand-800 to-brand-800" },
-    { key: "keywords", label: "Keywords", color: "from-brand-800 to-brand-800" },
+    { key: "tone", label: "Tone", color: "from-blue-500 to-indigo-500" },
+    { key: "keywords", label: "Keywords", color: "from-blue-500 to-indigo-500" },
     { key: "length", label: "Length", color: "from-emerald-500 to-emerald-500" },
     { key: "personalization", label: "Personalization", color: "from-amber-500 to-amber-500" },
   ];
@@ -156,13 +156,13 @@ const CoverLetter = () => {
             value={coverLetterText}
             onChange={(e) => setCoverLetterText(e.target.value)}
             placeholder="Paste your cover letter here to score it, or use the Generate button below..."
-            className="w-full min-h-[280px] bg-white border border-border rounded-xl p-5 text-foreground text-sm font-mono leading-relaxed resize-y focus:outline-none focus:border-brand-800 focus:ring-2 focus:ring-brand-800/10 transition-all placeholder:text-gray-300"
+            className="w-full min-h-[280px] bg-white border border-border rounded-xl p-5 text-foreground text-sm font-mono leading-relaxed resize-y focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all placeholder:text-gray-300"
           />
           <div className="flex gap-3">
             <button
               onClick={handleScore}
               disabled={scoring || coverLetterText.trim().length < 30}
-              className="flex-1 bg-brand-800 hover:bg-brand-700 text-primary-foreground py-2.5 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 bg-blue-600 hover:bg-blue-600 text-primary-foreground py-2.5 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {scoring ? <><Loader2 className="w-4 h-4 animate-spin" /> Scoring...</> : <><Sparkles className="w-4 h-4" /> Score Cover Letter</>}
             </button>
@@ -181,19 +181,19 @@ const CoverLetter = () => {
             value={jobDescription}
             onChange={(e) => setJobDescription(e.target.value)}
             placeholder="Paste the job description for better keyword matching and AI generation..."
-            className="w-full min-h-[180px] bg-white border border-border rounded-xl p-5 text-foreground text-sm leading-relaxed resize-y focus:outline-none focus:border-brand-800 focus:ring-2 focus:ring-brand-800/10 transition-all placeholder:text-gray-300"
+            className="w-full min-h-[180px] bg-white border border-border rounded-xl p-5 text-foreground text-sm leading-relaxed resize-y focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all placeholder:text-gray-300"
           />
           <div className="grid grid-cols-2 gap-3">
             <input
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="Company name (optional)"
-              className="bg-white border border-border rounded-xl px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-brand-800 transition-all placeholder:text-gray-300"
+              className="bg-white border border-border rounded-xl px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-blue-600 transition-all placeholder:text-gray-300"
             />
             <select
               value={tone}
               onChange={(e) => setTone(e.target.value)}
-              className="bg-white border border-border rounded-xl px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-brand-800 transition-all"
+              className="bg-white border border-border rounded-xl px-4 py-2.5 text-foreground text-sm focus:outline-none focus:border-blue-600 transition-all"
             >
               <option value="professional">Professional</option>
               <option value="enthusiastic">Enthusiastic</option>
@@ -204,7 +204,7 @@ const CoverLetter = () => {
           <button
             onClick={handleGenerate}
             disabled={generating || !jobDescription.trim()}
-            className="w-full bg-brand-700 hover:from-brand-800 hover:to-blue-bright text-primary-foreground py-2.5 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+            className="w-full bg-gradient-to-r from-violet-600 to-blue-500 hover:from-violet-500 hover:to-blue-bright text-primary-foreground py-2.5 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
           >
             {generating ? <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</> : <><Wand2 className="w-4 h-4" /> AI Generate Cover Letter</>}
           </button>
@@ -235,8 +235,8 @@ const CoverLetter = () => {
                     />
                     <defs>
                       <linearGradient id="cl-gradient">
-                        <stop offset="0%" stopColor="#3A6390" />
-                        <stop offset="100%" stopColor="#0A2540" />
+                        <stop offset="0%" stopColor="#7c3aed" />
+                        <stop offset="100%" stopColor="#2563eb" />
                       </linearGradient>
                     </defs>
                     <text x="65" y="60" textAnchor="middle" className="fill-foreground font-mono font-bold text-3xl">{score.overall}</text>
@@ -312,12 +312,12 @@ const CoverLetter = () => {
             {keyMatches.length > 0 && (
               <div className="glass-card p-6">
                 <h3 className="font-display font-semibold text-foreground mb-4 flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-brand-800" /> Resume → Job Matches
+                  <FileText className="w-4 h-4 text-blue-600" /> Resume → Job Matches
                 </h3>
                 <div className="space-y-2">
                   {keyMatches.map((match, i) => (
                     <div key={i} className="flex items-start gap-2 text-sm">
-                      <ArrowRight className="w-3.5 h-3.5 text-brand-800 shrink-0 mt-0.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
                       <span className="text-foreground">{match}</span>
                     </div>
                   ))}

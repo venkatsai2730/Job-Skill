@@ -23,9 +23,9 @@ const LEVELS: SeniorityLevel[] = ["intern", "entry", "mid", "senior", "lead"];
 
 // Shared control shape for every filter: 32px tall, 8px radius.
 const BASE = "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-sm font-medium transition-colors";
-const TOGGLE_ON = "bg-brand-800 text-white border-brand-800";
-const MENU_ON = "bg-brand-50 text-brand-800 border-brand-300";
-const OFF = "bg-white text-ink border-border hover:border-brand-300";
+const TOGGLE_ON = "bg-blue-600 text-white border-blue-600";
+const MENU_ON = "bg-blue-50 text-blue-700 border-blue-300";
+const OFF = "bg-white text-slate-700 border-border hover:border-blue-300";
 
 function toggle<T>(list: T[], item: T): T[] {
   return list.includes(item) ? list.filter(x => x !== item) : [...list, item];
@@ -121,7 +121,7 @@ export function FeedFilterBar({ value, onChange, canSortByFit }: Props) {
       <div className="ml-auto flex items-center gap-3">
         {active > 0 && (
           <button type="button" onClick={() => onChange({ ...EMPTY_FILTERS, sort: value.sort })}
-            className="text-sm font-medium text-brand-800 underline underline-offset-4 decoration-brand-300 hover:decoration-brand-800">
+            className="text-sm font-medium text-blue-600 underline underline-offset-4 decoration-blue-300 hover:decoration-blue-600">
             Reset filters <span className="num">({active})</span>
           </button>
         )}

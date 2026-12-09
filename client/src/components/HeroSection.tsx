@@ -29,7 +29,7 @@ const HeroSection = () => {
           <div className="inline-flex items-center gap-2 rounded-full px-5 py-2 border border-border bg-white">
             <div className="flex -space-x-1.5">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="w-6 h-6 rounded-full bg-brand-800 border-2 border-background flex items-center justify-center text-xs text-white font-bold">
+                <div key={i} className="w-6 h-6 rounded-full bg-blue-600 border-2 border-background flex items-center justify-center text-xs text-white font-bold">
                   {["S", "M", "P", "D"][i - 1]}
                 </div>
               ))}
@@ -62,7 +62,7 @@ const HeroSection = () => {
         >
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
             <Link to="/auth"
-              className="group bg-brand-700 hover:from-brand-800 hover:to-brand-500 text-white font-semibold text-base px-8 py-4 rounded-full transition-all hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] flex items-center gap-2">
+              className="group bg-gradient-to-r from-purple-600 to-violet-500 hover:from-purple-500 hover:to-violet-400 text-white font-semibold text-base px-8 py-4 rounded-full transition-all hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] flex items-center gap-2">
               Try for free
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>

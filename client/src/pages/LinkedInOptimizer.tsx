@@ -231,7 +231,7 @@ const LinkedInOptimizer = () => {
             exit={{ opacity: 0 }}
             className="glass-card p-10 text-center space-y-3"
           >
-            <Search className="w-10 h-10 text-brand-300 mx-auto" aria-hidden="true" />
+            <Search className="w-10 h-10 text-blue-300 mx-auto" aria-hidden="true" />
             <p className="text-foreground font-medium">Paste your LinkedIn URL above and click Analyze</p>
             <p className="text-white-60 text-sm max-w-sm mx-auto">
               AI will score your Headline, About, Experience, and Skills sections then generate optimised rewrites.
@@ -319,7 +319,7 @@ const LinkedInOptimizer = () => {
                       </h4>
                       <p className="text-white-60 text-sm leading-relaxed">{s.current}</p>
                     </div>
-                    <div className="glass-card p-5 border-l-4 border-l-blue-electric shadow-card">
+                    <div className="glass-card p-5 border-l-4 border-l-blue-electric shadow-sm">
                       <h4 className="text-blue-electric text-xs uppercase tracking-wider font-semibold mb-2">
                         <Sparkles className="w-3.5 h-3.5 inline -mt-0.5 mr-1" aria-hidden="true" />AI optimized: {s.name}
                       </h4>

@@ -61,7 +61,7 @@ export function VersionHistory({ versions, current, onRestore, onDelete, onSave 
                     type="button"
                     onClick={() => setDiffVersion(v)}
                     title="View diff"
-                    className="p-1.5 rounded-lg text-brand-500 hover:bg-brand-800/10 transition-colors"
+                    className="p-1.5 rounded-lg text-blue-500 hover:bg-blue-600/10 transition-colors"
                   >
                     <GitCompare className="w-3 h-3" />
                   </button>

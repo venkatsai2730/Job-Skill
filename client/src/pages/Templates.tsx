@@ -117,7 +117,7 @@ export default function Templates() {
               onClick={() => setActiveFilter(tab)}
               className={`px-4 py-2 text-sm font-medium rounded-lg transition-all ${
                 activeFilter === tab
-                  ? "bg-brand-800 text-white shadow-lg shadow-brand-800/20"
+                  ? "bg-blue-600 text-white shadow-lg shadow-blue-600/20"
                   : "text-gray-600 hover:text-foreground hover:bg-gray-100"
               }`}
             >
@@ -132,7 +132,7 @@ export default function Templates() {
 
       {loading ? (
         <div className="flex flex-col items-center justify-center py-20 gap-3">
-          <Loader2 className="w-8 h-8 text-brand-800 animate-spin" />
+          <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
           <p className="text-gray-600">Loading templates...</p>
         </div>
       ) : filteredTemplates.length === 0 ? (
@@ -147,7 +147,7 @@ export default function Templates() {
               key={tpl.id}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="group glass-card rounded-xl overflow-hidden flex flex-col hover:border-brand-800/40 transition-all cursor-pointer bg-white shadow-lg shadow-black/20"
+              className="group glass-card rounded-xl overflow-hidden flex flex-col hover:border-blue-600/40 transition-all cursor-pointer bg-white shadow-lg shadow-black/20"
               onClick={() => setSelectedTemplate(tpl)}
             >
               {/* Image Container */}
@@ -158,13 +158,13 @@ export default function Templates() {
                      <div className="w-full h-full flex flex-col pt-8 px-8 items-center opacity-30 group-hover:opacity-70 transition-opacity">
                          <div className="w-2/3 h-4 bg-white-40 rounded mb-4"></div>
                          <div className="w-1/2 h-2 bg-white-20 rounded mb-6"></div>
-                         <div className="w-full h-1 bg-brand-800/40 rounded mb-2"></div>
+                         <div className="w-full h-1 bg-blue-600/40 rounded mb-2"></div>
                          <div className="w-full h-1 bg-white-20 rounded mb-1"></div>
                          <div className="w-full h-1 bg-white-20 rounded mb-6"></div>
                          <div className="w-3/4 h-1 bg-white-20 rounded mb-1"></div>
                          <div className="w-full h-1 bg-white-20 rounded mb-1"></div>
                          <div className="w-5/6 h-1 bg-white-20 rounded mb-4"></div>
-                         <div className="w-full h-1 bg-brand-800/40 rounded mb-2"></div>
+                         <div className="w-full h-1 bg-blue-600/40 rounded mb-2"></div>
                          <div className="w-full h-1 bg-white-20 rounded mb-1"></div>
                          <div className="w-2/3 h-1 bg-white-20 rounded"></div>
                      </div>
@@ -172,7 +172,7 @@ export default function Templates() {
                  
                 {/* Gradient Overlay for Hover */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
-                  <button className="w-full py-3 bg-brand-800 text-white text-sm font-semibold rounded-xl flex items-center justify-center gap-2 hover:bg-brand-700 transition-colors shadow-lg shadow-brand-800/30">
+                  <button className="w-full py-3 bg-blue-600 text-white text-sm font-semibold rounded-xl flex items-center justify-center gap-2 hover:bg-blue-600 transition-colors shadow-lg shadow-blue-600/30">
                     <Sparkles className="w-4 h-4" /> Start Builder
                   </button>
                 </div>
@@ -182,7 +182,7 @@ export default function Templates() {
                     {/* Category Badge */}
                     <span className={`text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg backdrop-blur w-fit border ${
                       tpl.category === "IT"
-                        ? "bg-brand-800/90 text-white border-brand-500/20"
+                        ? "bg-blue-600/90 text-white border-blue-500/20"
                         : "bg-amber-500/90 text-white border-amber-400/20"
                     }`}>
                       {tpl.category}
@@ -195,7 +195,7 @@ export default function Templates() {
                         </span>
                     )}
                     {tpl.isPopular && (
-                      <span className="bg-brand-800/90 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg border border-brand-500/20 w-fit">Popular</span>
+                      <span className="bg-blue-600/90 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg border border-blue-500/20 w-fit">Popular</span>
                     )}
                 </div>
 
@@ -206,7 +206,7 @@ export default function Templates() {
                       <Shield className="w-2.5 h-2.5 text-emerald-700" /> Greenhouse: {tpl.atsScores.greenhouse}%
                     </div>
                     <div className="bg-black/70 backdrop-blur text-xs text-white px-2 py-0.5 rounded flex items-center gap-1.5">
-                      <Shield className="w-2.5 h-2.5 text-brand-500" /> Lever: {tpl.atsScores.lever}%
+                      <Shield className="w-2.5 h-2.5 text-blue-500" /> Lever: {tpl.atsScores.lever}%
                     </div>
                   </div>
                 )}
@@ -229,7 +229,7 @@ export default function Templates() {
                 {tpl.tags && tpl.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mt-auto">
                         {tpl.tags.slice(0, 3).map((tag, idx) => (
-                            <span key={idx} className="text-xs bg-brand-800/10 text-brand-800 px-2 py-0.5 rounded-md font-medium border border-brand-800/20">
+                            <span key={idx} className="text-xs bg-blue-600/10 text-blue-600 px-2 py-0.5 rounded-md font-medium border border-blue-600/20">
                                 {tag}
                             </span>
                         ))}
@@ -260,8 +260,8 @@ export default function Templates() {
             >
               <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-gray-50 shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-brand-800/10 flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-brand-800" />
+                  <div className="w-10 h-10 rounded-xl bg-blue-600/10 flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-blue-600" />
                   </div>
                   <div>
                     <h2 className="font-display font-semibold text-lg text-foreground">AI Builder: {selectedTemplate.name}</h2>
@@ -290,7 +290,7 @@ export default function Templates() {
                       <input 
                         required 
                         value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})}
-                        className="w-full bg-gray-50 border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:border-brand-800 outline-none" 
+                        className="w-full bg-gray-50 border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:border-blue-600 outline-none" 
                         placeholder="John Doe" 
                       />
                     </div>
@@ -298,7 +298,7 @@ export default function Templates() {
                       <label className="text-xs font-medium text-gray-800 uppercase tracking-wider">Target Role</label>
                       <input 
                         value={formData.targetRole} onChange={e => setFormData({...formData, targetRole: e.target.value})}
-                        className="w-full bg-gray-50 border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:border-brand-800 outline-none" 
+                        className="w-full bg-gray-50 border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:border-blue-600 outline-none" 
                         placeholder="e.g. Senior Frontend Engineer" 
                       />
                     </div>
@@ -310,7 +310,7 @@ export default function Templates() {
                       <input 
                         type="email"
                         value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})}
-                        className="w-full bg-gray-50 border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:border-brand-800 outline-none" 
+                        className="w-full bg-gray-50 border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:border-blue-600 outline-none" 
                         placeholder="john@example.com" 
                       />
                     </div>
@@ -318,53 +318,53 @@ export default function Templates() {
                       <label className="text-xs font-medium text-gray-800 uppercase tracking-wider">Phone / LinkedIn</label>
                       <input 
                         value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})}
-                        className="w-full bg-gray-50 border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:border-brand-800 outline-none" 
+                        className="w-full bg-gray-50 border border-border rounded-lg px-3.5 py-2.5 text-sm text-foreground focus:border-blue-600 outline-none" 
                         placeholder="+1 234 567 890" 
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-gray-800 uppercase tracking-wider flex items-center gap-2"><Briefcase className="w-3.5 h-3.5 text-brand-800"/> Work Experience *</label>
+                    <label className="text-xs font-medium text-gray-800 uppercase tracking-wider flex items-center gap-2"><Briefcase className="w-3.5 h-3.5 text-blue-600"/> Work Experience *</label>
                     <p className="text-xs text-gray-500 mb-2">Paste your roles, companies, dates, and rough bullet points. AI will fix them.</p>
                     <textarea 
                       required 
                       value={formData.experience} onChange={e => setFormData({...formData, experience: e.target.value})}
                       rows={5}
-                      className="w-full bg-gray-50 border border-border rounded-lg p-3.5 text-sm text-foreground resize-none focus:border-brand-800 outline-none" 
+                      className="w-full bg-gray-50 border border-border rounded-lg p-3.5 text-sm text-foreground resize-none focus:border-blue-600 outline-none" 
                       placeholder="Software Engineer at Google (2020-Present)&#10;- Built the search backend using Go..." 
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-gray-800 uppercase tracking-wider flex items-center gap-2"><Code2 className="w-3.5 h-3.5 text-brand-800"/> Skills *</label>
+                    <label className="text-xs font-medium text-gray-800 uppercase tracking-wider flex items-center gap-2"><Code2 className="w-3.5 h-3.5 text-blue-600"/> Skills *</label>
                     <p className="text-xs text-gray-500 mb-2">List your top tools, languages, and frameworks separated by commas.</p>
                     <textarea 
                       required 
                       value={formData.skills} onChange={e => setFormData({...formData, skills: e.target.value})}
                       rows={2}
-                      className="w-full bg-gray-50 border border-border rounded-lg p-3.5 text-sm text-foreground resize-none focus:border-brand-800 outline-none" 
+                      className="w-full bg-gray-50 border border-border rounded-lg p-3.5 text-sm text-foreground resize-none focus:border-blue-600 outline-none" 
                       placeholder="React, TypeScript, Node.js, Python, AWS..." 
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-gray-800 uppercase tracking-wider flex items-center gap-2"><FolderOpen className="w-3.5 h-3.5 text-brand-800"/> Projects</label>
+                    <label className="text-xs font-medium text-gray-800 uppercase tracking-wider flex items-center gap-2"><FolderOpen className="w-3.5 h-3.5 text-blue-600"/> Projects</label>
                     <p className="text-xs text-gray-500 mb-2">Paste your personal or academic projects.</p>
                     <textarea 
                       value={formData.projects} onChange={e => setFormData({...formData, projects: e.target.value})}
                       rows={3}
-                      className="w-full bg-gray-50 border border-border rounded-lg p-3.5 text-sm text-foreground resize-none focus:border-brand-800 outline-none" 
+                      className="w-full bg-gray-50 border border-border rounded-lg p-3.5 text-sm text-foreground resize-none focus:border-blue-600 outline-none" 
                       placeholder="E-commerce App - Built a full-stack store with Next.js and Stripe..." 
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-gray-800 uppercase tracking-wider flex items-center gap-2"><GraduationCap className="w-3.5 h-3.5 text-brand-800"/> Education</label>
+                    <label className="text-xs font-medium text-gray-800 uppercase tracking-wider flex items-center gap-2"><GraduationCap className="w-3.5 h-3.5 text-blue-600"/> Education</label>
                     <textarea 
                       value={formData.education} onChange={e => setFormData({...formData, education: e.target.value})}
                       rows={2}
-                      className="w-full bg-gray-50 border border-border rounded-lg p-3.5 text-sm text-foreground resize-none focus:border-brand-800 outline-none" 
+                      className="w-full bg-gray-50 border border-border rounded-lg p-3.5 text-sm text-foreground resize-none focus:border-blue-600 outline-none" 
                       placeholder="B.S. in Computer Science - Stanford University (2016-2020), GPA: 3.8" 
                     />
                   </div>
@@ -385,7 +385,7 @@ export default function Templates() {
                   type="submit" 
                   form="builder-form"
                   disabled={isBuilding}
-                  className="px-6 py-2.5 rounded-lg text-sm font-semibold bg-brand-800 text-white hover:bg-brand-700 transition-colors disabled:opacity-50 flex items-center gap-2 shadow-lg shadow-brand-800/20"
+                  className="px-6 py-2.5 rounded-lg text-sm font-semibold bg-blue-600 text-white hover:bg-blue-600 transition-colors disabled:opacity-50 flex items-center gap-2 shadow-lg shadow-blue-600/20"
                 >
                   {isBuilding ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                   {isBuilding ? "Generating Resume..." : "Generate Resume"}

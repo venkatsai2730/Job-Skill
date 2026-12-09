@@ -55,7 +55,7 @@ const SettingsPage = () => {
     .split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2);
 
   const cardCls = "bg-white border border-border rounded-xl p-8 shadow-sm";
-  const inputCls = "w-full bg-gray-50 border border-border rounded-xl px-4 py-3 text-foreground text-base outline-none focus:border-brand-800 focus:ring-2 focus:ring-brand-800/10 transition-all placeholder:text-gray-500";
+  const inputCls = "w-full bg-gray-50 border border-border rounded-xl px-4 py-3 text-foreground text-base outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition-all placeholder:text-gray-500";
 
   return (
     <div className="p-6 lg:p-10">
@@ -69,7 +69,7 @@ const SettingsPage = () => {
           <nav className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible">
             {tabs.map((tab) => (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all whitespace-nowrap ${activeTab === tab.id ? "bg-brand-800/10 text-brand-800 shadow-sm" : "text-gray-600 hover:bg-gray-50 hover:text-foreground"}`}>
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all whitespace-nowrap ${activeTab === tab.id ? "bg-blue-600/10 text-blue-600 shadow-sm" : "text-gray-600 hover:bg-gray-50 hover:text-foreground"}`}>
                 <tab.icon className="w-4.5 h-4.5" />
                 {tab.label}
               </button>
@@ -87,7 +87,7 @@ const SettingsPage = () => {
                     <h3 className="font-display font-semibold text-foreground text-lg mb-6">Profile Information</h3>
                     <div className="flex items-center gap-6 mb-8">
                       <div className="relative">
-                        <div className="w-20 h-20 rounded-xl bg-brand-800 flex items-center justify-center text-white font-display font-bold text-2xl shadow-lg shadow-brand-800/20">{userInitials}</div>
+                        <div className="w-20 h-20 rounded-xl bg-blue-600 flex items-center justify-center text-white font-display font-bold text-2xl shadow-lg shadow-blue-600/20">{userInitials}</div>
                         <button className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-gray-50 border border-border shadow-sm flex items-center justify-center hover:bg-gray-100 transition-colors">
                           <Camera className="w-3.5 h-3.5 text-gray-600" />
                         </button>
@@ -95,7 +95,7 @@ const SettingsPage = () => {
                       <div>
                         <p className="text-foreground font-semibold text-lg">{user?.fullName || "User"}</p>
                         <p className="text-gray-600 text-sm">{user?.email || ""}</p>
-                        <p className="text-brand-800 text-sm mt-1">{(user?.plan || "free").charAt(0).toUpperCase() + (user?.plan || "free").slice(1)} Plan</p>
+                        <p className="text-blue-600 text-sm mt-1">{(user?.plan || "free").charAt(0).toUpperCase() + (user?.plan || "free").slice(1)} Plan</p>
                       </div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -109,7 +109,7 @@ const SettingsPage = () => {
                       </div>
                     </div>
                     <div className="flex items-center gap-3 mt-6 pt-6 border-t border-border">
-                      <button onClick={handleProfileSave} disabled={profileSaving} className="bg-brand-800 hover:bg-brand-700 text-white px-8 py-3 rounded-xl font-medium text-sm transition-all hover:shadow-lg hover:shadow-brand-800/20 disabled:opacity-50">
+                      <button onClick={handleProfileSave} disabled={profileSaving} className="bg-blue-600 hover:bg-blue-600 text-white px-8 py-3 rounded-xl font-medium text-sm transition-all hover:shadow-lg hover:shadow-blue-600/20 disabled:opacity-50">
                         {profileSaving ? "Saving..." : "Save Changes"}
                       </button>
                       <button onClick={() => setDisplayName(user?.fullName || "")} className="text-gray-600 hover:text-foreground px-6 py-3 rounded-xl font-medium text-sm transition-colors">Cancel</button>
@@ -132,7 +132,7 @@ const SettingsPage = () => {
                         <h3 className="font-display font-semibold text-foreground text-lg">Current Plan</h3>
                         <p className="text-gray-600 text-base mt-1">You're on the Free plan with 5 AI chats per day.</p>
                       </div>
-                      <span className="bg-brand-800/10 text-brand-800 text-sm px-4 py-1.5 rounded-full font-semibold border border-brand-800/20">Free</span>
+                      <span className="bg-blue-600/10 text-blue-600 text-sm px-4 py-1.5 rounded-full font-semibold border border-blue-600/20">Free</span>
                     </div>
                     <div className="mb-6">
                       <div className="flex justify-between text-sm mb-2">
@@ -140,11 +140,11 @@ const SettingsPage = () => {
                         <span className="text-foreground font-mono font-semibold">42 / 150 credits</span>
                       </div>
                       <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
-                        <div className="h-full bg-brand-800 rounded-full" style={{ width: "28%" }} />
+                        <div className="h-full bg-blue-600 rounded-full" style={{ width: "28%" }} />
                       </div>
                       <p className="text-gray-500 text-sm mt-2">Resets on March 1, 2026</p>
                     </div>
-                    <Link to="/pricing" className="inline-flex items-center gap-2 bg-brand-800 hover:bg-brand-700 text-white px-8 py-3 rounded-xl font-medium text-sm transition-all hover:shadow-lg hover:shadow-brand-800/20">
+                    <Link to="/pricing" className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-600 text-white px-8 py-3 rounded-xl font-medium text-sm transition-all hover:shadow-lg hover:shadow-blue-600/20">
                       Upgrade to Pro <ExternalLink className="w-4 h-4" />
                     </Link>
                   </div>
@@ -156,13 +156,13 @@ const SettingsPage = () => {
                         { name: "Pro", price: "$19/mo", features: ["Unlimited AI chats", "Unlimited ATS scans", "AI resume rewriter", "Unlimited job matches", "Priority support"], current: false },
                         { name: "Team", price: "$49/mo", features: ["Everything in Pro", "Team dashboard", "Shared templates", "Analytics & reports", "SSO & admin tools"], current: false },
                       ].map((plan) => (
-                        <div key={plan.name} className={`rounded-xl p-5 border-2 ${plan.name === "Pro" ? "border-brand-800 bg-brand-800/5" : "border-border"}`}>
+                        <div key={plan.name} className={`rounded-xl p-5 border-2 ${plan.name === "Pro" ? "border-blue-600 bg-blue-600/5" : "border-border"}`}>
                           <p className="font-display font-bold text-foreground text-base">{plan.name}</p>
                           <p className="font-mono font-bold text-2xl text-foreground mt-1 mb-4">{plan.price}</p>
                           <ul className="space-y-2">
-                            {plan.features.map((f) => (<li key={f} className="flex items-center gap-2 text-sm text-gray-600"><Check className="w-4 h-4 text-brand-800 shrink-0" /> {f}</li>))}
+                            {plan.features.map((f) => (<li key={f} className="flex items-center gap-2 text-sm text-gray-600"><Check className="w-4 h-4 text-blue-600 shrink-0" /> {f}</li>))}
                           </ul>
-                          <button className={`w-full mt-5 py-2.5 rounded-lg font-medium text-sm transition-all ${plan.current ? "bg-gray-50 text-gray-600 cursor-default" : plan.name === "Pro" ? "bg-brand-800 hover:bg-brand-700 text-white" : "border border-border text-foreground hover:bg-gray-50"}`}>
+                          <button className={`w-full mt-5 py-2.5 rounded-lg font-medium text-sm transition-all ${plan.current ? "bg-gray-50 text-gray-600 cursor-default" : plan.name === "Pro" ? "bg-blue-600 hover:bg-blue-600 text-white" : "border border-border text-foreground hover:bg-gray-50"}`}>
                             {plan.current ? "Current Plan" : "Upgrade"}
                           </button>
                         </div>
@@ -208,7 +208,7 @@ const SettingsPage = () => {
                         </button>
                       </div>
                     </div>
-                    <button className="bg-brand-800 hover:bg-brand-700 text-white px-6 py-3 rounded-xl font-medium text-sm transition-all flex items-center gap-2">
+                    <button className="bg-blue-600 hover:bg-blue-600 text-white px-6 py-3 rounded-xl font-medium text-sm transition-all flex items-center gap-2">
                       <Key className="w-4 h-4" /> Generate New Key
                     </button>
                   </div>
@@ -216,7 +216,7 @@ const SettingsPage = () => {
                     <h3 className="font-display font-semibold text-foreground text-lg mb-2">API Documentation</h3>
                     <p className="text-gray-600 text-base mb-4">Learn how to integrate JobSkill AI into your workflow.</p>
                     <div className="bg-gray-100 rounded-xl p-5 overflow-x-auto">
-                      <pre className="text-brand-800 text-sm font-mono">{`curl -X POST https://api.jobskill.ai/v1/ats-scan \\
+                      <pre className="text-blue-600 text-sm font-mono">{`curl -X POST https://api.jobskill.ai/v1/ats-scan \\
   -H "Authorization: Bearer sk_live_..." \\
   -H "Content-Type: application/json" \\
   -d '{"resume_url": "https://..."}'`}</pre>
@@ -244,7 +244,7 @@ const SettingsPage = () => {
                             <p className="text-foreground text-base font-medium">{n.label}</p>
                             <p className="text-gray-600 text-sm mt-0.5">{n.desc}</p>
                           </div>
-                          <div className={`w-12 h-6 rounded-full cursor-pointer transition-colors shrink-0 ml-6 ${n.enabled ? "bg-brand-800" : "bg-gray-100"}`}>
+                          <div className={`w-12 h-6 rounded-full cursor-pointer transition-colors shrink-0 ml-6 ${n.enabled ? "bg-blue-600" : "bg-gray-100"}`}>
                             <div className={`w-5 h-5 bg-white rounded-full mt-0.5 shadow-sm transition-transform ${n.enabled ? "translate-x-6" : "translate-x-0.5"}`} />
                           </div>
                         </div>
@@ -280,7 +280,7 @@ const SettingsPage = () => {
                         <input type="password" placeholder="••••••••" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className={inputCls} />
                       </div>
                       <button onClick={handleChangePassword} disabled={passwordSaving || !currentPassword || !newPassword || !confirmPassword}
-                        className="bg-brand-800 hover:bg-brand-700 text-white px-8 py-3 rounded-xl font-medium text-sm transition-all hover:shadow-lg hover:shadow-brand-800/20 mt-2 disabled:opacity-50">
+                        className="bg-blue-600 hover:bg-blue-600 text-white px-8 py-3 rounded-xl font-medium text-sm transition-all hover:shadow-lg hover:shadow-blue-600/20 mt-2 disabled:opacity-50">
                         {passwordSaving ? "Updating..." : "Update Password"}
                       </button>
                     </div>
@@ -296,13 +296,13 @@ const SettingsPage = () => {
                       ].map((account) => (
                         <div key={account.name} className="flex items-center justify-between py-3 px-4 bg-gray-50 rounded-xl">
                           <div className="flex items-center gap-3">
-                            <span className="w-9 h-9 rounded-lg bg-brand-800 text-white font-display font-bold text-sm flex items-center justify-center" aria-hidden="true">{account.name.charAt(0)}</span>
+                            <span className="w-9 h-9 rounded-lg bg-blue-600 text-white font-display font-bold text-sm flex items-center justify-center" aria-hidden="true">{account.name.charAt(0)}</span>
                             <div>
                               <p className="text-foreground font-medium text-sm">{account.name}</p>
                               <p className="text-gray-600 text-xs">{account.email}</p>
                             </div>
                           </div>
-                          <button className={`text-sm font-medium px-4 py-2 rounded-lg transition-colors ${account.connected ? "text-red-600 hover:bg-red-500/10" : "text-brand-800 hover:bg-brand-800/10"}`}>
+                          <button className={`text-sm font-medium px-4 py-2 rounded-lg transition-colors ${account.connected ? "text-red-600 hover:bg-red-500/10" : "text-blue-600 hover:bg-blue-600/10"}`}>
                             {account.connected ? "Disconnect" : "Connect"}
                           </button>
                         </div>
@@ -330,11 +330,11 @@ const SettingsPage = () => {
                         { fmt: "PDF", desc: "Formatted resume and reports", icon: FileText },
                         { fmt: "CSV", desc: "Spreadsheet-compatible export", icon: FileSpreadsheet },
                       ].map((item) => (
-                        <div key={item.fmt} className="bg-gray-50 rounded-xl p-6 text-center border border-border hover:border-brand-800/40 transition-colors cursor-pointer">
-                          <item.icon className="w-8 h-8 mx-auto mb-3 text-brand-800" aria-hidden="true" />
+                        <div key={item.fmt} className="bg-gray-50 rounded-xl p-6 text-center border border-border hover:border-blue-600/40 transition-colors cursor-pointer">
+                          <item.icon className="w-8 h-8 mx-auto mb-3 text-blue-600" aria-hidden="true" />
                           <p className="text-foreground font-semibold text-base">{item.fmt}</p>
                           <p className="text-gray-600 text-sm mt-1 mb-4">{item.desc}</p>
-                          <button className="bg-brand-800 hover:bg-brand-700 text-white px-5 py-2.5 rounded-lg font-medium text-sm transition-all flex items-center justify-center gap-2 w-full">
+                          <button className="bg-blue-600 hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg font-medium text-sm transition-all flex items-center justify-center gap-2 w-full">
                             <Download className="w-4 h-4" /> Export
                           </button>
                         </div>
@@ -347,7 +347,7 @@ const SettingsPage = () => {
                     <div className="grid grid-cols-2 gap-3">
                       {["Profile information", "Resume content", "Job applications", "AI chat history", "Skill assessments", "LinkedIn suggestions"].map((item) => (
                         <div key={item} className="flex items-center gap-2.5 text-sm text-foreground">
-                          <Check className="w-4 h-4 text-brand-800 shrink-0" /> {item}
+                          <Check className="w-4 h-4 text-blue-600 shrink-0" /> {item}
                         </div>
                       ))}
                     </div>

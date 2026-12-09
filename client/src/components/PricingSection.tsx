@@ -46,7 +46,7 @@ const PricingSection = ({ fullPage = false }: { fullPage?: boolean }) => {
   const [annual, setAnnual] = useState(false);
   return (
     <section id="pricing" className={`py-28 px-4 relative ${fullPage ? "min-h-screen pt-32" : ""}`}>
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-brand-800/20 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-purple-500/20 to-transparent" />
       <div className="max-w-6xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
           <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-emerald-700 border border-emerald-500/20 bg-emerald-500/5 mb-5">
@@ -56,11 +56,11 @@ const PricingSection = ({ fullPage = false }: { fullPage?: boolean }) => {
           <p className="text-gray-600 text-lg mb-8">Start free. Upgrade when you're ready.</p>
           <div className="inline-flex items-center gap-1 rounded-full p-1 border border-border bg-white">
             <button onClick={() => setAnnual(false)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${!annual ? "bg-brand-700 text-white shadow-lg shadow-brand-700/20" : "text-gray-600 hover:text-foreground"}`}>
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${!annual ? "bg-blue-600 text-white shadow-lg shadow-blue-600/20" : "text-gray-600 hover:text-foreground"}`}>
               Monthly
             </button>
             <button onClick={() => setAnnual(true)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${annual ? "bg-brand-700 text-white shadow-lg shadow-brand-700/20" : "text-gray-600 hover:text-foreground"}`}>
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${annual ? "bg-blue-600 text-white shadow-lg shadow-blue-600/20" : "text-gray-600 hover:text-foreground"}`}>
               Annual <span className="text-xs bg-emerald-500/15 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">-20%</span>
             </button>
           </div>
@@ -68,11 +68,11 @@ const PricingSection = ({ fullPage = false }: { fullPage?: boolean }) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
           {plans.map((plan, i) => (
             <motion.div key={plan.name} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.12 }}
-              className={`relative rounded-xl p-8 border transition-all duration-500 hover:border-brand-800/20 bento-glow ${
-                plan.popular ? "border-brand-800/30 bg-brand-800/[0.04] shadow-[0_8px_40px_rgba(124,58,237,0.15)]" : "border-border bg-white"}`}>
+              className={`relative rounded-xl p-8 border transition-all duration-500 hover:border-blue-600/20 bento-glow ${
+                plan.popular ? "border-blue-600/30 bg-blue-600/[0.04] shadow-[0_8px_40px_rgba(124,58,237,0.15)]" : "border-border bg-white"}`}>
               {plan.popular && (
                 <motion.div initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.4, type: "spring", stiffness: 300 }}
-                  className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-700 text-white text-xs font-display font-semibold px-4 py-1 rounded-full shadow-lg shadow-brand-700/20">
+                  className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-display font-semibold px-4 py-1 rounded-full shadow-lg shadow-blue-600/20">
                   Most Popular
                 </motion.div>
               )}
@@ -84,8 +84,8 @@ const PricingSection = ({ fullPage = false }: { fullPage?: boolean }) => {
               </div>
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <Link to="/auth" className={`block w-full text-center py-3 rounded-full font-semibold text-sm transition-all ${
-                  plan.variant === "primary" ? "bg-brand-700 hover:from-brand-800 hover:to-brand-500 text-white hover:shadow-[0_0_30px_rgba(124,58,237,0.3)]"
-                  : plan.variant === "filled" ? "bg-brand-700/80 hover:bg-brand-700 text-white"
+                  plan.variant === "primary" ? "bg-gradient-to-r from-purple-600 to-violet-500 hover:from-purple-500 hover:to-violet-400 text-white hover:shadow-[0_0_30px_rgba(124,58,237,0.3)]"
+                  : plan.variant === "filled" ? "bg-blue-600/80 hover:bg-blue-600 text-white"
                   : "border border-border text-gray-600 hover:text-foreground hover:border-border hover:bg-white"}`}>
                   {plan.cta}
                 </Link>
