@@ -13,6 +13,8 @@ Apply in filename order — every file is prefixed with a 14-digit
 | `20260503000000` | `user_activity` | `user_activity` table |
 | `20260504000000` | `add_job_domain` | `job_listings.job_domain` + index |
 | `20260505000000` | `resume_storage_policies` | `resumes` storage bucket (private) + owner-scoped RLS |
+| `20260814000100` | `job_interactions` | `job_interactions` telemetry log (impressions, clicks, saves, applies, dismissals) |
+| `20261209000000` | `job_preferences_feedback` | Explicit job preferences on `user_profiles`; `job_feedback` (like / dislike / applied); notifications index for match alerts |
 
 ## Fresh environment
 

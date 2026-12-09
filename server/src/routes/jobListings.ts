@@ -8,6 +8,7 @@
 // Anonymous users get the legacy flat { jobs, total } response.
 // ═══════════════════════════════════════════════════════════════
 
+import { createHash } from "node:crypto";
 import { Router, Response } from "express";
 import { searchJobs, extractExperience, detectCategory } from "../services/jobFetcher.js";
 import { mcpLiveSearch } from "../mcp/mcpClient.js";
@@ -31,8 +32,18 @@ import {
     estimateShortlistingChance, type UserProfile, type ScoredJob,
 } from "../services/shortlistingChance.js";
 import { isJobInUserRegion, isPureRemote } from "../services/locationRelevance.js";
+import {
+    assessListingQuality, applyFeedFilters, sortJobs, parseFeedFilters, hasActiveFilters,
+    computeMatchBreakdown, getJobAttributes, isEarlyApplicant,
+    preferencesFromRow, hasPreferences, EMPTY_PREFERENCES, PREFERENCE_COLUMNS,
+    type JobPreferences, type FitUser,
+} from "../services/jobInsights.js";
+import { maybeNotifyNewMatches } from "../services/notificationService.js";
 
 const router = Router();
+
+// A primary-pool job this fresh and this good triggers a "new top matches" alert.
+const ALERT_MIN_FIT = 75;
 
 // Memory Cache to speed up job queries
 const routeCache = new Map<string, { timestamp: number; data: any }>();
@@ -61,6 +72,8 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
 
         const { query, location, skills, experience_max, limit, page, preferred_location, city, country, category } = req.query;
         const user_id = req.user?.userId;
+        // UI filters (work model, job type, recency, salary, sponsorship, seniority) + sort.
+        const feedFilters = parseFeedFilters(req.query as Record<string, unknown>);
 
         // An EXPLICIT location is one the user typed into the filter box (as opposed to
         // the geo-detected city/country). When present we treat it as a HARD constraint:
@@ -152,6 +165,24 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
             } catch { /* no resume */ }
         }
 
+        // Explicit job preferences + persistent feedback. Loaded separately from
+        // the profile query above so that, if the 20261209 migration hasn't been
+        // applied yet, the feed still works (just without these features).
+        let preferences: JobPreferences = { ...EMPTY_PREFERENCES };
+        const feedbackByJob = new Map<string, string>();
+        if (user_id) {
+            try {
+                const [prefRes, fbRes] = await Promise.all([
+                    supabaseAdmin.from("user_profiles").select(PREFERENCE_COLUMNS).eq("user_id", user_id).maybeSingle(),
+                    supabaseAdmin.from("job_feedback").select("job_id, action").eq("user_id", user_id).limit(2000),
+                ]);
+                if (!prefRes.error) preferences = preferencesFromRow(prefRes.data as Record<string, unknown> | null);
+                if (!fbRes.error) {
+                    for (const row of fbRes.data || []) feedbackByJob.set(String(row.job_id), String(row.action));
+                }
+            } catch { /* preferences/feedback are optional */ }
+        }
+
         // Clean and deduplicate skills before passing to search
         if (userSkills.length > 0) {
             userSkills = Array.from(new Set(
@@ -230,7 +261,7 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
 
         // If DB results are too few, supplement with MCP live scraping (no API keys)
         const supplementThreshold = hasUser ? 100 : 50;
-        const supplementLocation = (location || city || preferred_location || "India") as string;
+        const supplementLocation = (location || city || preferred_location || preferences.desired_locations[0] || "India") as string;
 
         // When the user explicitly set a location, count how many fetched jobs actually
         // match it (city/country/remote). If that pool is thin, force a live search for
@@ -281,6 +312,9 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
                   ]
                 : searchQuery
                     ? [searchQuery]
+                    : preferences.desired_roles.length > 0
+                        // The user told us what they want — search for that first.
+                        ? preferences.desired_roles.slice(0, 3)
                     : domainFallbacks.length > 0
                         ? domainFallbacks
                         : ["software engineer"];
@@ -298,7 +332,10 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
                     let newJobs = liveJobs
                         .filter(j => j.job_url && !existingUrls.has(j.job_url))
                         .map(j => ({
-                            id: `mcp_${Buffer.from(j.job_url).toString("base64").substring(0, 20)}`,
+                            // Hash the WHOLE url. The old base64-prefix id encoded only
+                            // the first 15 bytes ("https://www.lin"), so every LinkedIn
+                            // job shared one id: React keys, telemetry and feedback collided.
+                            id: `mcp_${createHash("sha1").update(j.job_url).digest("base64url").slice(0, 20)}`,
                             title: j.title,
                             company: j.company,
                             location: j.location,
@@ -310,6 +347,9 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
                             job_url: j.job_url,
                             source: j.source || "mcp",
                             posted_at: j.posted_at || new Date().toISOString(),
+                            // Scrape-time fallback is not a real posting date: never
+                            // show it as "just posted" / early-applicant.
+                            posted_at_estimated: !j.posted_at,
                             description: j.description || "",
                             seniority_level: "unknown",
                             match_score: 0,
@@ -343,6 +383,19 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
                     totalCount = allJobs.length;
                 }
             }
+        }
+
+        // Listing quality: drop stale/expired, suspicious (fee demands, no
+        // company, unsafe URL) and duplicate reposts before anything is ranked.
+        const quality = assessListingQuality(allJobs as any[]);
+        allJobs = quality.kept;
+
+        // Jobs the user marked "not for me" never come back.
+        let hiddenByFeedback = 0;
+        if (feedbackByJob.size > 0) {
+            const before = allJobs.length;
+            allJobs = allJobs.filter((j: any) => feedbackByJob.get(String(j.id)) !== "dislike");
+            hiddenByFeedback = before - allJobs.length;
         }
 
         // v2.0: Smart ranking by resume match when user is identified
@@ -410,6 +463,15 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
                 experienceYears: userExp,
                 seniority: userSeniorityStr,
                 domain: userDomain,
+            };
+
+            // Inputs for the per-job fit breakdown. Unknown experience / seniority
+            // stay null so those factors are omitted rather than guessed.
+            const fitUser: FitUser = {
+                experienceYears: userExperienceYears ?? null,
+                seniority: userSeniority || (userExperienceYears !== undefined ? userSeniorityStr : null),
+                domain: userDomain,
+                preferences: hasPreferences(preferences) ? preferences : null,
             };
 
             // Roles clearly above a junior candidate's level. For <2yr users these
@@ -484,6 +546,11 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
                 };
                 const shortlist = estimateShortlistingChance(userProfile, scoredJob);
 
+                const { workModel, jobType, sponsorship } = getJobAttributes(job);
+                const matchBreakdown = computeMatchBreakdown(fitUser, job, {
+                    skillOverlapRatio, matchedSkills, skillGap, jobDomain, workModel, jobType, sponsorship,
+                });
+
                 // Enrich job with new fields
                 const enrichedJob = {
                     ...job,
@@ -499,6 +566,12 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
                     selection_chance: shortlist.chance,
                     selection_reason: shortlist.reason,
                     domain_match: domainMatch,
+                    work_model: workModel,
+                    job_type: jobType,
+                    sponsorship,
+                    early_applicant: isEarlyApplicant(job),
+                    match_breakdown: matchBreakdown,
+                    user_feedback: feedbackByJob.get(String(job.id)) ?? null,
                 };
 
                 if (domainMatch) {
@@ -513,8 +586,16 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
             // then the harder-penalized match_score (PhD / seniority / tier-1
             // penalties), then relevance_score as a final tiebreak. The
             // primary/cross SPLIT itself is still decided by domainMatch above.
+            // Explicit preferences outrank inferred domain: a job that misses the
+            // user's stated work model / job type / salary / roles sinks below
+            // ones that meet them (demoted, not hidden, so the feed never empties).
+            const meetsPreferences = (j: any) => {
+                const f = j.match_breakdown?.factors?.find((x: any) => x.key === "preferences");
+                return !f || f.score >= 75 ? 1 : 0;
+            };
             const isExactDomain = (j: any) => (j.job_domain === userDomain ? 1 : 0);
             const byScore = (a: any, b: any) =>
+                meetsPreferences(b) - meetsPreferences(a) ||
                 isExactDomain(b) - isExactDomain(a) ||
                 (b.match_score || 0) - (a.match_score || 0) ||
                 (b.relevance_score || 0) - (a.relevance_score || 0);
@@ -537,19 +618,40 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
             const MAX_PRIMARY = 600;
             const MAX_CROSS   = 300;
 
+            // New-match alert: fresh, strong primary matches the user hasn't
+            // acted on. Computed before UI filters so alerts don't depend on
+            // whatever filter happens to be selected. Fire-and-forget.
+            const newTopMatches = primaryFiltered.filter((j: any) =>
+                j.early_applicant && !j.user_feedback && (j.match_breakdown?.overall ?? 0) >= ALERT_MIN_FIT
+            );
+            if (preferences.alerts_enabled && newTopMatches.length > 0) {
+                void maybeNotifyNewMatches(user_id, newTopMatches.slice(0, 10).map((j: any) => ({
+                    id: String(j.id), title: j.title || "", company: j.company || "",
+                })));
+            }
+
+            const primaryOut = sortJobs(applyFeedFilters(primaryFiltered, feedFilters), feedFilters.sort);
+            const crossOut = sortJobs(applyFeedFilters(scoredCross, feedFilters), feedFilters.sort);
+
             const responseData = {
-                primary_jobs: primaryFiltered.slice(0, MAX_PRIMARY),
-                cross_domain_jobs: scoredCross.slice(0, MAX_CROSS),
+                primary_jobs: primaryOut.slice(0, MAX_PRIMARY),
+                cross_domain_jobs: crossOut.slice(0, MAX_CROSS),
                 meta: {
                     user_domain: userDomain,
                     user_domain_label: JOB_DOMAIN_LABELS[userDomain] || userDomain,
                     user_experience_years: userExp,
                     user_seniority: userSeniorityStr,
                     relevance_threshold: MIN_PRIMARY_RELEVANCE,
-                    total_primary: Math.min(primaryFiltered.length, MAX_PRIMARY),
-                    total_cross: Math.min(scoredCross.length, MAX_CROSS),
-                    total_primary_available: primaryFiltered.length,
-                    total_cross_available: scoredCross.length,
+                    total_primary: Math.min(primaryOut.length, MAX_PRIMARY),
+                    total_cross: Math.min(crossOut.length, MAX_CROSS),
+                    total_primary_available: primaryOut.length,
+                    total_cross_available: crossOut.length,
+                    quality_removed: quality.removed,
+                    hidden_by_feedback: hiddenByFeedback,
+                    filters: feedFilters,
+                    filters_active: hasActiveFilters(feedFilters),
+                    preferences_set: hasPreferences(preferences),
+                    new_top_matches: newTopMatches.length,
                     debug_db_fetched: allJobs.length,
                     debug_after_rank: finalJobs.length,
                     debug_after_tech_filter: domainInputJobs.length,
@@ -570,11 +672,24 @@ router.get("/", optionalAuthToken, async (req: AuthRequest, res: Response) => {
         // ═══════════════════════════════════════════════════════
         // ANONYMOUS / LEGACY RESPONSE (backward compatible)
         // ═══════════════════════════════════════════════════════
+        // Anonymous users get the same job attributes (no personal fit), and
+        // filters/sort apply to the page fetched from the DB.
+        const anonJobs = sortJobs(
+            applyFeedFilters(
+                finalJobs.map((j: any) => {
+                    const { workModel, jobType, sponsorship } = getJobAttributes(j);
+                    return { ...j, work_model: workModel, job_type: jobType, sponsorship, early_applicant: isEarlyApplicant(j) };
+                }),
+                feedFilters,
+            ),
+            feedFilters.sort,
+        );
         const responseData = {
-            jobs: finalJobs,
-            count: finalJobs.length,
-            total: totalCount,
+            jobs: anonJobs,
+            count: anonJobs.length,
+            total: hasActiveFilters(feedFilters) ? anonJobs.length : totalCount,
             user_skills: userSkillsForResponse,
+            quality_removed: quality.removed,
         };
         // Only cache anonymous (non-personalized) responses
         if (!user_id) {
