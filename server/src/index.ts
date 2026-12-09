@@ -11,6 +11,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import fs from "fs";
 import authRoutes from "./routes/auth.js";
+import { checkSupabaseReachability } from "./config/supabase.js";
 import profileRoutes from "./routes/profile.js";
 import resumeRoutes from "./routes/resume.js";
 import linkedinRoutes from "./routes/linkedin.js";
@@ -216,6 +217,7 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
 const server = app.listen(PORT as number, "0.0.0.0", () => {
     console.log(`🚀 Server running on port ${PORT}`);
     console.log(`📡 Accepting requests from ${process.env.CLIENT_URL || "http://localhost:5173"}`);
+    void checkSupabaseReachability();
 });
 
 // Detect EADDRINUSE (Port Conflict) and exit gracefully with clear instructions

@@ -1,3 +1,6 @@
 node_modules
 dist
 *.log
+# Build-time config comes from Docker ARG (VITE_API_URL), not a local .env file.
+.env
+.env.*

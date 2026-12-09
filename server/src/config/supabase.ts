@@ -31,3 +31,26 @@ export function createAuthClient() {
         },
     });
 }
+
+// One-shot boot probe. A paused/deleted Supabase project (or a container with
+// no DNS egress) makes every auth and DB call fail with the opaque
+// "fetch failed"; checking once at startup names the real problem in the logs.
+export async function checkSupabaseReachability(): Promise<void> {
+    const url = `${supabaseUrl.replace(/\/$/, "")}/auth/v1/health`;
+    try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+        if (res.status >= 500) {
+            console.warn(
+                `[supabase] ${url} returned HTTP ${res.status} — the project may be paused. ` +
+                `Auth and DB queries will fail until it is resumed.`
+            );
+        }
+    } catch (err: any) {
+        const reason = err?.cause?.code || err?.cause?.message || err?.message || "unknown";
+        console.error(
+            `[supabase] Cannot reach ${url} (${reason}). ` +
+            `Login, signup and all DB queries will fail. ` +
+            `Check SUPABASE_URL in server/.env — the project may be paused or deleted.`
+        );
+    }
+}

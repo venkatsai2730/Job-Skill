@@ -4,6 +4,35 @@ import { supabaseAdmin, createAuthClient } from "../config/supabase.js";
 
 const router = Router();
 
+// Supabase reports connectivity failures (paused/deleted project, DNS failure,
+// container with no egress) as a plain "fetch failed". Forwarding that as a 400
+// makes it look like a bad email/password, so map it to 503 with an actionable
+// message instead.
+function isAuthProviderUnreachable(err: any): boolean {
+    const code = err?.cause?.code || err?.code;
+    const message = `${err?.message ?? ""} ${err?.cause?.message ?? ""}`;
+    return (
+        ["ENOTFOUND", "EAI_AGAIN", "ECONNREFUSED", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT"].includes(code) ||
+        /fetch failed|getaddrinfo|network|socket hang up/i.test(message)
+    );
+}
+
+/** Returns true when it already sent a 503 for an unreachable Supabase project. */
+function sendAuthProviderError(res: Response, error: any, context: string): boolean {
+    if (!isAuthProviderUnreachable(error)) return false;
+
+    const reason = error?.cause?.code || error?.cause?.message || error?.message;
+    console.error(
+        `[auth] ${context} failed: Supabase is unreachable (${reason}). ` +
+        `Check SUPABASE_URL / SUPABASE_SERVICE_KEY in server/.env — the project may be paused or deleted.`
+    );
+    res.status(503).json({
+        error: "Authentication service is unavailable: the configured Supabase project cannot be reached. " +
+            "Check the server's SUPABASE_URL and that the project is running.",
+    });
+    return true;
+}
+
 // Generate JWT token
 const generateToken = (userId: string, email: string): string => {
     return jwt.sign({ userId, email }, process.env.JWT_SECRET!, {
@@ -42,6 +71,7 @@ router.post("/signup", async (req: Request, res: Response) => {
                 res.status(409).json({ error: "An account with this email already exists. Try signing in." });
                 return;
             }
+            if (sendAuthProviderError(res, error, "signup")) return;
             res.status(400).json({ error: error.message });
             return;
         }
@@ -57,6 +87,7 @@ router.post("/signup", async (req: Request, res: Response) => {
             },
         });
     } catch (error: any) {
+        if (sendAuthProviderError(res, error, "signup")) return;
         console.error("Signup error:", error);
         res.status(500).json({ error: "Internal server error" });
     }
@@ -84,6 +115,7 @@ router.post("/login", async (req: Request, res: Response) => {
                 res.status(401).json({ error: "Invalid email or password" });
                 return;
             }
+            if (sendAuthProviderError(res, error, "login")) return;
             res.status(400).json({ error: error.message });
             return;
         }
@@ -99,6 +131,7 @@ router.post("/login", async (req: Request, res: Response) => {
             },
         });
     } catch (error: any) {
+        if (sendAuthProviderError(res, error, "login")) return;
         console.error("Login error:", error);
         res.status(500).json({ error: "Internal server error" });
     }
@@ -120,12 +153,14 @@ router.post("/google", async (req: Request, res: Response) => {
         });
 
         if (error) {
+            if (sendAuthProviderError(res, error, "google-oauth")) return;
             res.status(400).json({ error: error.message });
             return;
         }
 
         res.json({ url: data.url });
     } catch (error: any) {
+        if (sendAuthProviderError(res, error, "google-oauth")) return;
         console.error("Google auth error:", error);
         res.status(500).json({ error: "Internal server error" });
     }
@@ -163,6 +198,7 @@ router.post("/google/callback", async (req: Request, res: Response) => {
         const { data: { user }, error } = await supabaseAdmin.auth.getUser(access_token);
 
         if (error || !user) {
+            if (error && sendAuthProviderError(res, error, "google-callback")) return;
             res.status(401).json({ error: "Invalid Google session" });
             return;
         }
@@ -240,6 +276,7 @@ router.post("/forgot-password", async (req: Request, res: Response) => {
         // Always return success to prevent email enumeration
         res.json({ message: "If an account exists with this email, a password reset link has been sent." });
     } catch (error: any) {
+        if (sendAuthProviderError(res, error, "forgot-password")) return;
         console.error("Forgot password error:", error);
         res.status(500).json({ error: "Internal server error" });
     }
@@ -281,6 +318,7 @@ router.post("/change-password", async (req: Request, res: Response) => {
         });
 
         if (signInError) {
+            if (sendAuthProviderError(res, signInError, "change-password")) return;
             res.status(401).json({ error: "Current password is incorrect" });
             return;
         }
@@ -292,6 +330,7 @@ router.post("/change-password", async (req: Request, res: Response) => {
         );
 
         if (updateError) {
+            if (sendAuthProviderError(res, updateError, "change-password")) return;
             res.status(400).json({ error: updateError.message });
             return;
         }
@@ -302,6 +341,7 @@ router.post("/change-password", async (req: Request, res: Response) => {
             res.status(403).json({ error: "Invalid or expired token" });
             return;
         }
+        if (sendAuthProviderError(res, error, "change-password")) return;
         console.error("Change password error:", error);
         res.status(500).json({ error: "Internal server error" });
     }
