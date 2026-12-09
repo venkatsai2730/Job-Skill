@@ -50,17 +50,17 @@ function DiffItem({ patch }: { patch: ResumePatchItem }) {
                 className="w-full flex items-center justify-between px-3 py-2 bg-gray-50/80 hover:bg-gray-100/60 transition-colors text-left"
             >
                 <div className="flex items-center gap-2">
-                    <Pencil className="w-3 h-3 text-blue-500" />
-                    <span className="text-[11px] font-semibold text-gray-800">
+                    <Pencil className="w-3 h-3 text-brand-800" />
+                    <span className="text-xs font-semibold text-gray-800">
                         {opLabel}: {sectionLabel}
                     </span>
                     {patch.bullet_index !== undefined && (
-                        <span className="text-[9px] text-gray-500 bg-gray-200/60 px-1.5 py-0.5 rounded">
+                        <span className="text-xs text-gray-500 bg-gray-200/60 px-1.5 py-0.5 rounded">
                             bullet #{patch.bullet_index + 1}
                         </span>
                     )}
                 </div>
-                {expanded ? <ChevronUp className="w-3 h-3 text-gray-400" /> : <ChevronDown className="w-3 h-3 text-gray-400" />}
+                {expanded ? <ChevronUp className="w-3 h-3 text-gray-500" /> : <ChevronDown className="w-3 h-3 text-gray-500" />}
             </button>
 
             {/* Before / After */}
@@ -69,8 +69,8 @@ function DiffItem({ patch }: { patch: ResumePatchItem }) {
                     {/* Before */}
                     {beforeText && patch.operation !== "add_bullet" && patch.operation !== "append" && (
                         <div className="px-3 py-2 bg-rose-50/60">
-                            <p className="text-[9px] font-semibold text-rose-500 uppercase tracking-wider mb-1">Before</p>
-                            <p className="text-[11px] text-rose-700/80 line-through leading-relaxed whitespace-pre-wrap">
+                            <p className="text-xs font-semibold text-rose-600 uppercase tracking-wider mb-1">Before</p>
+                            <p className="text-xs text-rose-700/80 line-through leading-relaxed whitespace-pre-wrap">
                                 {beforeText}
                             </p>
                         </div>
@@ -78,8 +78,8 @@ function DiffItem({ patch }: { patch: ResumePatchItem }) {
                     {/* After */}
                     {afterText && patch.operation !== "delete_bullet" && (
                         <div className="px-3 py-2 bg-emerald-50/60">
-                            <p className="text-[9px] font-semibold text-emerald-600 uppercase tracking-wider mb-1">After</p>
-                            <p className="text-[11px] text-emerald-800 font-medium leading-relaxed whitespace-pre-wrap">
+                            <p className="text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-1">After</p>
+                            <p className="text-xs text-emerald-800 font-medium leading-relaxed whitespace-pre-wrap">
                                 {afterText}
                             </p>
                         </div>
@@ -110,7 +110,7 @@ export function DiffCard({ patch, onAccept, onUndo, isAccepted }: DiffCardProps)
         >
             {/* Explanation */}
             {patch.explanation && (
-                <p className="text-[11px] text-gray-600 leading-relaxed px-0.5">
+                <p className="text-xs text-gray-600 leading-relaxed px-0.5">
                     {patch.explanation}
                 </p>
             )}
@@ -127,9 +127,9 @@ export function DiffCard({ patch, onAccept, onUndo, isAccepted }: DiffCardProps)
                 {!isAccepted ? (
                     <button
                         onClick={() => onAccept(patch)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold
-                            bg-gradient-to-r from-emerald-500 to-green-500 text-white
-                            hover:from-emerald-600 hover:to-green-600
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold
+                            bg-gradient-to-r from-emerald-500 to-emerald-500 text-white
+                            hover:from-emerald-600 hover:to-emerald-600
                             shadow-sm shadow-emerald-500/20 transition-all
                             focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     >
@@ -138,12 +138,12 @@ export function DiffCard({ patch, onAccept, onUndo, isAccepted }: DiffCardProps)
                     </button>
                 ) : (
                     <>
-                        <span className="flex items-center gap-1 text-[11px] text-emerald-600 font-semibold">
+                        <span className="flex items-center gap-1 text-xs text-emerald-700 font-semibold">
                             <CheckCircle2 className="w-3.5 h-3.5" /> Applied
                         </span>
                         <button
                             onClick={onUndo}
-                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium
+                            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium
                                 text-gray-600 bg-gray-100 hover:bg-gray-200 border border-gray-200
                                 transition-all focus:outline-none focus:ring-2 focus:ring-gray-400"
                         >

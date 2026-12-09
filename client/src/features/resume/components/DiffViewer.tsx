@@ -38,9 +38,9 @@ function DiffText({ a, b }: { a: string; b: string }) {
         t.kind === "same" ? (
           <span key={i} className="text-foreground"> {t.text}</span>
         ) : t.kind === "added" ? (
-          <span key={i} className="bg-emerald-500/20 text-emerald-400 rounded px-0.5"> {t.text}</span>
+          <span key={i} className="bg-emerald-500/20 text-emerald-700 rounded px-0.5"> {t.text}</span>
         ) : (
-          <span key={i} className="bg-red-500/20 text-red-400 line-through rounded px-0.5"> {t.text}</span>
+          <span key={i} className="bg-red-500/20 text-red-600 line-through rounded px-0.5"> {t.text}</span>
         )
       )}
     </p>
@@ -86,7 +86,7 @@ export function DiffViewer({ version, current, onClose }: Props) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60">
-      <div className="bg-surface-1 border border-border/60 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+      <div className="bg-surface-1 border border-border/60 rounded-xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border/60 shrink-0">
           <div>
@@ -121,7 +121,7 @@ export function DiffViewer({ version, current, onClose }: Props) {
           {expDiff.some((d) => d.kind !== "same") && (
             <DiffSection title="Experience">
               {expDiff.map((d, i) => (
-                <div key={i} className={`text-xs px-2 py-1 rounded ${d.kind === "added" ? "bg-emerald-500/10 text-emerald-400" : d.kind === "removed" ? "bg-red-500/10 text-red-400 line-through" : "text-white-60"}`}>
+                <div key={i} className={`text-xs px-2 py-1 rounded ${d.kind === "added" ? "bg-emerald-500/10 text-emerald-700" : d.kind === "removed" ? "bg-red-500/10 text-red-600 line-through" : "text-white-60"}`}>
                   {d.kind === "added" ? "+ " : d.kind === "removed" ? "- " : "  "}{d.text}
                 </div>
               ))}
@@ -132,7 +132,7 @@ export function DiffViewer({ version, current, onClose }: Props) {
           {eduDiff.some((d) => d.kind !== "same") && (
             <DiffSection title="Education">
               {eduDiff.map((d, i) => (
-                <div key={i} className={`text-xs px-2 py-1 rounded ${d.kind === "added" ? "bg-emerald-500/10 text-emerald-400" : d.kind === "removed" ? "bg-red-500/10 text-red-400 line-through" : "text-white-60"}`}>
+                <div key={i} className={`text-xs px-2 py-1 rounded ${d.kind === "added" ? "bg-emerald-500/10 text-emerald-700" : d.kind === "removed" ? "bg-red-500/10 text-red-600 line-through" : "text-white-60"}`}>
                   {d.kind === "added" ? "+ " : d.kind === "removed" ? "- " : "  "}{d.text}
                 </div>
               ))}
@@ -144,7 +144,7 @@ export function DiffViewer({ version, current, onClose }: Props) {
             <DiffSection title="Skills">
               <div className="flex flex-wrap gap-1.5">
                 {skillsDiff.map((d, i) => (
-                  <span key={i} className={`text-xs px-2 py-0.5 rounded-full ${d.kind === "added" ? "bg-emerald-500/20 text-emerald-400" : d.kind === "removed" ? "bg-red-500/20 text-red-400 line-through" : "bg-surface-3 text-white-60"}`}>
+                  <span key={i} className={`text-xs px-2 py-0.5 rounded-full ${d.kind === "added" ? "bg-emerald-500/20 text-emerald-700" : d.kind === "removed" ? "bg-red-500/20 text-red-600 line-through" : "bg-surface-3 text-white-60"}`}>
                     {d.text}
                   </span>
                 ))}

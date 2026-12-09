@@ -76,7 +76,7 @@ export function ProjectsEditor({ projects, dispatch }: Readonly<Props>) {
                 {proj.name}
               </button>
             )}
-            <button type="button" onClick={() => removeProject(projectIdx)} title="Remove project" className="opacity-0 group-hover:opacity-100 p-1.5 text-red-400 hover:bg-red-500/10 rounded-lg transition-all shrink-0">
+            <button type="button" onClick={() => removeProject(projectIdx)} title="Remove project" className="opacity-0 group-hover:opacity-100 p-1.5 text-red-600 hover:bg-red-500/10 rounded-lg transition-all shrink-0">
               <Trash2 className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -107,7 +107,7 @@ export function ProjectsEditor({ projects, dispatch }: Readonly<Props>) {
               <span key={`${proj.id}-${t}`} className="group/tech flex items-center gap-1 bg-surface-2 text-foreground text-xs px-2.5 py-1 rounded-full">
                 {t}
                 <button type="button" onClick={() => removeTech(projectIdx, techIdx)} title={`Remove ${t}`} className="opacity-0 group-hover/tech:opacity-100 transition-opacity">
-                  <X className="w-2.5 h-2.5 text-red-400" />
+                  <X className="w-2.5 h-2.5 text-red-600" />
                 </button>
               </span>
             ))}

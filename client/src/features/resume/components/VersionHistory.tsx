@@ -61,7 +61,7 @@ export function VersionHistory({ versions, current, onRestore, onDelete, onSave 
                     type="button"
                     onClick={() => setDiffVersion(v)}
                     title="View diff"
-                    className="p-1.5 rounded-lg text-purple-400 hover:bg-purple-500/10 transition-colors"
+                    className="p-1.5 rounded-lg text-brand-500 hover:bg-brand-800/10 transition-colors"
                   >
                     <GitCompare className="w-3 h-3" />
                   </button>
@@ -79,7 +79,7 @@ export function VersionHistory({ versions, current, onRestore, onDelete, onSave 
                       if (globalThis.confirm(`Delete version "${v.label}"?`)) onDelete(v.id);
                     }}
                     title="Delete this version"
-                    className="p-1.5 rounded-lg text-red-400 hover:bg-red-500/10 transition-colors"
+                    className="p-1.5 rounded-lg text-red-600 hover:bg-red-500/10 transition-colors"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>

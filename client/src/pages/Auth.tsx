@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { Shield, Mail, Lock, User, Eye, EyeOff, Star, Quote } from "lucide-react";
+import { Shield, Mail, Lock, User, Eye, EyeOff, Star, Quote, Gift } from "lucide-react";
 import { motion } from "framer-motion";
 import { api } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -22,7 +22,7 @@ const Auth = () => {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-page flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-brand-800 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -40,7 +40,7 @@ const Auth = () => {
           password,
         });
         setAuth(data.token, data.user);
-        toast.success("Welcome back! ✦");
+        toast.success("Welcome back");
         navigate("/dashboard");
       } else {
         await api.post<{ token: string; user: any }>("/api/auth/signup", {
@@ -94,8 +94,8 @@ const Auth = () => {
         {/* ─── LEFT PANEL: Review / Branding ─── */}
         <div className="hidden lg:flex flex-col justify-center w-[50%] relative px-16 py-12">
           {/* Decorative blobs */}
-          <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-blue-500/10 blur-[100px] pointer-events-none" />
-          <div className="absolute bottom-10 right-0 w-60 h-60 rounded-full bg-violet-500/10 blur-[80px] pointer-events-none" />
+          <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-brand-800/10 blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-10 right-0 w-60 h-60 rounded-full bg-brand-800/10 blur-[80px] pointer-events-none" />
 
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -105,7 +105,7 @@ const Auth = () => {
           >
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2.5 mb-12">
-              <div className="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center shadow-lg shadow-blue-500/25">
+              <div className="w-10 h-10 rounded-xl bg-brand-800 flex items-center justify-center shadow-lg shadow-brand-800/25">
                 <Shield className="w-6 h-6 text-white" />
               </div>
               <span className="font-display font-bold text-xl text-foreground">JobSkill AI</span>
@@ -114,7 +114,7 @@ const Auth = () => {
             {/* Headline */}
             <h2 className="font-display font-bold text-3xl xl:text-4xl leading-tight text-foreground mb-4">
               Your career{" "}
-              <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">
+              <span className="bg-brand-800 bg-clip-text text-transparent">
                 breakthrough
               </span>{" "}
               starts here
@@ -128,15 +128,15 @@ const Auth = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="bg-white rounded-2xl p-7 border border-gray-200 shadow-lg shadow-blue-500/5"
+              className="bg-white rounded-xl p-7 border border-gray-200 shadow-lg shadow-brand-800/5"
             >
-              <Quote className="w-8 h-8 text-blue-500/20 mb-4" />
+              <Quote className="w-8 h-8 text-brand-800/20 mb-4" />
               <p className="text-foreground text-base leading-relaxed mb-6">
-                "JobSkill AI completely transformed my job search. I went from getting ghosted to <span className="font-semibold text-blue-500">4 offers in just 3 weeks</span>. The AI resume suggestions were absolute game-changers — my ATS score jumped from 45% to 92%."
+                "JobSkill AI completely transformed my job search. I went from getting ghosted to <span className="font-semibold text-brand-800">4 offers in just 3 weeks</span>. The AI resume suggestions were absolute game-changers — my ATS score jumped from 45% to 92%."
               </p>
 
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-violet-500 flex items-center justify-center text-white font-display font-bold text-sm flex-shrink-0">
+                <div className="w-12 h-12 rounded-full bg-brand-800 flex items-center justify-center text-white font-display font-bold text-sm flex-shrink-0">
                   SK
                 </div>
                 <div className="flex-1">
@@ -145,7 +145,7 @@ const Auth = () => {
                 </div>
                 <div className="flex gap-0.5">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-700" />
                   ))}
                 </div>
               </div>
@@ -162,13 +162,13 @@ const Auth = () => {
                 {["SK", "MJ", "PS", "DL"].map((initials, i) => (
                   <div
                     key={i}
-                    className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-[9px] font-bold text-white"
+                    className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold text-white"
                     style={{
                       background: [
-                        "linear-gradient(135deg, #635bff, #7c6bff)",
-                        "linear-gradient(135deg, #3b82f6, #2563eb)",
-                        "linear-gradient(135deg, #06b6d4, #0891b2)",
-                        "linear-gradient(135deg, #8b5cf6, #7c3aed)",
+                        "#0A2540",
+                        "#1A3A5C",
+                        "#3A6390",
+                        "#12304F",
                       ][i],
                     }}
                   >
@@ -188,7 +188,7 @@ const Auth = () => {
         <div className="flex-1 flex flex-col items-center justify-center px-6 lg:px-12 relative z-10">
           {/* Mobile logo */}
           <Link to="/" className="flex lg:hidden items-center gap-2 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-brand-800 flex items-center justify-center">
               <Shield className="w-6 h-6 text-white" />
             </div>
             <span className="font-display font-bold text-xl text-foreground">JobSkill AI</span>
@@ -198,7 +198,7 @@ const Auth = () => {
             initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.4, delay: 0.1 }}
-            className="bg-white rounded-2xl p-8 border border-gray-200 shadow-lg shadow-blue-500/5 w-full max-w-md"
+            className="bg-white rounded-xl p-8 border border-gray-200 shadow-lg shadow-brand-800/5 w-full max-w-md"
           >
             <h1 className="font-display font-bold text-2xl text-foreground text-center mb-1">
               {isLogin ? "Welcome back" : "Create your account"}
@@ -212,7 +212,7 @@ const Auth = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={handleGoogleAuth}
-              className="w-full flex items-center justify-center gap-3 h-11 rounded-xl border border-border bg-gray-50 text-foreground text-sm font-medium hover:border-blue-500/50 hover:bg-gray-100 transition-all mb-5"
+              className="w-full flex items-center justify-center gap-3 h-11 rounded-xl border border-border bg-gray-50 text-foreground text-sm font-medium hover:border-brand-800/50 hover:bg-gray-100 transition-all mb-5"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
@@ -225,41 +225,41 @@ const Auth = () => {
 
             {/* Divider */}
             <div className="flex items-center gap-3 mb-5">
-              <div className="flex-1 h-px bg-white/70" />
-              <span className="text-gray-400 text-xs uppercase tracking-wider">or</span>
-              <div className="flex-1 h-px bg-white/70" />
+              <div className="flex-1 h-px bg-white" />
+              <span className="text-gray-500 text-xs uppercase tracking-wider">or</span>
+              <div className="flex-1 h-px bg-white" />
             </div>
 
             {/* Form */}
             <form onSubmit={handleEmailAuth} className="space-y-4">
               {!isLogin && (
                 <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                   <input
                     type="text"
                     placeholder="Full name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required={!isLogin}
-                    className="w-full h-11 pl-10 pr-4 rounded-xl bg-gray-50 border border-border text-foreground placeholder:text-gray-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl bg-gray-50 border border-border text-foreground placeholder:text-gray-500 text-sm focus:outline-none focus:border-brand-800 focus:ring-2 focus:ring-brand-800/10 transition-all"
                   />
                 </div>
               )}
 
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                 <input
                   type="email"
                   placeholder="Email address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-gray-50 border border-border text-foreground placeholder:text-gray-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all"
+                  className="w-full h-11 pl-10 pr-4 rounded-xl bg-gray-50 border border-border text-foreground placeholder:text-gray-500 text-sm focus:outline-none focus:border-brand-800 focus:ring-2 focus:ring-brand-800/10 transition-all"
                 />
               </div>
 
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="Password"
@@ -267,12 +267,12 @@ const Auth = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   minLength={6}
-                  className="w-full h-11 pl-10 pr-11 rounded-xl bg-gray-50 border border-border text-foreground placeholder:text-gray-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all"
+                  className="w-full h-11 pl-10 pr-11 rounded-xl bg-gray-50 border border-border text-foreground placeholder:text-gray-500 text-sm focus:outline-none focus:border-brand-800 focus:ring-2 focus:ring-brand-800/10 transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -294,7 +294,7 @@ const Auth = () => {
                         toast.error(error.message || "Failed to send reset email");
                       }
                     }}
-                    className="text-blue-500 text-xs hover:underline"
+                    className="text-brand-800 text-xs hover:underline"
                   >
                     Forgot password?
                   </button>
@@ -306,7 +306,7 @@ const Auth = () => {
                 disabled={loading}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                className="w-full h-11 rounded-xl bg-blue-500 hover:bg-blue-600 text-primary-foreground font-medium text-sm transition-all hover:shadow-[0_0_30px_rgba(99,91,255,0.3)] disabled:opacity-50"
+                className="w-full h-11 rounded-xl bg-brand-800 hover:bg-brand-700 text-primary-foreground font-medium text-sm transition-all hover:shadow-[0_0_30px_rgba(99,91,255,0.3)] disabled:opacity-50"
               >
                 {loading ? "Please wait..." : isLogin ? "Sign In" : "Create Account"}
               </motion.button>
@@ -316,15 +316,15 @@ const Auth = () => {
               {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
               <button
                 onClick={() => setIsLogin(!isLogin)}
-                className="text-blue-500 hover:underline font-medium"
+                className="text-brand-800 hover:underline font-medium"
               >
                 {isLogin ? "Sign up free" : "Sign in"}
               </button>
             </p>
 
             {!isLogin && (
-              <p className="text-gray-400 text-xs text-center mt-3">
-                🎁 Get 5 free AI chats daily — no credit card needed
+              <p className="text-gray-500 text-xs text-center mt-3">
+                <Gift className="w-3.5 h-3.5 inline -mt-0.5 mr-1" aria-hidden="true" />Get 5 free AI chats daily. No credit card needed.
               </p>
             )}
           </motion.div>

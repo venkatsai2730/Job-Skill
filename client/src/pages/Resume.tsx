@@ -214,7 +214,7 @@ const Resume = () => {
       setHasAIEdits(false);
       setViewMode("preview");
       // loadPdfBlob runs automatically via the resumeFile effect above
-      toast.success(`"${file.name}" uploaded ✦`);
+      toast.success(`"${file.name}" uploaded`);
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Upload failed.");
     } finally {
@@ -253,7 +253,7 @@ const Resume = () => {
         if (d.parsed.styleProfile) store.setStyleProfile(d.parsed.styleProfile);
         setHasAIEdits(true);
         setViewMode("preview");
-        toast.success("Resume re-scanned with improved parser ✦");
+        toast.success("Resume re-scanned with improved parser");
       }
     } catch {
       toast.error("Re-scan failed. Try re-uploading the PDF.");
@@ -316,7 +316,7 @@ const Resume = () => {
           }
         );
       }
-      toast.success("PDF downloaded ✦");
+      toast.success("PDF downloaded");
     } catch (err: unknown) { toast.error(err instanceof Error ? err.message : "PDF export failed."); }
   };
 
@@ -325,7 +325,7 @@ const Resume = () => {
     try {
       const name = (resumeFile?.file_name || "resume").replace(/\.pdf$/i, "") + ".docx";
       await api.downloadBlob("/api/resume/download/docx", name);
-      toast.success("DOCX downloaded ✦");
+      toast.success("DOCX downloaded");
     } catch (err: unknown) { toast.error(err instanceof Error ? err.message : "DOCX download failed."); }
     finally { setDownloading(null); }
   };
@@ -335,7 +335,7 @@ const Resume = () => {
     const version = store.saveVersion(label);
     try {
       await api.post("/api/resume/versions", { label: version.label, sections: store.sections });
-      toast.success("Version saved ✦");
+      toast.success("Version saved");
     } catch { toast.error("Failed to save version."); }
   };
 
@@ -465,13 +465,13 @@ const Resume = () => {
 
         {/* Upload zone */}
         {resumeFile ? (
-          <div className="border-2 border-dashed border-green-500/40 rounded-2xl p-4 bg-surface-2 text-center mb-4">
-            <FileText className="w-8 h-8 text-green-500 mx-auto mb-1" />
+          <div className="border-2 border-dashed border-emerald-500/40 rounded-xl p-4 bg-surface-2 text-center mb-4">
+            <FileText className="w-8 h-8 text-emerald-700 mx-auto mb-1" />
             <p className="text-foreground text-xs font-medium truncate mb-2 px-1" title={resumeFile.file_name}>{resumeFile.file_name}</p>
             <div className="flex gap-2 justify-center">
               <button type="button" onClick={() => fileInputRef.current?.click()} disabled={uploading} className="text-xs text-blue-electric hover:underline">Replace</button>
               <span className="text-white-30 text-xs">|</span>
-              <button type="button" onClick={handleDelete} className="text-xs text-red-400 hover:underline flex items-center gap-1"><Trash2 className="w-3 h-3" /> Delete</button>
+              <button type="button" onClick={handleDelete} className="text-xs text-red-600 hover:underline flex items-center gap-1"><Trash2 className="w-3 h-3" /> Delete</button>
             </div>
           </div>
         ) : (
@@ -479,7 +479,7 @@ const Resume = () => {
             type="button"
             onClick={() => !uploading && fileInputRef.current?.click()}
             onDrop={handleDrop} onDragOver={handleDragOver} onDragLeave={() => setIsDragging(false)}
-            className={`w-full border-2 border-dashed rounded-2xl p-6 bg-surface-2 text-center mb-4 cursor-pointer transition-colors ${isDragging ? "border-blue-electric bg-blue-electric/5" : "border-blue-electric/30 hover:border-blue-electric"} ${uploading ? "opacity-50 pointer-events-none" : ""}`}
+            className={`w-full border-2 border-dashed rounded-xl p-6 bg-surface-2 text-center mb-4 cursor-pointer transition-colors ${isDragging ? "border-blue-electric bg-blue-electric/5" : "border-blue-electric/30 hover:border-blue-electric"} ${uploading ? "opacity-50 pointer-events-none" : ""}`}
           >
             {uploading ? (
               <><div className="w-6 h-6 border-2 border-blue-electric border-t-transparent rounded-full animate-spin mx-auto mb-2" /><p className="text-white-60 text-xs">Uploading…</p></>
@@ -491,7 +491,7 @@ const Resume = () => {
 
         {/* Dirty indicator */}
         {store.isDirty && (
-          <p className="text-xs text-amber-400 text-center mb-3 flex items-center justify-center gap-1">
+          <p className="text-xs text-amber-700 text-center mb-3 flex items-center justify-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" /> Saving…
           </p>
         )}
@@ -579,9 +579,9 @@ const Resume = () => {
             {!hasAIEdits && resumeFile && (
               <span className="text-xs text-blue-electric/80 bg-blue-electric/10 px-2.5 py-1 rounded-full">Original PDF</span>
             )}
-            {hasAIEdits && store.isDirty && <span className="text-xs text-amber-400">Unsaved changes</span>}
+            {hasAIEdits && store.isDirty && <span className="text-xs text-amber-700">Unsaved changes</span>}
             {hasAIEdits && !store.isDirty && (
-              <span className="text-xs text-emerald-500 flex items-center gap-1"><Check className="w-3 h-3" /> Saved</span>
+              <span className="text-xs text-emerald-700 flex items-center gap-1"><Check className="w-3 h-3" /> Saved</span>
             )}
             {/* View toggle — Edit only available after AI edits */}
             {hasAIEdits && (
@@ -722,7 +722,7 @@ const Resume = () => {
 
         {/* ATS Score */}
         <div className="text-center">
-          <h3 className="font-display font-semibold text-foreground text-base mb-3">✦ ATS Score</h3>
+          <h3 className="font-display font-semibold text-foreground text-base mb-3">ATS score</h3>
           {hasParsed && ats ? (
             <>
               <svg width="120" height="120" viewBox="0 0 120 120" className="mx-auto">
@@ -740,9 +740,9 @@ const Resume = () => {
               {/* ATS Risk badge */}
               <div className="mt-3 flex justify-center">
                 <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${
-                  ats.atsRisk === "HIGH"   ? "bg-red-500/15 text-red-400 border border-red-500/30" :
-                  ats.atsRisk === "MEDIUM" ? "bg-amber-500/15 text-amber-400 border border-amber-500/30" :
-                                             "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                  ats.atsRisk === "HIGH"   ? "bg-red-500/15 text-red-600 border border-red-500/30" :
+                  ats.atsRisk === "MEDIUM" ? "bg-amber-500/15 text-amber-700 border border-amber-500/30" :
+                                             "bg-emerald-500/15 text-emerald-700 border border-emerald-500/30"
                 }`}>
                   <AlertTriangle className="w-3 h-3" />
                   ATS RISK: {ats.atsRisk}
@@ -764,14 +764,14 @@ const Resume = () => {
             <div className="space-y-2.5">
               {ats.issues.filter(i => i.type === "warning").slice(0, 7).map((issue) => (
                 <div key={issue.text} className="flex items-start gap-2.5 text-sm">
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
                   <span className="text-foreground/80 text-xs leading-relaxed">{issue.text}</span>
                 </div>
               ))}
               {ats.issues.filter(i => i.type === "success").slice(0, 3).map((issue) => (
                 <div key={issue.text} className="flex items-start gap-2.5 text-sm">
-                  <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                  <span className="text-emerald-500/80 text-xs leading-relaxed">{issue.text}</span>
+                  <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                  <span className="text-emerald-700/80 text-xs leading-relaxed">{issue.text}</span>
                 </div>
               ))}
             </div>
@@ -784,7 +784,7 @@ const Resume = () => {
             <h4 className="font-display font-semibold text-foreground text-sm mb-2 uppercase tracking-wider">Keywords Found</h4>
             <div className="flex flex-wrap gap-1.5 mb-3">
               {ats.keywords.found.map((kw) => (
-                <span key={kw} className="bg-emerald-500/10 text-emerald-500 text-xs px-2.5 py-1 rounded-full font-medium">{kw}</span>
+                <span key={kw} className="bg-emerald-500/10 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-medium">{kw}</span>
               ))}
             </div>
             {ats.keywords.missing.length > 0 && (
@@ -792,7 +792,7 @@ const Resume = () => {
                 <h4 className="font-display font-semibold text-foreground text-sm mb-2 uppercase tracking-wider mt-3">Missing</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {ats.keywords.missing.map((kw) => (
-                    <span key={kw} className="bg-amber-500/10 text-amber-500 text-xs px-2.5 py-1 rounded-full font-medium">{kw}</span>
+                    <span key={kw} className="bg-amber-500/10 text-amber-700 text-xs px-2.5 py-1 rounded-full font-medium">{kw}</span>
                   ))}
                 </div>
               </>

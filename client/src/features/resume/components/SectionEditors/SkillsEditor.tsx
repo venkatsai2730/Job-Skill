@@ -71,7 +71,7 @@ export function SkillsEditor({ skills, dispatch }: Readonly<Props>) {
                 {group.category}
               </button>
             )}
-            <button type="button" onClick={() => removeGroup(groupIdx)} title="Remove skill group" className="opacity-0 group-hover/group:opacity-100 p-1 text-red-400 hover:bg-red-500/10 rounded transition-all">
+            <button type="button" onClick={() => removeGroup(groupIdx)} title="Remove skill group" className="opacity-0 group-hover/group:opacity-100 p-1 text-red-600 hover:bg-red-500/10 rounded transition-all">
               <Trash2 className="w-3.5 h-3.5" />
             </button>
           </div>

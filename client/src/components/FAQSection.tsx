@@ -16,7 +16,7 @@ const FAQSection = () => {
 
   return (
     <section id="faq" className="py-28 px-4 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-purple-500/20 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-brand-800/20 to-transparent" />
       <div className="max-w-3xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
           <h2 className="font-display text-4xl sm:text-5xl font-bold text-gradient-hero mb-4">Frequently Asked Questions</h2>
@@ -25,10 +25,10 @@ const FAQSection = () => {
         <div className="space-y-3">
           {faqs.map((faq, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-              className="rounded-2xl border border-border bg-white/70 overflow-hidden hover:border-purple-500/15 transition-colors duration-300">
+              className="rounded-xl border border-border bg-white overflow-hidden hover:border-brand-800/15 transition-colors duration-300">
               <button onClick={() => setOpenIndex(openIndex === i ? null : i)} className="w-full flex items-center justify-between p-5 text-left">
                 <span className="font-medium text-foreground text-sm sm:text-base">{faq.q}</span>
-                <ChevronDown className={`w-5 h-5 text-purple-400 transition-transform shrink-0 ml-4 ${openIndex === i ? "rotate-180" : ""}`} />
+                <ChevronDown className={`w-5 h-5 text-brand-500 transition-transform shrink-0 ml-4 ${openIndex === i ? "rotate-180" : ""}`} />
               </button>
               <AnimatePresence>
                 {openIndex === i && (

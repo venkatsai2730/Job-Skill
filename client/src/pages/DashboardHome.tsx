@@ -3,8 +3,30 @@ import { motion } from "framer-motion";
 import {
   Gift, TrendingUp, FileText, Briefcase, Target, Trophy, Flame,
   Zap, ArrowUpRight, ArrowDownRight, Minus, Share2, Users, Check,
-  Kanban, Sparkles, Chrome
+  Kanban, Sparkles, Chrome, PenLine, Linkedin, MessageSquare,
 } from "lucide-react";
+
+const ACTIVITY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  ats_score: FileText,
+  resume_upload: FileText,
+  job_search: Briefcase,
+  job_saved: Briefcase,
+  job_applied: Briefcase,
+  cover_letter: PenLine,
+  linkedin_optimized: Linkedin,
+  mock_interview: Target,
+  skill_analysis: TrendingUp,
+  chat_message: MessageSquare,
+};
+
+function ActivityGlyph({ type }: { type: string }) {
+  const Icon = ACTIVITY_ICONS[type] || Zap;
+  return (
+    <span className="w-8 h-8 rounded-lg bg-brand-50 text-brand-800 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+      <Icon className="w-4 h-4" />
+    </span>
+  );
+}
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTracking } from "@/hooks/useTracking";
@@ -19,11 +41,11 @@ const MetricRing = ({ score, label, color = "blue" }: { score: number; label: st
   return (
     <div className="flex flex-col items-center">
       <svg width="110" height="110" viewBox="0 0 110 110">
-        <circle cx="55" cy="55" r={r} fill="none" stroke="#e2e8f0" strokeWidth="7" />
+        <circle cx="55" cy="55" r={r} fill="none" stroke="#E2E5E9" strokeWidth="7" />
         <motion.circle
           cx="55" cy="55" r={r}
           fill="none"
-          stroke={color === "cyan" ? "#06b6d4" : "#3b82f6"}
+          stroke={color === "cyan" ? "#3A6390" : "#0A2540"}
           strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -45,7 +67,7 @@ const MetricRing = ({ score, label, color = "blue" }: { score: number; label: st
         <text x="55" y="52" textAnchor="middle" className="fill-foreground font-mono font-bold text-2xl">
           {score}
         </text>
-        <text x="55" y="68" textAnchor="middle" className="fill-slate-500 font-body text-xs">
+        <text x="55" y="68" textAnchor="middle" className="fill-gray-500 font-body text-xs">
           {label}
         </text>
       </svg>
@@ -81,19 +103,6 @@ const DashboardHome = () => {
   const [jobMatchScore, setJobMatchScore] = useState(0);
   const [resetTimer, setResetTimer] = useState("");
 
-  // ── Map activity types to emojis ────────────────────────────
-  const activityIcon: Record<string, string> = {
-    ats_score: "📄",
-    resume_upload: "📄",
-    job_search: "💼",
-    job_saved: "💼",
-    job_applied: "💼",
-    cover_letter: "✍️",
-    linkedin_optimized: "🔗",
-    mock_interview: "🎯",
-    skill_analysis: "📈",
-    chat_message: "💬",
-  };
 
   // ── Format relative timestamp (e.g. "2h ago") ───────────────
   function timeAgo(isoString: string): string {
@@ -254,8 +263,8 @@ const DashboardHome = () => {
                   to={action.path}
                   className="glass-card-hover p-6 flex flex-col items-center gap-3 text-center"
                 >
-                  <div className="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center">
-                    <action.icon className="w-7 h-7 text-blue-500" />
+                  <div className="w-14 h-14 rounded-xl bg-brand-800/10 flex items-center justify-center">
+                    <action.icon className="w-7 h-7 text-brand-800" />
                   </div>
                   <span className="text-foreground text-base font-semibold">{action.label}</span>
                   <span className="text-gray-600 text-sm">{action.desc}</span>
@@ -272,7 +281,7 @@ const DashboardHome = () => {
             className="glass-card p-7"
           >
             <div className="flex items-center gap-2.5 mb-4">
-              <Gift className="w-6 h-6 text-blue-500" />
+              <Gift className="w-6 h-6 text-brand-800" />
               <h3 className="font-display font-semibold text-foreground text-lg">Daily Free Allowance</h3>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
@@ -289,14 +298,14 @@ const DashboardHome = () => {
                   </div>
                   <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-blue-500 rounded-full transition-all"
+                      className="h-full bg-brand-800 rounded-full transition-all"
                       style={{ width: `${(credit.used / credit.total) * 100}%` }}
                     />
                   </div>
                 </div>
               ))}
             </div>
-            <p className="text-gray-400 text-sm mt-4">✦ Resets in {resetTimer || "—"} · Always free, every day</p>
+            <p className="text-gray-500 text-sm mt-4">Resets in {resetTimer || "—"} · Always free, every day</p>
           </motion.div>
 
           {/* Phase 7: Score Progress & Improvement */}
@@ -310,7 +319,7 @@ const DashboardHome = () => {
               <h3 className="font-display font-semibold text-foreground text-lg">Score Progression</h3>
               <div className="flex items-center gap-3">
                  {stats.delta !== 0 && (
-                   <div className={`flex items-center gap-1 text-sm font-semibold px-2.5 py-1 rounded-full ${stats.delta > 0 ? "text-emerald-600 bg-emerald-50" : "text-rose-600 bg-rose-50"}`}>
+                   <div className={`flex items-center gap-1 text-sm font-semibold px-2.5 py-1 rounded-full ${stats.delta > 0 ? "text-emerald-700 bg-emerald-50" : "text-rose-600 bg-rose-50"}`}>
                       {stats.delta > 0 ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
                       {Math.abs(stats.delta)} pts
                    </div>
@@ -346,13 +355,13 @@ const DashboardHome = () => {
                       dataKey="score" 
                       stroke="url(#colorScore)" 
                       strokeWidth={3} 
-                      dot={{ fill: '#3b82f6', r: 4, strokeWidth: 2, stroke: '#fff' }} 
-                      activeDot={{ r: 6, fill: '#3b82f6', stroke: '#fff', strokeWidth: 2 }} 
+                      dot={{ fill: '#0A2540', r: 4, strokeWidth: 2, stroke: '#fff' }} 
+                      activeDot={{ r: 6, fill: '#0A2540', stroke: '#fff', strokeWidth: 2 }} 
                     />
                     <defs>
                       <linearGradient id="colorScore" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#06b6d4" />
-                        <stop offset="100%" stopColor="#3b82f6" />
+                        <stop offset="0%" stopColor="#3A6390" />
+                        <stop offset="100%" stopColor="#0A2540" />
                       </linearGradient>
                     </defs>
                   </LineChart>
@@ -387,7 +396,7 @@ const DashboardHome = () => {
               ) : recentActivity.length === 0 ? (
                 /* Empty state */
                 <div className="flex flex-col items-center justify-center py-8 gap-2 opacity-60">
-                  <TrendingUp className="w-7 h-7 text-gray-400" />
+                  <TrendingUp className="w-7 h-7 text-gray-500" />
                   <p className="text-sm text-gray-500 text-center">
                     No activity yet.<br />
                     Upload a resume, search jobs, or optimize your LinkedIn to get started.
@@ -397,7 +406,7 @@ const DashboardHome = () => {
                 /* Real activity items */
                 recentActivity.map((item, i) => (
                   <div key={item.id || i} className="flex items-center gap-4 py-2 border-b border-border last:border-0">
-                    <span className="text-xl w-7 text-center flex-shrink-0">{activityIcon[item.type] || "⚡"}</span>
+                    <ActivityGlyph type={item.type} />
                     <div className="flex-1 min-w-0">
                       <p className="text-foreground text-base truncate">{item.title}</p>
                     </div>
@@ -415,14 +424,14 @@ const DashboardHome = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="relative p-7 rounded-2xl overflow-hidden glass-card bg-gradient-to-r from-white to-blue-50/50"
+              className="relative p-7 rounded-xl overflow-hidden glass-card bg-gradient-to-r from-white to-brand-50/50"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-800/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
               
               <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
-                    <Users className="w-5 h-5 text-blue-500" />
+                    <Users className="w-5 h-5 text-brand-800" />
                     <h3 className="font-display font-semibold text-foreground text-lg">Invite Friends, Get Pro</h3>
                   </div>
                   <p className="text-gray-600 text-sm leading-relaxed mb-4">
@@ -439,7 +448,7 @@ const DashboardHome = () => {
                         setCopiedLink(true);
                         setTimeout(() => setCopiedLink(false), 2000);
                       }}
-                      className="px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-lg transition-colors flex items-center gap-2 shrink-0"
+                      className="px-4 py-2.5 bg-brand-800 hover:bg-brand-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center gap-2 shrink-0"
                     >
                       {copiedLink ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
                       {copiedLink ? "Copied" : "Copy"}
@@ -454,11 +463,11 @@ const DashboardHome = () => {
                   <span className="text-gray-600 text-xs uppercase tracking-wider font-medium">Friends Joined</span>
                   <div className="w-full h-1.5 bg-gray-100 rounded-full mt-3 overflow-hidden">
                     <div 
-                      className="h-full bg-blue-500 transition-all" 
+                      className="h-full bg-brand-800 transition-all" 
                       style={{ width: `${Math.min(((referralData.inviteCount || 0) / 3) * 100, 100)}%` }} 
                     />
                   </div>
-                  <span className="text-gray-400 text-[10px] mt-1.5">{3 - (referralData.inviteCount || 0)} more to unlock Pro</span>
+                  <span className="text-gray-500 text-xs mt-1.5">{3 - (referralData.inviteCount || 0)} more to unlock Pro</span>
                 </div>
               </div>
             </motion.div>
@@ -482,14 +491,14 @@ const DashboardHome = () => {
                   <MetricRing score={jobMatchScore || 0} label="Job Match" color="cyan" />
                 </div>
                 <p className="text-center text-gray-600 text-sm mt-4">
-                  Grade: <span className="font-mono font-bold text-blue-500 text-lg">{computeGrade(stats.current)}</span>
+                  Grade: <span className="font-mono font-bold text-brand-800 text-lg">{computeGrade(stats.current)}</span>
                 </p>
               </>
             ) : (
               <div className="flex flex-col items-center justify-center py-6 gap-2 opacity-60">
-                <FileText className="w-8 h-8 text-gray-400" />
+                <FileText className="w-8 h-8 text-gray-500" />
                 <p className="text-sm text-gray-500 text-center">Upload a resume to see your ATS score and job match</p>
-                <Link to="/dashboard/resume" className="text-blue-500 text-sm font-semibold hover:underline mt-1">Upload Resume →</Link>
+                <Link to="/dashboard/resume" className="text-brand-800 text-sm font-semibold hover:underline mt-1">Upload Resume →</Link>
               </div>
             )}
           </motion.div>
@@ -512,7 +521,7 @@ const DashboardHome = () => {
                     </div>
                     <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
                       <motion.div
-                        className="h-full bg-blue-500 rounded-full"
+                        className="h-full bg-brand-800 rounded-full"
                         initial={{ width: 0 }}
                         animate={{ width: `${skill.pct}%` }}
                         transition={{ duration: 0.8, delay: 0.3 }}
@@ -523,7 +532,7 @@ const DashboardHome = () => {
               ) : (
                 <div className="flex flex-col items-center justify-center py-4 gap-2 opacity-60">
                   <p className="text-sm text-gray-500 text-center">No skills detected yet</p>
-                  <Link to="/dashboard/resume" className="text-blue-500 text-sm font-semibold hover:underline">Upload Resume →</Link>
+                  <Link to="/dashboard/resume" className="text-brand-800 text-sm font-semibold hover:underline">Upload Resume →</Link>
                 </div>
               )}
             </div>
@@ -546,15 +555,15 @@ const DashboardHome = () => {
               ].map((ach) => (
                 <div
                   key={ach.label}
-                  className={`flex items-center gap-3 text-base ${ach.unlocked ? "text-foreground" : "text-gray-400"}`}
+                  className={`flex items-center gap-3 text-base ${ach.unlocked ? "text-foreground" : "text-gray-500"}`}
                 >
-                  <ach.icon className={`w-5 h-5 ${ach.unlocked ? "text-blue-500" : ""}`} />
+                  <ach.icon className={`w-5 h-5 ${ach.unlocked ? "text-brand-800" : ""}`} />
                   <span>{ach.label}</span>
                   {!ach.unlocked && (
                     <span className="text-xs ml-auto bg-gray-100 px-2.5 py-1 rounded-full">Locked</span>
                   )}
                   {ach.unlocked && (
-                    <span className="text-xs ml-auto text-emerald-500 font-medium">✓</span>
+                    <span className="text-xs ml-auto text-emerald-700 font-medium">✓</span>
                   )}
                 </div>
               ))}
@@ -566,15 +575,15 @@ const DashboardHome = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45 }}
-            className="rounded-2xl p-6 bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20"
+            className="rounded-xl p-6 bg-brand-700 text-white shadow-lg shadow-brand-800/20"
           >
-            <h3 className="font-display font-bold text-lg mb-2">Go Pro ✦</h3>
+            <h3 className="font-display font-bold text-lg mb-2">Go Pro</h3>
             <p className="text-white/80 text-sm mb-4 leading-relaxed">
               Unlimited AI chats, ATS scans, job matches, and priority support.
             </p>
             <Link
               to="/pricing"
-              className="block text-center bg-white text-blue-600 font-semibold text-sm py-2.5 rounded-lg hover:bg-blue-50 transition-colors shadow-sm"
+              className="block text-center bg-white text-brand-700 font-semibold text-sm py-2.5 rounded-lg hover:bg-brand-50 transition-colors shadow-sm"
             >
               Upgrade Now — $19/mo
             </Link>

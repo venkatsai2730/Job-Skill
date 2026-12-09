@@ -12,10 +12,10 @@ const testimonials = [
 const TestimonialCard = ({ t }: { t: typeof testimonials[0] }) => (
   <motion.div
     whileHover={{ y: -4, transition: { duration: 0.25 } }}
-    className="min-w-[320px] max-w-[360px] flex-shrink-0 mx-3 p-6 rounded-2xl border border-border bg-white/70 hover:bg-white/70 hover:border-purple-500/15 transition-all duration-400 bento-glow"
+    className="min-w-[320px] max-w-[360px] flex-shrink-0 mx-3 p-6 rounded-xl border border-border bg-white hover:bg-white hover:border-brand-800/15 transition-all duration-400 bento-glow"
   >
     <div className="flex items-center gap-3 mb-4">
-      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-violet-500 flex items-center justify-center text-white font-display font-bold text-sm shadow-lg shadow-purple-600/15">
+      <div className="w-10 h-10 rounded-full bg-brand-700 flex items-center justify-center text-white font-display font-bold text-sm shadow-lg shadow-brand-700/15">
         {t.name.charAt(0)}
       </div>
       <div>
@@ -25,7 +25,7 @@ const TestimonialCard = ({ t }: { t: typeof testimonials[0] }) => (
     </div>
     <div className="flex gap-0.5 mb-3">
       {Array.from({ length: t.rating }).map((_, i) => (
-        <span key={i} className="text-amber-400 text-sm">★</span>
+        <span key={i} className="text-gold-deep text-sm" aria-hidden="true">★</span>
       ))}
     </div>
     <p className="text-gray-600 text-sm leading-relaxed">"{t.quote}"</p>
@@ -38,12 +38,12 @@ const TestimonialsSection = () => {
 
   return (
     <section className="py-28 overflow-hidden relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-purple-500/20 to-transparent" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-brand-800/20 to-transparent" />
 
       <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
         className="text-center mb-14"
       >
-        <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-amber-400 border border-amber-500/20 bg-amber-500/5 mb-5">
+        <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-amber-700 border border-amber-500/20 bg-amber-500/5 mb-5">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
           Wall of Love
         </span>

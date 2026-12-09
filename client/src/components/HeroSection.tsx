@@ -26,10 +26,10 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
           className="flex justify-center mb-10"
         >
-          <div className="inline-flex items-center gap-2 rounded-full px-5 py-2 border border-border bg-white/70">
+          <div className="inline-flex items-center gap-2 rounded-full px-5 py-2 border border-border bg-white">
             <div className="flex -space-x-1.5">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-violet-600 border-2 border-background flex items-center justify-center text-[8px] text-white font-bold">
+                <div key={i} className="w-6 h-6 rounded-full bg-brand-800 border-2 border-background flex items-center justify-center text-xs text-white font-bold">
                   {["S", "M", "P", "D"][i - 1]}
                 </div>
               ))}
@@ -62,14 +62,14 @@ const HeroSection = () => {
         >
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
             <Link to="/auth"
-              className="group bg-gradient-to-r from-purple-600 to-violet-500 hover:from-purple-500 hover:to-violet-400 text-white font-semibold text-base px-8 py-4 rounded-full transition-all hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] flex items-center gap-2">
+              className="group bg-brand-700 hover:from-brand-800 hover:to-brand-500 text-white font-semibold text-base px-8 py-4 rounded-full transition-all hover:shadow-[0_0_50px_rgba(124,58,237,0.4)] flex items-center gap-2">
               Try for free
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </motion.div>
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
             <a href="/#how-it-works"
-              className="flex items-center gap-2 border border-border text-gray-600 hover:text-foreground hover:border-border font-medium text-base px-8 py-4 rounded-full transition-all hover:bg-white/70">
+              className="flex items-center gap-2 border border-border text-gray-600 hover:text-foreground hover:border-border font-medium text-base px-8 py-4 rounded-full transition-all hover:bg-white">
               <Play className="w-4 h-4" /> How it works
             </a>
           </motion.div>
@@ -89,7 +89,7 @@ const HeroSection = () => {
             {stats.map((stat, i) => (
               <motion.div key={stat.label}
                 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 + i * 0.1 }}
-                className="text-center p-5 rounded-2xl border border-border bg-white/70 bento-glow"
+                className="text-center p-5 rounded-xl border border-border bg-white bento-glow"
               >
                 <p className="font-display font-bold text-2xl sm:text-3xl text-foreground">{stat.value}</p>
                 <p className="text-gray-500 text-xs sm:text-sm mt-1">{stat.label}</p>
@@ -102,10 +102,10 @@ const HeroSection = () => {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}
           className="text-center"
         >
-          <p className="text-gray-400 text-xs uppercase tracking-widest mb-5">Professionals who landed roles at</p>
+          <p className="text-gray-500 text-xs uppercase tracking-widest mb-5">Professionals who landed roles at</p>
           <div className="flex items-center justify-center flex-wrap gap-8 sm:gap-12">
             {trustedLogos.map((logo) => (
-              <span key={logo} className="text-gray-400 font-display font-bold text-sm sm:text-base opacity-40 hover:opacity-80 transition-opacity duration-300">
+              <span key={logo} className="text-gray-500 font-display font-bold text-sm sm:text-base opacity-40 hover:opacity-80 transition-opacity duration-300">
                 {logo}
               </span>
             ))}

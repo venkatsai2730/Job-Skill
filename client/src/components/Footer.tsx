@@ -9,7 +9,7 @@ const Footer = () => (
       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
         <ScrollReveal direction="up" className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-violet-500 flex items-center justify-center shadow-lg shadow-purple-600/15">
+            <div className="w-9 h-9 rounded-xl bg-brand-700 flex items-center justify-center shadow-lg shadow-brand-700/15">
               <Zap className="w-5 h-5 text-white" />
             </div>
             <span className="font-display font-bold text-foreground">JobSkill AI</span>
@@ -51,7 +51,7 @@ const Footer = () => (
 
       <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.4 }}
         className="border-t border-border pt-6 text-center">
-        <p className="text-gray-400 text-xs">© 2026 JobSkill AI · 256-bit Encrypted · SOC2 Ready</p>
+        <p className="text-gray-500 text-xs">© 2026 JobSkill AI · 256-bit Encrypted · SOC2 Ready</p>
       </motion.div>
     </div>
   </footer>
